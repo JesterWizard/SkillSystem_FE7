@@ -1301,6 +1301,53 @@ Heavy Blade: +4 Damage/-2[N]
 Attack Speed when unit's Con[N] 
 is bigger than the enemy.[X]
 
+## SD_SuperLuck
+Super Luck: Use luck as crit rate.[X]
+
+## SD_Technician
+Technician: Increase weapon damage by[N]
+50% if using an E-ranked weapon.[X]
+
+## SD_LadyBlade
+Lady Blade: If weapon wielder is[N]
+female, doubles weapon might.[X]
+
+## SD_Decapitator
+Decapitator: Atk + foe's missing HP.[N]
+Hit/Crit +80 if the foe is at[N]
+half HP or less.[X]
+
+## SD_Merciless
+Merciless: Guaranteed[N]
+critical hit against[N]
+poisoned foes.[X]
+
+## SD_NoGuard
+No Guard: Both sides have a[N]
+100% hit rate.[X]
+
+## SD_CriticalPierce
+Critical Pierce: Nullify the[N]
+enemy's crit avoid rate.[X]
+
+## SD_StoneBody
+StoneBody: If your CON is greater[N]
+than the enemy's, reduce incoming[N]
+physical damage by the difference.[X]
+
+## SD_TrueStrike
+True Strike: Targets the lower stat[N]
+of the opponent's defense and[N]
+resistance.[X]
+
+## SD_LunarBrace
+Lunar Brace: When initiating[N]
+combat, ignore 25% of enemy def/res.[X]
+
+## SD_WonderGuard
+Wonder Guard: Cannot be damaged by[N]
+weapons of the same type as the user's.[X]
+
 ## SD_DancingBlade
 Dancing Blade: +4 Attack Speed[N]
 /-2 Damage when unit's Con[N]

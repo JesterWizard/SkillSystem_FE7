@@ -292,6 +292,17 @@
 #define StunningSmileID 163
 #define KeenFighterID 84
 #define SteadyBrawlerID 44
+#define SuperLuckID SKILL_OFF
+#define TechnicianID SKILL_OFF
+#define LadyBladeID SKILL_OFF
+#define DecapitatorID SKILL_OFF
+#define MercilessID SKILL_OFF
+#define NoGuardID SKILL_OFF
+#define CriticalPierceID SKILL_OFF
+#define StoneBodyID SKILL_OFF
+#define TrueStrikeID SKILL_OFF
+#define LunarBraceID SKILL_OFF
+#define WonderGuardID SKILL_OFF
 
 //Proc Skills
 #define AdeptID SKILL_OFF

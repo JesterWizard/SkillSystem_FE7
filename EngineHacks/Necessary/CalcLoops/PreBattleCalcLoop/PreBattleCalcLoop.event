@@ -17,7 +17,7 @@ POIN BtlLoopList
 ALIGN 4
 BtlLoopList:
 POIN InitializePreBattleLoop
-POIN BC_DefRes BC_Power BC_ASpd BC_Hit BC_Avo BC_Crit CritUpSkill BC_Dodge BC_Support BC_WRank BC_Status //these are the existing battle calculation routines
+POIN BC_DefRes BC_Power BC_ASpd BC_Hit BC_Avo BC_Crit SuperLuck CritUpSkill BC_Dodge BC_Support BC_WRank BC_Status //these are the existing battle calculation routines
 POIN Lull //cancels rallies, so it runs before anything scales these stats
 #ifdef LAST_HIT_CRIT
 POIN LastHitCrit
@@ -51,6 +51,11 @@ POIN DriveStr DriveMag DriveSpd DriveDef DriveRes DriveSkl DriveLuk
 #ifdef BIORHYTHM
 POIN BiorhythmFunc
 #endif
+// FE8 ports. The ones that answer an opponent's skill edit this unit's own
+// stats, because the opponent's battle stats may not be computed yet.
+POIN Technician LadyBlade Decapitator
+POIN StoneBody TrueStrike LunarBrace
+POIN Merciless NoGuard CriticalPierce WonderGuard
 POIN 0
 
 #define AuraSkillEntry(skillID) "PUSH; ORG AuraSkillTable + skillID; BYTE 0x1; POP"

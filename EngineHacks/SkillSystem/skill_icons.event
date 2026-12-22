@@ -942,6 +942,28 @@ ORG SkillIcon(ArmorboostID)
 ORG SkillIcon(TriangleAttackID)
 #incbin "SkillIcons/TriangleAttack.dmp"
 
+ORG SkillIcon(SuperLuckID)
+#incbin "SkillIcons/SuperLuck.dmp"
+ORG SkillIcon(TechnicianID)
+#incbin "SkillIcons/Technician.dmp"
+ORG SkillIcon(LadyBladeID)
+#incbin "SkillIcons/LadyBlade.dmp"
+ORG SkillIcon(DecapitatorID)
+#incbin "SkillIcons/Decapitator.dmp"
+ORG SkillIcon(MercilessID)
+#incbin "SkillIcons/Merciless.dmp"
+ORG SkillIcon(NoGuardID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(CriticalPierceID)
+#incbin "SkillIcons/CriticalPierce.dmp"
+ORG SkillIcon(StoneBodyID)
+#incbin "SkillIcons/StoneBody.dmp"
+ORG SkillIcon(TrueStrikeID)
+#incbin "SkillIcons/TrueStrike.dmp"
+ORG SkillIcon(LunarBraceID)
+#incbin "SkillIcons/LunarBraceSkill.dmp"
+ORG SkillIcon(WonderGuardID)
+#incbin "SkillIcons/Acrobat.dmp"
 ORG SkillIcon(HeavyBladeID)
 #incbin "SkillIcons/HeavyBlade.dmp"
 

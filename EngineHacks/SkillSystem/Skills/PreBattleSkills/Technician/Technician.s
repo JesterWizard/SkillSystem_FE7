@@ -1,0 +1,52 @@
+.thumb
+.align
+
+@ Technician: +50% weapon might with an E rank weapon.
+@ Pre-battle loop: r0 = unit whose battle stats we adjust, r1 = its opponent.
+
+.equ TechnicianID, SkillTester+4
+.equ GetItemData, 0x080174AD
+.equ ATTACK, 0x5A
+
+push {r4-r7, lr}
+mov r4, r0
+mov r5, r1
+
+ldr r0, SkillTester
+mov lr, r0
+mov r0, r4
+ldr r1, TechnicianID
+.short 0xf800
+cmp r0, #0
+beq End
+
+mov r1, #0x48               @ equipped weapon
+ldrh r0, [r4, r1]
+mov r1, #0xFF
+and r0, r1
+cmp r0, #0
+beq End
+ldr r3, =GetItemData
+mov lr, r3
+.short 0xf800
+ldrb r1, [r0, #0x1C]        @ weapon rank, 1 = E
+cmp r1, #1
+bne End
+ldrb r0, [r0, #0x15]        @ might
+lsr r0, r0, #1
+mov r1, #ATTACK
+ldrh r2, [r4, r1]
+add r2, r0
+strh r2, [r4, r1]
+
+End:
+pop {r4-r7}
+pop {r0}
+bx r0
+
+.ltorg
+.align
+
+SkillTester:
+@POIN SkillTester
+@WORD TechnicianID
