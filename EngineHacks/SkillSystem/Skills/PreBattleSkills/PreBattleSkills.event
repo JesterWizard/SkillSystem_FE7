@@ -383,6 +383,165 @@ ALIGN 4
 Gamble:
 #include "Gamble/Gamble.lyn.event"
 
+ALIGN 4
+SuperLuck:
+#include "SuperLuck/SuperLuck.lyn.event"
+POIN SkillTester
+WORD SuperLuckID
+
+ALIGN 4
+Technician:
+#include "Technician/Technician.lyn.event"
+POIN SkillTester
+WORD TechnicianID
+
+ALIGN 4
+LadyBlade:
+#include "LadyBlade/LadyBlade.lyn.event"
+POIN SkillTester
+WORD LadyBladeID
+
+ALIGN 4
+Decapitator:
+#include "Decapitator/Decapitator.lyn.event"
+POIN SkillTester
+WORD DecapitatorID
+
+ALIGN 4
+Merciless:
+#include "Merciless/Merciless.lyn.event"
+POIN SkillTester
+WORD MercilessID
+
+ALIGN 4
+NoGuard:
+#include "NoGuard/NoGuard.lyn.event"
+POIN SkillTester
+WORD NoGuardID
+
+ALIGN 4
+CriticalPierce:
+#include "CriticalPierce/CriticalPierce.lyn.event"
+POIN SkillTester
+WORD CriticalPierceID
+
+ALIGN 4
+StoneBody:
+#include "StoneBody/StoneBody.lyn.event"
+POIN SkillTester
+WORD StoneBodyID
+
+ALIGN 4
+TrueStrike:
+#include "TrueStrike/TrueStrike.lyn.event"
+POIN SkillTester
+WORD TrueStrikeID
+
+ALIGN 4
+LunarBrace:
+#include "LunarBrace/LunarBrace.lyn.event"
+POIN SkillTester
+WORD LunarBraceID
+
+ALIGN 4
+WonderGuard:
+#include "WonderGuard/WonderGuard.lyn.event"
+POIN SkillTester
+WORD WonderGuardID
+
+ALIGN 4
+SandRush:
+#include "SandRush/SandRush.lyn.event"
+POIN SkillTester
+WORD SandRushID
+
+ALIGN 4
+SlushRush:
+#include "SlushRush/SlushRush.lyn.event"
+POIN SkillTester
+WORD SlushRushID
+
+ALIGN 4
+SwiftSwim:
+#include "SwiftSwim/SwiftSwim.lyn.event"
+POIN SkillTester
+WORD SwiftSwimID
+
+ALIGN 4
+SolarPower:
+#include "SolarPower/SolarPower.lyn.event"
+POIN SkillTester
+WORD SolarPowerID
+
+PUSH
+ORG 0x2843C
+jumpToHack(PostStatsLoop)
+POP
+
+ALIGN 4
+PostStatsLoop:
+#include "PostStats/PostStatsLoop.lyn.event"
+POIN PostStatsList
+
+ALIGN 4
+PostStatsList:
+// order matters: flat damage first, then the multipliers
+POIN Analytic CatchingUp FactionSlayer Flank Swarm Multiscale
+POIN 0
+
+ALIGN 4
+FactionSlayer:
+#include "FactionSlayer/FactionSlayer.lyn.event"
+POIN SkillTester
+WORD FactionSlayerID
+POIN FactionSlayerUnitList
+
+ALIGN 4
+FactionSlayerUnitList: // character IDs, 0 ends. Edit to choose the faction.
+BYTE 0
+
+ALIGN 4
+Swarm:
+#include "Swarm/Swarm.lyn.event"
+POIN SkillTester
+WORD SwarmID
+
+ALIGN 4
+Pursuer:
+#include "Pursuer/Pursuer.lyn.event"
+POIN SkillTester
+WORD PursuerID
+
+ALIGN 4
+Detonate:
+#include "Detonate/Detonate.lyn.event"
+POIN SkillTester
+WORD DetonateID
+
+ALIGN 4
+Analytic:
+#include "Analytic/Analytic.lyn.event"
+POIN SkillTester
+WORD AnalyticID
+
+ALIGN 4
+CatchingUp:
+#include "CatchingUp/CatchingUp.lyn.event"
+POIN SkillTester
+WORD CatchingUpID
+
+ALIGN 4
+Flank:
+#include "Flank/Flank.lyn.event"
+POIN SkillTester
+WORD FlankID
+
+ALIGN 4
+Multiscale:
+#include "Multiscale/Multiscale.lyn.event"
+POIN SkillTester
+WORD MultiscaleID
+
 #ifdef MODULAR_PRE_BATTLE_SKILLS
 	ALIGN 4
 	#include "ModularPreBattleSkills/ModularPreBattleSkill.event"

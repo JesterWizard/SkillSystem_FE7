@@ -154,3 +154,9 @@ POIN NewAuraSkillCheck
 WORD BlueFlameID
 
 #include "ClassTypeSkills/ClassTypeSkills.event"
+
+ALIGN 4
+PastelVeil:
+#include "PastelVeil/PastelVeil.lyn.event"
+POIN NewAuraSkillCheck
+WORD PastelVeilID

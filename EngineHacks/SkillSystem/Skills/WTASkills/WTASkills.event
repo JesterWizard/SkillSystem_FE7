@@ -10,3 +10,9 @@ Poise:
 #include "Poise/Poise.lyn.event"
 POIN SkillTester
 WORD PoiseID
+
+ALIGN 4
+Nonconforming:
+#include "Nonconforming/Nonconforming.lyn.event"
+POIN SkillTester
+WORD NonconformingID

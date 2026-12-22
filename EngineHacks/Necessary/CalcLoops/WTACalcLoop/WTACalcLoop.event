@@ -14,6 +14,7 @@ WTACalcFunctions:
 #ifdef ANIMA_TRIANGLE
 	POIN AnimaTriangle
 #endif // ANIMA_TRIANGLE
+POIN Nonconforming // before TriangleAdept, which scales whatever sign is left
 POIN TriangleAdept
 POIN Poise
 #ifdef REAVER_SPLIT

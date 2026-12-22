@@ -28,7 +28,7 @@
 .equ ArdentSacrificeActionID,    0x1D
 .equ ReciprocalAidActionID,      0x1E
 .equ SacrificeActionIndex,       0x1B
-.equ SacrificeHighLast,          2
+.equ SacrificeHighLast,          3
 .equ ArdentHealCap,              10
 .equ U_MAXHP,                    0x12
 .equ U_CURHP,                    0x13
@@ -775,6 +775,7 @@ HighActionTable:
 	.word SacrificeActionEntry
 	.word ArdentSacrificeActionEntry
 	.word ReciprocalAidActionEntry
+	.word SquadActionEntry
 
 .align 4
 @ Filled in by UnitMenuSkills.event:

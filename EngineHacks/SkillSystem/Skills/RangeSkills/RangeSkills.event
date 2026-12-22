@@ -15,6 +15,14 @@ TomeRangeBonus:
 #include "TomeRange/TomeRange.lyn.event"
 
 ALIGN 4
+HighGroundBonus:
+#include "HighGround/HighGround.lyn.event"
+
+ALIGN 4
+RunningStartBonus:
+#include "RunningStart/RunningStart.lyn.event"
+
+ALIGN 4
 #include "ItemRangeGetter.lyn.event"
 POIN ItemTable
 POIN 0x080184B5

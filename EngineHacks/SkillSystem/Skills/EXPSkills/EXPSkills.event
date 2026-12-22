@@ -15,3 +15,9 @@ VoidCurse:
 #include "VoidCurse/VoidCurse.lyn.event"
 POIN SkillTester
 WORD VoidCurseID
+
+ALIGN 4
+Veteran:
+#include "Veteran/Veteran.lyn.event"
+POIN SkillTester
+WORD VeteranID

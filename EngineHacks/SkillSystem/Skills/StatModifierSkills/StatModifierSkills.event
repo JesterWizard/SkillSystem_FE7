@@ -18,6 +18,18 @@ WORD ResolveID
 
 #include "PushSkills/PushSkills.event"
 
+ALIGN 4
+prSpeedBoost:
+#include "SpeedBoost/SpeedBoost.lyn.event"
+POIN SkillTester
+WORD SpeedBoostID
+
+ALIGN 4
+prPlusMinus:
+#include "PlusMinus/PlusMinus.lyn.event"
+POIN SkillTester
+WORD PlusID
+WORD MinusID
 // Runs from the pre-battle loop, not a stat getter.
 #include "LullSkills/LullSkills.event"
 

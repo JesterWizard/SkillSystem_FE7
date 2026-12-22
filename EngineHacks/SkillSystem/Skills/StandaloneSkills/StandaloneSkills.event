@@ -7,6 +7,10 @@ ORG $188F6
 BYTE 0x00 0x00
 BYTE 0x00 0x48 0x87 0x46; POIN (Boon|0x1)
 
+//ConcealedWeapon (arena weapon)
+ORG $2ED88
+jumpToHack(ConcealedWeapon)
+
 //Discipline
 ORG $2C13C
 callHack_r3(Discipline)
@@ -60,11 +64,18 @@ POIN SkillTester
 WORD BoonID
 
 ALIGN 4
+ConcealedWeapon:
+#include "ConcealedWeapon/ConcealedWeapon.lyn.event"
+POIN SkillTester
+WORD ConcealedWeaponID
+
+ALIGN 4
 Discipline:
 #include "Discipline/Discipline.lyn.event"
 POIN SkillTester
 WORD DisciplineID
 WORD DisciplinePlusID
+WORD ArmsMasterID
 
 ALIGN 4
 LiveToServe:

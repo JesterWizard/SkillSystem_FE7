@@ -188,3 +188,15 @@ WORD ACTION_PUSH
 WORD ACTION_SWARP
 
 #include "Cultured/Cultured.event"
+
+ALIGN 4
+PoisonPoint:
+#include "PoisonPoint/PoisonPoint.lyn.event"
+POIN SkillTester
+WORD PoisonPointID
+
+ALIGN 4
+Pathfinder:
+#include "Pathfinder/Pathfinder.lyn.event"
+POIN SkillTester
+WORD PathfinderID

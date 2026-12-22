@@ -7,6 +7,9 @@
 .equ AdeptID, SkillTester+4
 .equ AstraID, SkillTester+8
 .equ AetherID, SkillTester+12
+.equ PursuerID, SkillTester+16
+.equ gBattleActor, 0x0203A3F0
+.equ gBattleHitIterator, 0x0203A50C
 .equ BattleCheckBraveEffect, 0x8029129
 .equ d100Result, 0x802857C
 
@@ -26,6 +29,28 @@ mov r0, r4
 blh BattleCheckBraveEffect
 lsl r5, r0
 
+@ Pursuer: one more strike on the initiator's first swing.
+ldr r0, =gBattleActor
+cmp r0, r4
+bne CheckAstra
+ldr r0, =gBattleHitIterator
+ldr r0, [r0]
+ldr r0, [r0]
+mov r1, #4                  @ follow-up
+tst r0, r1
+bne CheckAstra
+ldr r1, PursuerID
+cmp r1, #255
+beq CheckAstra
+mov r0, r4
+ldr r3, SkillTester
+mov lr, r3
+.short 0xf800
+cmp r0, #0
+beq CheckAstra
+add r5, #1
+
+CheckAstra:
 ldr r1, AstraID
 cmp r1, #255
 beq CheckAether
@@ -111,3 +136,4 @@ SkillTester:
 @WORD AdeptID
 @WORD AstraID
 @WORD AetherID
+@WORD PursuerID

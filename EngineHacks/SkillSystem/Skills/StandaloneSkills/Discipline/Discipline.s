@@ -7,6 +7,7 @@
 
 .equ Skill_ID, SkillTester+4
 .equ SkillPlus_ID, Skill_ID+4
+.equ ArmsMasterID, SkillPlus_ID+4
 .equ DisciplinePlusReturn, 0x8029BBF
 
 .thumb
@@ -37,6 +38,14 @@ cmp     r5, #0x0
 bne     DisciplinePlus
 
 NoSkill:
+@ ArmsMaster: single WEXP, but any number of S ranks
+ldr     r1, ArmsMasterID
+ldr     r2, SkillTester
+mov     r0, r7
+mov     lr, r2
+.short  0xF800
+cmp     r0, #0x0
+bne     DisciplinePlus
 add     r6, r6, r4
 mov     r0, r4
 pop     {r4-r5}
@@ -61,3 +70,4 @@ SkillTester:
 @POIN SkillTester
 @WORD Skill_ID
 @WORD SkillPlus_ID
+@WORD ArmsMasterID

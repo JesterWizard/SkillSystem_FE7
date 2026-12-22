@@ -7,6 +7,7 @@ pDefenseModifiers: // Defense
 	POIN prAddUnitDefense prHalveIfCapturing 
 	POIN prDebuffDef StrongCon
 	POIN prAddEquipDefense prItemPassiveDefense prRallyDef prLifeAndDeathMinus VigorDanceCheck prSkillFury prFortressDefenseDef prDefiantDef prPushDef
+	POIN prPlusMinus
 	#ifdef DEBUFFS_MIN_ZERO
 	POIN prMinZero
 	#endif
