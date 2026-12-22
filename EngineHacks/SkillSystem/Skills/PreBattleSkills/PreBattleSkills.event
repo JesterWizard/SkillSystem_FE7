@@ -513,6 +513,12 @@ POIN SkillTester
 WORD PursuerID
 
 ALIGN 4
+Detonate:
+#include "Detonate/Detonate.lyn.event"
+POIN SkillTester
+WORD DetonateID
+
+ALIGN 4
 Analytic:
 #include "Analytic/Analytic.lyn.event"
 POIN SkillTester

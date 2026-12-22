@@ -292,6 +292,11 @@
 #define StunningSmileID 163
 #define KeenFighterID 84
 #define SteadyBrawlerID 44
+#define PathfinderID SKILL_OFF
+#define GoddessDanceID SKILL_OFF
+#define StrideID SKILL_OFF
+#define DetonateID SKILL_OFF
+#define ConcealedWeaponID SKILL_OFF
 #define SolarBraceID SKILL_OFF
 #define PickupID SKILL_OFF
 #define PursuerID SKILL_OFF

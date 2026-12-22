@@ -324,3 +324,24 @@ Select an ally to heal.[X]
 
 ## DrawBackTargetBottomText
 Select an ally to pull.[X]
+
+## UM_GoddessDance
+ Dance+[X]
+
+## UM_GoddessDanceDesc
+Refreshes all adjacent[N]
+allies.[X]
+
+## UM_Stride
+ Stride[X]
+
+## UM_StrideDesc
+Raises Movement of allies[N]
+within 3 spaces.[X]
+
+## UM_Detonate
+ Detonate[X]
+
+## UM_DetonateDesc
+Attack using the weapon's[N]
+remaining uses, breaking it.[X]

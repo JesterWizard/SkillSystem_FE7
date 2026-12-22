@@ -36,6 +36,9 @@ SkillMenuName94: BYTE $55 0
 SkillMenuName95: BYTE $56 0
 SkillMenuName96: BYTE $57 0
 SkillMenuName97: BYTE $58 0
+SkillMenuName98: BYTE $61 0
+SkillMenuName99: BYTE $62 0
+SkillMenuName9A: BYTE $63 0
 
 ALIGN 4
 SkillsMenuDef:
@@ -84,5 +87,8 @@ SkillsMenuCommand(SkillMenuName93, UM_Sacrifice, UM_SacrificeDesc, $7B, Sacrific
 SkillsMenuCommand(SkillMenuName94, UM_ArdentSacrifice, UM_ArdentSacrificeDesc, $7C, ArdentSacrificeUsability, ArdentSacrificeEffect)
 SkillsMenuCommand(SkillMenuName95, UM_ReciprocalAid, UM_ReciprocalAidDesc, $7D, ReciprocalAidUsability, ReciprocalAidEffect)
 SkillsMenuCommand(SkillMenuName97, UM_SummonName, UM_SummonDesc, $7F, NewSummonUsability, SummonEffect, SummonHover, SummonUnhover)
+SkillsMenuCommand(SkillMenuName98, UM_GoddessDance, UM_GoddessDanceDesc, $01, GoddessDanceUsability, GoddessDanceEffect)
+SkillsMenuCommand(SkillMenuName99, UM_Stride, UM_StrideDesc, $02, StrideUsability, StrideEffect)
+SkillsMenuCommand(SkillMenuName9A, UM_Detonate, UM_DetonateDesc, $03, DetonateUsability, DetonateEffect, FE7_AttackHover, FE7_AttackUnhover)
 
 UM_Separator

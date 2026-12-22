@@ -1,4 +1,9 @@
 {
+  "PathfinderID": 255,
+  "GoddessDanceID": 255,
+  "StrideID": 255,
+  "DetonateID": 255,
+  "ConcealedWeaponID": 255,
   "SolarBraceID": 255,
   "PickupID": 255,
   "PursuerID": 255,

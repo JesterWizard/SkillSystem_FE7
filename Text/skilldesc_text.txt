@@ -1476,6 +1476,27 @@ follow-ups attack twice.[X]
 Contrary: Invert the[N]
 effects of seal skills.[X]
 
+## SD_Pathfinder
+Pathfinder: Allies within 3 spaces can[N]
+use remaining movement after[N]
+any actions.[X]
+
+## SD_GoddessDance
+Goddess Dance: When used, all[N]
+adjacent allied units can[N]
+move again.[X]
+
+## SD_Stride
+Command: +Mov to allies within 3.[X]
+
+## SD_Detonate
+Detonate: Destroy equipped weapon[N]
+to deal remaining uses as damage.[X]
+
+## SD_ConcealedWeapon
+Concealed Weapon: Smuggle in your[N]
+equipped weapon into the arena.[X]
+
 ## SD_DancingBlade
 Dancing Blade: +4 Attack Speed[N]
 /-2 Damage when unit's Con[N]

@@ -1026,6 +1026,16 @@ ORG SkillIcon(PursuerID)
 #incbin "SkillIcons/Pursuer.dmp"
 ORG SkillIcon(ContraryID)
 #incbin "SkillIcons/Contrary.dmp"
+ORG SkillIcon(PathfinderID)
+#incbin "SkillIcons/Pathfinder.dmp"
+ORG SkillIcon(GoddessDanceID)
+#incbin "SkillIcons/GoddessDance.dmp"
+ORG SkillIcon(StrideID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(DetonateID)
+#incbin "SkillIcons/Detonate.dmp"
+ORG SkillIcon(ConcealedWeaponID)
+#incbin "SkillIcons/ConcealedWeapon.dmp"
 ORG SkillIcon(HeavyBladeID)
 #incbin "SkillIcons/HeavyBlade.dmp"
 

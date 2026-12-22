@@ -391,7 +391,26 @@ ORG ($2F248 + 4*(SWARP_ACTION_ID-1))
 POIN SwarpActionEntry
 ORG ($2F248 + 4*(DRAWBACK_ACTION_ID-1))
 POIN DrawBackActionEntry
+// action 0x1F: PlayerPhase's default path, then HighActionTable
+ORG $1CAFC
+WORD $801CB68
 POP
+
+ALIGN 4
+#include "SquadCommands/SquadCommands.lyn.event"
+POIN SkillTester
+WORD GoddessDanceID
+WORD StrideID
+
+ALIGN 4
+DetonateUsability:
+#include "Detonate/DetonateUsability.lyn.event"
+POIN SkillTester
+WORD DetonateID
+
+ALIGN 4
+DetonateEffect:
+#include "Detonate/DetonateEffect.lyn.event"
 
 ALIGN 4
 AttackEffect:
