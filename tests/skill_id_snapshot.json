@@ -1,4 +1,12 @@
 {
+  "SnowWarningID": 255,
+  "SandstreamID": 255,
+  "DrizzleID": 255,
+  "DroughtID": 255,
+  "AirlockID": 255,
+  "NonconformingID": 255,
+  "HighGroundID": 255,
+  "RunningStartID": 255,
   "AnalyticID": 255,
   "CatchingUpID": 255,
   "FlankID": 255,

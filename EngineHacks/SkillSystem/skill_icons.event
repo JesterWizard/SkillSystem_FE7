@@ -986,6 +986,22 @@ ORG SkillIcon(FlankID)
 #incbin "SkillIcons/Acrobat.dmp"
 ORG SkillIcon(MultiscaleID)
 #incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(SnowWarningID)
+#incbin "SkillIcons/SnowWarning.dmp"
+ORG SkillIcon(SandstreamID)
+#incbin "SkillIcons/Sandstream.dmp"
+ORG SkillIcon(DrizzleID)
+#incbin "SkillIcons/Drizzle.dmp"
+ORG SkillIcon(DroughtID)
+#incbin "SkillIcons/Drought.dmp"
+ORG SkillIcon(AirlockID)
+#incbin "SkillIcons/Airlock.dmp"
+ORG SkillIcon(NonconformingID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(HighGroundID)
+#incbin "SkillIcons/HighGround.dmp"
+ORG SkillIcon(RunningStartID)
+#incbin "SkillIcons/RunningStart.dmp"
 ORG SkillIcon(HeavyBladeID)
 #incbin "SkillIcons/HeavyBlade.dmp"
 

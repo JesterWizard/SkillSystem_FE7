@@ -1394,6 +1394,38 @@ target, deal 25% more damage.[X]
 Multiscale: Take half[N]
 damage when at full HP.[X]
 
+## SD_SnowWarning
+Snow Warning: On the first turn of the[N]
+map, set the weather condition to snowy.[X]
+
+## SD_Sandstream
+Sandstream: On the first turn of the map,[N]
+set the weather condition to a sand storm.[X]
+
+## SD_Drizzle
+Drizzle: On the first turn of the map,[N]
+set the weather condition to raining.[X]
+
+## SD_Drought
+Drought: On the first turn of the map,[N]
+set the weather condition to sunny.[X]
+
+## SD_Airlock
+Airlock: On the first turn of the map,[N]
+set the weather condition to clear.[X]
+
+## SD_Nonconforming
+Nonconforming: Invert the effects[N]
+of the weapon triangle.[X]
+
+## SD_HighGround
+High Ground: If on a fort, +2[N]
+range to all ranged weapon types.[X]
+
+## SD_RunningStart
+Running Start: +1 max attack range[N]
+with bows for every 2 tiles moved.[X]
+
 ## SD_DancingBlade
 Dancing Blade: +4 Attack Speed[N]
 /-2 Damage when unit's Con[N]

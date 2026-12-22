@@ -8,6 +8,22 @@ WORD HOARDERS_BANE_USE_CONVOY
 #include "DarkBargain.lyn.event" 
 #include "SoulSap.lyn.event" 
 
+ALIGN 4
+WeatherSkills:
+#include "WeatherSkills/WeatherSkills.lyn.event"
+POIN WeatherSkillTable
+POIN SkillTester
+
+ALIGN 4
+WeatherSkillTable:
+BYTE SnowWarningID 1
+BYTE SandstreamID 6
+BYTE DrizzleID 4
+BYTE DroughtID 5
+BYTE AirlockID 0
+BYTE 0 0
+ALIGN 4
+
 PUSH
 ORG $7006C // FE7 ProcMAExpBar_OnIncrement
 jumpToHack(MapAnimExpBar_Step)
