@@ -1,3 +1,16 @@
+Proc_SolarBrace:
+#include "SolarBrace/proc_solarbrace.lyn.event"
+POIN SkillTester
+WORD SolarBraceID
+WORD LiquidOozeID
+
+ALIGN 4
+Proc_Pickup:
+#include "Pickup/proc_pickup.lyn.event"
+POIN SkillTester
+WORD PickupID
+
+ALIGN 4
 Proc_Aegis:
 #include "Aegis/proc_aegis.lyn.event"
 POIN SkillTester
@@ -77,6 +90,7 @@ POIN SkillTester
 WORD AdeptID
 WORD AstraID
 WORD AetherID
+WORD PursuerID
 
 ALIGN 4
 Proc_Adept:

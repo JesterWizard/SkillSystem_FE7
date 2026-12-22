@@ -1018,6 +1018,14 @@ ORG SkillIcon(BlessingID)
 #incbin "SkillIcons/Acrobat.dmp"
 ORG SkillIcon(ArmsMasterID)
 #incbin "SkillIcons/ArmsMaster.dmp"
+ORG SkillIcon(SolarBraceID)
+#incbin "SkillIcons/SolarBrace.dmp"
+ORG SkillIcon(PickupID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(PursuerID)
+#incbin "SkillIcons/Pursuer.dmp"
+ORG SkillIcon(ContraryID)
+#incbin "SkillIcons/Contrary.dmp"
 ORG SkillIcon(HeavyBladeID)
 #incbin "SkillIcons/HeavyBlade.dmp"
 

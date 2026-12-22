@@ -292,6 +292,10 @@
 #define StunningSmileID 163
 #define KeenFighterID 84
 #define SteadyBrawlerID 44
+#define SolarBraceID SKILL_OFF
+#define PickupID SKILL_OFF
+#define PursuerID SKILL_OFF
+#define ContraryID SKILL_OFF
 #define PlusID SKILL_OFF
 #define MinusID SKILL_OFF
 #define PastelVeilID SKILL_OFF

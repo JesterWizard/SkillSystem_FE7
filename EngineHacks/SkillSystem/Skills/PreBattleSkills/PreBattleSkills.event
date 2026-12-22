@@ -507,6 +507,12 @@ POIN SkillTester
 WORD SwarmID
 
 ALIGN 4
+Pursuer:
+#include "Pursuer/Pursuer.lyn.event"
+POIN SkillTester
+WORD PursuerID
+
+ALIGN 4
 Analytic:
 #include "Analytic/Analytic.lyn.event"
 POIN SkillTester

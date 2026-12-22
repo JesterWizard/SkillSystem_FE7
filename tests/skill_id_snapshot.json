@@ -1,4 +1,8 @@
 {
+  "SolarBraceID": 255,
+  "PickupID": 255,
+  "PursuerID": 255,
+  "ContraryID": 255,
   "PlusID": 255,
   "MinusID": 255,
   "PastelVeilID": 255,

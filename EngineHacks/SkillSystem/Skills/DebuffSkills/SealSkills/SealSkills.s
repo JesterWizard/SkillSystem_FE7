@@ -4,6 +4,7 @@
 .equ ExtraUnitData, SealSkillList+4
 .equ ItemTableLocation, ExtraUnitData+4     @dont forget to add this to the master skill installer
 .equ FullMetalBodyID, ItemTableLocation+4
+.equ ContraryID, FullMetalBodyID+4
 
 mov r1,r5
 ldr r3, =0x8029c24                          @UpdateUnitFromBattleUnit
@@ -110,10 +111,17 @@ bx r0
 .type ApplyDebuff, %function 
 ApplyDebuff:
 @r0 is unit data, r1 is amount, r2 is nth stat
-push {r4-r6, lr}
+push {r4-r7, lr}
 @ r0 = unit 
 mov r4, r1
 mov r5, r2
+mov r6, r0
+ldr r1, ContraryID                          @ Contrary turns the seal into a boost
+ldr r3, SkillTester
+mov lr, r3
+.short 0xf800
+mov r7, r0
+mov r0, r6
 bl GetUnitDebuffEntry                       @ r0 = unit struct 
 mov r6, r0                                  @ debuff entry 
 lsl r3, r5, #2                              @ 4 bytes per 
@@ -125,6 +133,12 @@ ldr r2, =DebuffStatNumberOfBits_Link
 ldr r2, [r2] 
 bl UnpackData_Signed 
 mov r3, r0                                  @ value 
+cmp r7, #0
+beq NotContrary
+cmp r3, r4
+bge EndApplyDebuff                          @ already at least this boosted
+b NowStoreDebuff
+NotContrary:
 cmp r3, #0 
 blt Negative 
 sub r3, r4                                  @ new value 
@@ -152,7 +166,7 @@ ldr r2, [r2]
 bl PackData_Signed
 
 EndApplyDebuff:
-pop {r4-r6}
+pop {r4-r7}
 pop {r0} 
 bx r0 
 .ltorg 

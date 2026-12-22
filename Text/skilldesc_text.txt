@@ -1459,6 +1459,23 @@ consume weapon durability.[X]
 Arms Master: Unit can S rank more[N]
 than one weapon type.[X]
 
+## SD_SolarBrace
+Solar Brace: When initiating[N]
+combat, heal 25% of damage dealt.[X]
+
+## SD_Pickup
+Pickup: A luck % chance of obtaining the[N]
+enemy unit's last item upon death.[X]
+
+## SD_Pursuer
+Pursuer: If initiating, grants AS +5,[N]
+deal more damage = 25% of Spd, and[N]
+follow-ups attack twice.[X]
+
+## SD_Contrary
+Contrary: Invert the[N]
+effects of seal skills.[X]
+
 ## SD_DancingBlade
 Dancing Blade: +4 Attack Speed[N]
 /-2 Damage when unit's Con[N]
