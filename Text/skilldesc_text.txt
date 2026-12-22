@@ -1348,6 +1348,33 @@ combat, ignore 25% of enemy def/res.[X]
 Wonder Guard: Cannot be damaged by[N]
 weapons of the same type as the user's.[X]
 
+## SD_SandRush
+Sand Rush: If the weather is a sandstorm[N]
+then double this unit's attack speed.[X]
+
+## SD_SlushRush
+Slush Rush: If the weather is snow then[N]
+double this unit's attack speed.[X]
+
+## SD_SwiftSwim
+Swift Swim: If the weather is raining[N]
+then double this unit's attack speed.[X]
+
+## SD_SolarPower
+Solar Power: Under harsh sunlight, magic[N]
+weapons result in 25% more damage.[X]
+
+## SD_HeavyMetal
+HeavyMetal: Constitution +5.[X]
+
+## SD_SpeedBoost
+Speed Boost: Boosts movement by[N]
++1 per turn up to 6 turns.[X]
+
+## SD_Veteran
+Veteran: Experience gain[N]
+is x1.5.[X]
+
 ## SD_DancingBlade
 Dancing Blade: +4 Attack Speed[N]
 /-2 Damage when unit's Con[N]

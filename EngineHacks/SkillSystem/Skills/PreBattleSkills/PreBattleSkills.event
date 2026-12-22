@@ -449,6 +449,30 @@ WonderGuard:
 POIN SkillTester
 WORD WonderGuardID
 
+ALIGN 4
+SandRush:
+#include "SandRush/SandRush.lyn.event"
+POIN SkillTester
+WORD SandRushID
+
+ALIGN 4
+SlushRush:
+#include "SlushRush/SlushRush.lyn.event"
+POIN SkillTester
+WORD SlushRushID
+
+ALIGN 4
+SwiftSwim:
+#include "SwiftSwim/SwiftSwim.lyn.event"
+POIN SkillTester
+WORD SwiftSwimID
+
+ALIGN 4
+SolarPower:
+#include "SolarPower/SolarPower.lyn.event"
+POIN SkillTester
+WORD SolarPowerID
+
 #ifdef MODULAR_PRE_BATTLE_SKILLS
 	ALIGN 4
 	#include "ModularPreBattleSkills/ModularPreBattleSkill.event"

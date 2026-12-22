@@ -964,6 +964,20 @@ ORG SkillIcon(LunarBraceID)
 #incbin "SkillIcons/LunarBraceSkill.dmp"
 ORG SkillIcon(WonderGuardID)
 #incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(SandRushID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(SlushRushID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(SwiftSwimID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(SolarPowerID)
+#incbin "SkillIcons/SolarPower.dmp"
+ORG SkillIcon(HeavyMetalID)
+#incbin "SkillIcons/HeavyMetal.dmp"
+ORG SkillIcon(SpeedBoostID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(VeteranID)
+#incbin "SkillIcons/Acrobat.dmp"
 ORG SkillIcon(HeavyBladeID)
 #incbin "SkillIcons/HeavyBlade.dmp"
 

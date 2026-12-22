@@ -292,6 +292,13 @@
 #define StunningSmileID 163
 #define KeenFighterID 84
 #define SteadyBrawlerID 44
+#define SandRushID SKILL_OFF
+#define SlushRushID SKILL_OFF
+#define SwiftSwimID SKILL_OFF
+#define SolarPowerID SKILL_OFF
+#define HeavyMetalID SKILL_OFF
+#define SpeedBoostID SKILL_OFF
+#define VeteranID SKILL_OFF
 #define SuperLuckID SKILL_OFF
 #define TechnicianID SKILL_OFF
 #define LadyBladeID SKILL_OFF

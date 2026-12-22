@@ -53,6 +53,7 @@ POIN BiorhythmFunc
 #endif
 // FE8 ports. The ones that answer an opponent's skill edit this unit's own
 // stats, because the opponent's battle stats may not be computed yet.
+POIN SandRush SlushRush SwiftSwim SolarPower
 POIN Technician LadyBlade Decapitator
 POIN StoneBody TrueStrike LunarBrace
 POIN Merciless NoGuard CriticalPierce WonderGuard

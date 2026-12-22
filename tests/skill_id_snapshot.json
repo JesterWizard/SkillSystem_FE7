@@ -1,4 +1,11 @@
 {
+  "SandRushID": 255,
+  "SlushRushID": 255,
+  "SwiftSwimID": 255,
+  "SolarPowerID": 255,
+  "HeavyMetalID": 255,
+  "SpeedBoostID": 255,
+  "VeteranID": 255,
   "SuperLuckID": 255,
   "TechnicianID": 255,
   "LadyBladeID": 255,
