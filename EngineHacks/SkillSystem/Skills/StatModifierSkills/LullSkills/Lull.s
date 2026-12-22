@@ -1,663 +1,179 @@
 .thumb
 .align
 
-@if a rally bit is set, do an inverse stat modifier to put it back to neutral
-@defender is not a parameter when in stat modifiers so we have to mimic the effect of nullifying the stat directly by nullifying it in battle calcs that use the rally-modified stat; we just check the same bit and do an inverse effect on the calced stats as if they were initially calculated with a stat that much lower
+@ Pre-battle loop routine: cancel the rallies on the unit being calculated (r0)
+@ when its opponent (r1) has the matching Lull skill or Lull Spectrum.
+@ Rallies are already part of the unit's stats here, so undo their effect on the
+@ battle stats that the vanilla calculations just derived from them.
+@ FE7 keeps applied rallies in BWL (see StatGetters/_asm/RallyStat.s), not in
+@ the FE8 debuff entry, and each amount is read from the same word the stat
+@ getters add.
+
+.equ RALLY_FLAG_STR,  0x01
+.equ RALLY_FLAG_SKL,  0x02
+.equ RALLY_FLAG_SPD,  0x04
+.equ RALLY_FLAG_DEF,  0x08
+.equ RALLY_FLAG_RES,  0x10
+.equ RALLY_FLAG_LUK,  0x20
+.equ RALLY_FLAG_SPEC, 0x80
+.equ RALLY_FLAG_MAG,  0x100 @ kept above the BWL byte, merged in below
+
+.equ MAGIC_WEAPON, 0x42     @ magic sword | magic
+.equ WEAPON_ATTRIBUTES, 0x4C
+.equ ATTACK,  0x5A
+.equ DEFENSE, 0x5C
+.equ SPEED,   0x5E
+.equ HIT,     0x60
+.equ AVOID,   0x62
+.equ CRIT,    0x66
+.equ DODGE,   0x68
+
+@ r0 = amount of this stat's rally to cancel (0 = none)
+.macro lull_amount flag, amount, skill
+	ldr r0, =\flag
+	ldr r1, =\amount
+	ldr r2, =\skill
+	bl LullAmount
+.endm
 
 .global Lull
 .type Lull, %function
 Lull:
 push {r4-r7,r14}
-mov r4, r0              @ Attacker
-mov r5, r1              @ Defender
-
-bl GetUnitDebuffEntry 
-mov r6, r0 
-
-@ Rally mag 
-mov r0, r6 
-ldr r1, =MagRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq NoRallyMag
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullMagIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq NoRallyMag
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq NoRallyMag
-
-
-	@we subtract 4 from Attack if either magic bit is set on weapon (this works with or without strmag split)
-	mov r0,r4
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	beq NoRallyMag
-	
-	mov r0,r4
-	add r0,#0x5A
-	ldrh r1,[r0]
-	sub r1,#4
-	strh r1,[r0]
-	
-NoRallyMag:
-mov r0, r6 
-ldr r1, =SpecRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq RallyStr
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullMagIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq RallyStr
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq RallyStr
-
-	@we subtract 2 from Attack if either magic bit is set on weapon (this works with or without strmag split)
-	mov r0,r4
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	beq RallyStr
-	
-	mov r0,r4
-	add r0,#0x5A
-	ldrh r1,[r0]
-	sub r1,#2
-	strh r1,[r0]
-
-
-RallyStr:
-
-mov r0, r6 
-ldr r1, =StrRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq noStrRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullStrIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noStrRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noStrRally
-
-	@we subtract 4 from Attack if neither magic bit is set on weapon (this works with or without strmag split)
-	mov r0,r4
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	bne noStrRally
-	
-	mov r0,r4
-	add r0,#0x5A
-	ldrh r1,[r0]
-	sub r1,#4
-	strh r1,[r0]
-
-noStrRally:
-mov r0, r6 
-ldr r1, =SpecRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq RallySpd
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullStrIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq RallySpd
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq RallySpd
-
-	@we subtract 2 from Attack if neither magic bit is set on weapon (this works with or without strmag split)
-	mov r0,r4
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	bne RallySpd
-	
-	mov r0,r4
-	add r0,#0x5A
-	ldrh r1,[r0]
-	sub r1,#2
-	strh r1,[r0]
-
-RallySpd:
-
-mov r0, r6 
-ldr r1, =SpdRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq noSpdRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpdIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noSpdRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noSpdRally
-
-	@we subtract 4 from AS
-	mov r0,r4
-	add r0,#0x5E
-	ldrh r1,[r0]
-        mov r2,r1       @hold on to AS for a moment
-	cmp r1,#4
-	blt NoAS
-	sub r1,#4
-	b StrAS
-	NoAS:
-	mov r1,#0
-	StrAS:
-	strh r1,[r0]
-	
-	@using old AS and new AS, get the difference
-	sub r2,r1
-        lsl r2,#1       @multiply it by 2
-	@now we get Avoid
-	mov r0,r4
-        add r0,#0x62    @avoid
-	ldrb r1,[r0]
-        sub r1,r2       @subtract (change in AS)*2 from avoid to simulate speed debuff
-	strb r1,[r0]
-	
-
-noSpdRally:
-@Rally Spectrum
-mov r0, r6 
-ldr r1, =SpecRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq SklRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpdIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq SklRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq SklRally
-
-	@we subtract 2 from AS
-	mov r0,r4
-	add r0,#0x5E
-	ldrh r1,[r0]
-        mov r2,r1       @hold on to AS for a moment
-	cmp r1,#2
-	blt NoAS2
-	sub r1,#2
-	b StrAS2
-	NoAS2:
-	mov r1,#0
-	StrAS2:
-	strh r1,[r0]
-	
-	@using old AS and new AS, get the difference
-	sub r2,r1
-        lsl r2,#1       @multiply it by 2
-	@now we get Avoid
-	mov r0,r4
-        add r0,#0x62    @avoid
-	ldrb r1,[r0]
-        sub r1,r2       @subtract (change in AS)*2 from avoid to simulate speed debuff
-	strb r1,[r0]
-
-SklRally:
-
-mov r0, r6 
-ldr r1, =SklRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq noSklRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSklIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noSklRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noSklRally
-
-	@we subtract 8 hit and 2 crit to simulate -4 skill
-	mov r0,r4
-        add r0,#0x60    @hit
-	ldrh r1,[r0]
-	sub r1,#8
-	strh r1,[r0]
-
-	mov r0,r4
-        add r0,#0x66    @crit
-	ldrh r1,[r0]
-	sub r1,#2
-	strh r1,[r0]
-
-noSklRally:
-@Rally Spectrum
-mov r0, r6 
-ldr r1, =SpecRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq LckRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSklIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq LckRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq LckRally
-
-	@we subtract 4 hit and 1 crit to simulate -2 skill
-	mov r0,r4
-        add r0,#0x60    @hit
-	ldrh r1,[r0]
-	sub r1,#4
-	strh r1,[r0]
-
-	mov r0,r4
-        add r0,#0x66    @crit
-	ldrh r1,[r0]
-	sub r1,#1
-	strh r1,[r0]
-
-LckRally:
-mov r0, r6 
-ldr r1, =LukRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq noLuckRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullLckIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noLuckRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noLuckRally
-
-	@we subtract 2 hit 4 avoid 4 crit avoid to simulate -4 luck
-	
-	mov r0,r4
-        add r0,#0x60    @hit
-	ldrh r1,[r0]
-	sub r1,#2
-	strh r1,[r0]
-	
-	mov r0,r4
-        add r0,#0x62    @avoid
-	ldrh r1,[r0]
-	sub r1,#4
-	strh r1,[r0]
-	
-	mov r0,r4
-        add r0,#0x68    @crit avoid
-	ldrh r1,[r0]
-	sub r1,#4
-	strh r1,[r0]
-	
-
-noLuckRally:
-@Rally Spectrum
-mov r0, r6 
-ldr r1, =SpecRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq ResRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullLckIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq ResRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq ResRally
-
-	@we subtract 1 hit 2 avoid 2 crit avoid to simulate -2 luck
-	
-	mov r0,r4
-        add r0,#0x60    @hit
-	ldrh r1,[r0]
-	sub r1,#1
-	strh r1,[r0]
-	
-	mov r0,r4
-        add r0,#0x62    @avoid
-	ldrh r1,[r0]
-	sub r1,#2
-	strh r1,[r0]
-	
-	mov r0,r4
-        add r0,#0x68    @crit avoid
-	ldrh r1,[r0]
-	sub r1,#2
-	strh r1,[r0]
-
-ResRally:
-mov r0, r6 
-ldr r1, =ResRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq noResRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullResIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noResRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noResRally
-
-	@we subtract 4 defense if either magic bit is set on opponents weapon (this works with or without strmag split)
-	mov r0,r5
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	beq noResRally
-	
-	mov r0,r4
-        add r0,#0x5C    @defense
-	ldrb r1,[r0]
-	sub r1,#4
-	strb r1,[r0]
-	
-
-noResRally:
-@Rally Spectrum
-mov r0, r6 
-ldr r1, =SpecRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq DefRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullResIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq DefRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq DefRally
-
-	@we subtract 2 defense if either magic bit is set on opponent's weapon (this works with or without strmag split)
-	mov r0,r5
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	beq DefRally
-	
-	mov r0,r4
-        add r0,#0x5C    @defense
-	ldrb r1,[r0]
-	sub r1,#2
-	strb r1,[r0]
-
-DefRally:
-
-mov r0, r6 
-ldr r1, =DefRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq noDefRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullDefIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noDefRally
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq noDefRally
-
-	@we subtract 4 defense if neither magic bit is set on opponent's weapon (this works with or without strmag split)
-	mov r0,r5
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	beq noDefRally
-	
-	mov r0,r4
-        add r0,#0x5C    @defense
-	ldrb r1,[r0]
-	sub r1,#4
-	strb r1,[r0]
-
-noDefRally:
-mov r0, r6 
-ldr r1, =SpecRallyOffset_Link
-ldr r1, [r1] 
-bl CheckBit
-cmp r0, #0 
-beq GoBack
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullDefIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq GoBack
-
-	@check enemy for relevant lull skills
-	ldr r0,=SkillTester
-	mov r14,r0
-	mov r0,r5
-	ldr r1,=LullSpectrumIDLink
-	ldrb r1,[r1]
-	.short 0xF800
-	cmp r0,#0
-	beq GoBack
-
-	@we subtract 2 defense if neither magic bit is set on opponent's weapon (this works with or without strmag split)
-	mov r0,r5
-	add r0,#0x4C
-	ldr r0,[r0]
-	ldr r1,=#0x00000042
-	and r0,r1
-	cmp r0,#0
-	beq GoBack
-	
-	mov r0,r4
-        add r0,#0x5C    @defense
-	ldrb r1,[r0]
-	sub r1,#2
-	strb r1,[r0]
+mov r4, r0              @ unit whose battle stats are adjusted
+mov r5, r1              @ opponent
+
+bl GetUnitBwlRallyFlags
+mov r6, r0
+mov r0, r4
+bl GetUnitRallyMagFlag
+lsl r0, #8
+orr r6, r0
+cmp r6, #0
+beq GoBack              @ not rallied: no skill lookups
+
+ldr r0, =SkillTester
+mov r14, r0
+mov r0, r5
+ldr r1, =LullSpectrumIDLink
+ldrb r1, [r1]
+.short 0xF800
+mov r7, r0              @ opponent has Lull Spectrum
+
+@ Str and Mag both land in Attack; the weapon decides which one counts.
+ldr r0, [r4, #WEAPON_ATTRIBUTES]
+mov r1, #MAGIC_WEAPON
+tst r0, r1
+bne MagicAttack
+lull_amount RALLY_FLAG_STR, StrRallyAmount_Link, LullStrIDLink
+b ApplyAttack
+MagicAttack:
+lull_amount RALLY_FLAG_MAG, MagRallyAmount_Link, LullMagIDLink
+ApplyAttack:
+mov r1, #ATTACK
+bl Lower
+
+@ Def or Res: the opponent's weapon decides which one is in use.
+ldr r0, [r5, #WEAPON_ATTRIBUTES]
+mov r1, #MAGIC_WEAPON
+tst r0, r1
+bne UseRes
+lull_amount RALLY_FLAG_DEF, DefRallyAmount_Link, LullDefIDLink
+b ApplyDefense
+UseRes:
+lull_amount RALLY_FLAG_RES, ResRallyAmount_Link, LullResIDLink
+ApplyDefense:
+mov r1, #DEFENSE
+bl Lower
+
+@ Speed: Avoid loses twice whatever Attack Speed actually lost.
+lull_amount RALLY_FLAG_SPD, SpdRallyAmount_Link, LullSpdIDLink
+mov r1, #SPEED
+ldrsh r3, [r4, r1]      @ Attack Speed before
+bl Lower
+mov r1, #SPEED
+ldrsh r0, [r4, r1]
+sub r0, r3, r0
+lsl r0, #1
+mov r1, #AVOID
+bl Lower
+
+@ Skill: Hit is skl*2, Crit is skl/2.
+lull_amount RALLY_FLAG_SKL, SklRallyAmount_Link, LullSklIDLink
+mov r3, r0
+lsl r0, #1
+mov r1, #HIT
+bl Lower
+lsr r0, r3, #1
+mov r1, #CRIT
+bl Lower
+
+@ Luck: Hit is lck/2, Avoid and Dodge are lck.
+lull_amount RALLY_FLAG_LUK, LukRallyAmount_Link, LullLckIDLink
+mov r3, r0
+lsr r0, #1
+mov r1, #HIT
+bl Lower
+mov r0, r3
+mov r1, #AVOID
+bl Lower
+mov r1, #DODGE
+bl Lower
 
 GoBack:
 pop {r4-r7}
 pop {r0}
 bx r0
 
+@ in: r0 = rally flag, r1 = &amount, r2 = &skill ID (r5 opponent, r6 flags, r7 has Spectrum)
+@ out: r0 = rally bonus on this stat (its own rally + Rally Spectrum) if the
+@      opponent may cancel it, else 0
+LullAmount:
+push {r4,r14}
+mov r4, #0
+tst r6, r0
+beq NoSingleRally
+ldr r4, [r1]
+NoSingleRally:
+                        @ Spectrum adds to every stat
+mov r0, #RALLY_FLAG_SPEC
+tst r6, r0
+beq NoSpectrumRally
+ldr r0, =SpecRallyAmount_Link
+ldr r0, [r0]
+add r4, r0
+NoSpectrumRally:
+cmp r4, #0
+beq AmountDone
+cmp r7, #0
+bne AmountDone
+ldr r0, =SkillTester
+mov r14, r0
+mov r0, r5
+ldrb r1, [r2]
+.short 0xF800
+cmp r0, #0
+bne AmountDone
+mov r4, #0
+AmountDone:
+mov r0, r4
+pop {r4}
+pop {r1}
+bx r1
+
+@ in: r0 = amount, r1 = battle stat offset. Halfword, floored at 0.
+@ Only clobbers r2, so r0 and r3 survive the call.
+Lower:
+cmp r0, #0
+beq LowerDone
+ldrsh r2, [r4, r1]
+sub r2, r2, r0
+bpl StoreStat
+mov r2, #0
+StoreStat:
+strh r2, [r4, r1]
+LowerDone:
+bx r14
+
 .ltorg
 .align
-
