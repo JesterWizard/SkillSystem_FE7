@@ -486,8 +486,25 @@ POIN PostStatsList
 ALIGN 4
 PostStatsList:
 // order matters: flat damage first, then the multipliers
-POIN Analytic CatchingUp Flank Multiscale
+POIN Analytic CatchingUp FactionSlayer Flank Swarm Multiscale
 POIN 0
+
+ALIGN 4
+FactionSlayer:
+#include "FactionSlayer/FactionSlayer.lyn.event"
+POIN SkillTester
+WORD FactionSlayerID
+POIN FactionSlayerUnitList
+
+ALIGN 4
+FactionSlayerUnitList: // character IDs, 0 ends. Edit to choose the faction.
+BYTE 0
+
+ALIGN 4
+Swarm:
+#include "Swarm/Swarm.lyn.event"
+POIN SkillTester
+WORD SwarmID
 
 ALIGN 4
 Analytic:

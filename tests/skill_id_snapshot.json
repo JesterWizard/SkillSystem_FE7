@@ -1,4 +1,12 @@
 {
+  "PlusID": 255,
+  "MinusID": 255,
+  "PastelVeilID": 255,
+  "PoisonPointID": 255,
+  "FactionSlayerID": 255,
+  "SwarmID": 255,
+  "BlessingID": 255,
+  "ArmsMasterID": 255,
   "SnowWarningID": 255,
   "SandstreamID": 255,
   "DrizzleID": 255,

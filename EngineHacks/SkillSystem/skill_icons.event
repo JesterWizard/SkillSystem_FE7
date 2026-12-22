@@ -1002,6 +1002,22 @@ ORG SkillIcon(HighGroundID)
 #incbin "SkillIcons/HighGround.dmp"
 ORG SkillIcon(RunningStartID)
 #incbin "SkillIcons/RunningStart.dmp"
+ORG SkillIcon(PlusID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(MinusID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(PastelVeilID)
+#incbin "SkillIcons/PastelVeil.dmp"
+ORG SkillIcon(PoisonPointID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(FactionSlayerID)
+#incbin "SkillIcons/FactionSlayer.dmp"
+ORG SkillIcon(SwarmID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(BlessingID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(ArmsMasterID)
+#incbin "SkillIcons/ArmsMaster.dmp"
 ORG SkillIcon(HeavyBladeID)
 #incbin "SkillIcons/HeavyBlade.dmp"
 

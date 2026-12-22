@@ -292,6 +292,14 @@
 #define StunningSmileID 163
 #define KeenFighterID 84
 #define SteadyBrawlerID 44
+#define PlusID SKILL_OFF
+#define MinusID SKILL_OFF
+#define PastelVeilID SKILL_OFF
+#define PoisonPointID SKILL_OFF
+#define FactionSlayerID SKILL_OFF
+#define SwarmID SKILL_OFF
+#define BlessingID SKILL_OFF
+#define ArmsMasterID SKILL_OFF
 #define SnowWarningID SKILL_OFF
 #define SandstreamID SKILL_OFF
 #define DrizzleID SKILL_OFF

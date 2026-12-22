@@ -57,6 +57,7 @@ POIN SandRush SlushRush SwiftSwim SolarPower
 POIN Technician LadyBlade Decapitator
 POIN StoneBody TrueStrike LunarBrace
 POIN Merciless NoGuard CriticalPierce WonderGuard
+POIN PastelVeil
 POIN 0
 
 #define AuraSkillEntry(skillID) "PUSH; ORG AuraSkillTable + skillID; BYTE 0x1; POP"
@@ -99,6 +100,7 @@ AuraSkillEntry(SpurResID)
 AuraSkillEntry(VoiceOfPeaceID)
 AuraSkillEntry(WhitePoolID)
 AuraSkillEntry(BlueFlameID)
+AuraSkillEntry(PastelVeilID)
 
 PUSH
 ORG 0x28484 //FE7 -> FE8 0x2a3f8

@@ -16,7 +16,7 @@ AxeFaithArmsthrift:
 ArmsthriftAxeFaith:
 #include "Armsthrift/armsthriftaxefaith.lyn.event"
 POIN SkillTester|1
-WORD ArmsthriftID AxeFaithID
+WORD ArmsthriftID AxeFaithID BlessingID
 
 ALIGN 4
 DazzleCheck:

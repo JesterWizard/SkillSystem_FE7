@@ -7,6 +7,7 @@ pSpeedModifiers: // Speed
 	POIN prAddUnitSpeed prHalveIfRescuing prHalveIfCapturing 
 	POIN prDebuffSpd 
 	POIN prAddEquipSpeed prItemPassiveSpeed prRallySpd prLifeAndDeathBonus prSkillFury prResolve prDefiantSpd prPushSpd
+	POIN prPlusMinus
 	#ifdef DEBUFFS_MIN_ZERO
 	POIN prMinZero
 	#endif

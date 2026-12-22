@@ -1426,6 +1426,39 @@ range to all ranged weapon types.[X]
 Running Start: +1 max attack range[N]
 with bows for every 2 tiles moved.[X]
 
+## SD_Plus
+Plus: +4 to all stats for adjacent[N]
+units with the 'Minus' skill.[X]
+
+## SD_Minus
+Minus: +4 to all stats for adjacent[N]
+units with the 'Plus' skill.[X]
+
+## SD_PastelVeil
+SD_PastelVeil: Allies[N]
+in a 3 tile radius are[N]
+immune to poison.[X]
+
+## SD_PoisonPoint
+Poison Point: Inflict the poison status at[N]
+the end of the battle.[X]
+
+## SD_FactionSlayer
+"Faction" Slayer: Deal 2x calculated[N]
+damage to specific opponents.[X]
+
+## SD_Swarm
+Swarm: If an adjacent target is[N]
+surrounded, deal 50% more damage.[X]
+
+## SD_Blessing
+Blessing: Guaranteed to not[N]
+consume weapon durability.[X]
+
+## SD_ArmsMaster
+Arms Master: Unit can S rank more[N]
+than one weapon type.[X]
+
 ## SD_DancingBlade
 Dancing Blade: +4 Attack Speed[N]
 /-2 Damage when unit's Con[N]

@@ -8,6 +8,7 @@ _ReturnLocation   = 0x080294C8+1
 LUnitHasSkill      = EALiterals+0x00
 LArmsthriftSkillID = EALiterals+0x04
 LAxeFaithSkillID   = EALiterals+0x08
+LBlessingSkillID   = EALiterals+0x0C
 
 @ Hook from 0x08029498 (FE7 BattleGenerateHitEffects durability check)
 @ r2 is &gBattleHitIterator
@@ -72,6 +73,14 @@ NonArmsthrift:
 	beq  End
 
 NonAxeFaith:
+	@ Blessing: weapons never lose durability
+	mov r0, r5
+	ldr r1, LBlessingSkillID
+	ldr r3, LUnitHasSkill
+	bl CallR3
+	cmp r0, #0
+	bne End
+
 	@ Same sequence as vanilla 0x080294AE: r4 = &weapon, then GetItemAfterUse
 	mov r4, r5
 	add r4, #0x48
@@ -102,3 +111,4 @@ EALiterals:
 	@ POIN SkillTester|1
 	@ WORD ArmsthriftID
 	@ WORD AxeFaithID
+	@ WORD BlessingID

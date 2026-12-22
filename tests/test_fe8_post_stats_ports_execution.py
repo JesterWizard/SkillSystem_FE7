@@ -123,7 +123,7 @@ class WiringTests(unittest.TestCase):
     def test_list_holds_the_four_skills(self):
         text = (PB / "PreBattleSkills.event").read_text(encoding="utf-8")
         self.assertIn("ORG 0x2843C\njumpToHack(PostStatsLoop)", text.replace("\r\n", "\n"))
-        self.assertIn("POIN Analytic CatchingUp Flank Multiscale", text)
+        self.assertIn("POIN Analytic CatchingUp FactionSlayer Flank Swarm Multiscale", text)
 
 
 if __name__ == "__main__":

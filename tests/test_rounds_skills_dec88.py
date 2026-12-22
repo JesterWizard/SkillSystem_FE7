@@ -94,17 +94,19 @@ class ArmsthriftExecutionTests(unittest.TestCase):
         except ImportError as exc:
             raise unittest.SkipTest(f"thumb harness unavailable: {exc}")
 
-    def _weapon_after(self, skill, roll, miss=False, attrs=0):
+    def _weapon_after(self, skill, roll, miss=False, attrs=0, blessing=False):
         from Tools.thumb_harness import Harness, assemble, symbol_offsets
 
         raw = assemble(ARM_S)
         off = symbol_offsets(ARM_S)
-        code = bytearray(raw + bytes(12))
+        code = bytearray(raw + bytes(16))
         struct.pack_into(
-            "<III", code, off["EALiterals"], STUB | 1, ARMSTHRIFT_ID, AXEFAITH_ID
+            "<IIII", code, off["EALiterals"], STUB | 1, ARMSTHRIFT_ID, AXEFAITH_ID, 3
         )
         h = Harness(bytes(code), skill_present=False)
-        h.seed(STUB, bytes.fromhex("01207047" if skill else "00207047"))
+        # return r1 == ARMSTHRIFT (if held), or r1 == 3 (Blessing, if held)
+        want = ARMSTHRIFT_ID if skill else (3 if blessing else 0xFF)
+        h.seed(STUB, struct.pack("<5H", 0x2000, 0x2900 | want, 0xD100, 0x2001, 0x4770))
         h.seed(ROLL_RN, bytes.fromhex("01207047" if roll else "00207047"))
         h.seed(AFTER_USE, bytes.fromhex("AA207047"))
         bu = bytearray(0x80)
@@ -123,6 +125,9 @@ class ArmsthriftExecutionTests(unittest.TestCase):
 
     def test_failed_roll_consumes(self):
         self.assertEqual(self._weapon_after(True, False), USED_WEAPON)
+
+    def test_blessing_never_consumes(self):
+        self.assertEqual(self._weapon_after(False, False, blessing=True), 0x1122)
 
     def test_no_skill_consumes(self):
         self.assertEqual(self._weapon_after(False, True), USED_WEAPON)
