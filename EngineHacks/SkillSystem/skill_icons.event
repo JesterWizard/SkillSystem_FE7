@@ -978,6 +978,14 @@ ORG SkillIcon(SpeedBoostID)
 #incbin "SkillIcons/Acrobat.dmp"
 ORG SkillIcon(VeteranID)
 #incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(AnalyticID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(CatchingUpID)
+#incbin "SkillIcons/CatchingUp.dmp"
+ORG SkillIcon(FlankID)
+#incbin "SkillIcons/Acrobat.dmp"
+ORG SkillIcon(MultiscaleID)
+#incbin "SkillIcons/Acrobat.dmp"
 ORG SkillIcon(HeavyBladeID)
 #incbin "SkillIcons/HeavyBlade.dmp"
 

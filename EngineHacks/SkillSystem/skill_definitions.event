@@ -292,6 +292,10 @@
 #define StunningSmileID 163
 #define KeenFighterID 84
 #define SteadyBrawlerID 44
+#define AnalyticID SKILL_OFF
+#define CatchingUpID SKILL_OFF
+#define FlankID SKILL_OFF
+#define MultiscaleID SKILL_OFF
 #define SandRushID SKILL_OFF
 #define SlushRushID SKILL_OFF
 #define SwiftSwimID SKILL_OFF

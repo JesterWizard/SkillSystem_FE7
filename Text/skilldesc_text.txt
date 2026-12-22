@@ -1375,6 +1375,25 @@ Speed Boost: Boosts movement by[N]
 Veteran: Experience gain[N]
 is x1.5.[X]
 
+## SD_Analytic
+Analytic: +10 attack if speed is less than[N]
+opponent's by 4 or more, if between 1-3[N]
+poits, then +5 attack.[X]
+
+## SD_CatchingUp
+Catching Up: If foe doubles unit, unit's[N]
+damage increases by the amount foe is[N]
+above the doubling threshold.[X]
+
+## SD_Flank
+Flank: If an ally is on the[N]
+opposite side of an adjacent[N]
+target, deal 25% more damage.[X]
+
+## SD_Multiscale
+Multiscale: Take half[N]
+damage when at full HP.[X]
+
 ## SD_DancingBlade
 Dancing Blade: +4 Attack Speed[N]
 /-2 Damage when unit's Con[N]

@@ -473,6 +473,46 @@ SolarPower:
 POIN SkillTester
 WORD SolarPowerID
 
+PUSH
+ORG 0x2843C
+jumpToHack(PostStatsLoop)
+POP
+
+ALIGN 4
+PostStatsLoop:
+#include "PostStats/PostStatsLoop.lyn.event"
+POIN PostStatsList
+
+ALIGN 4
+PostStatsList:
+// order matters: flat damage first, then the multipliers
+POIN Analytic CatchingUp Flank Multiscale
+POIN 0
+
+ALIGN 4
+Analytic:
+#include "Analytic/Analytic.lyn.event"
+POIN SkillTester
+WORD AnalyticID
+
+ALIGN 4
+CatchingUp:
+#include "CatchingUp/CatchingUp.lyn.event"
+POIN SkillTester
+WORD CatchingUpID
+
+ALIGN 4
+Flank:
+#include "Flank/Flank.lyn.event"
+POIN SkillTester
+WORD FlankID
+
+ALIGN 4
+Multiscale:
+#include "Multiscale/Multiscale.lyn.event"
+POIN SkillTester
+WORD MultiscaleID
+
 #ifdef MODULAR_PRE_BATTLE_SKILLS
 	ALIGN 4
 	#include "ModularPreBattleSkills/ModularPreBattleSkill.event"
