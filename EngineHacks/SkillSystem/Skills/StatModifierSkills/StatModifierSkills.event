@@ -18,6 +18,9 @@ WORD ResolveID
 
 #include "PushSkills/PushSkills.event"
 
+// Runs from the pre-battle loop, not a stat getter.
+#include "LullSkills/LullSkills.event"
+
 #include "Guts/Guts.lyn.event" 
 ALIGN 4 
 StrongConAmount_Link: 
