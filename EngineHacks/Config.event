@@ -149,6 +149,11 @@
 // Rescue, convoy, trap and memory-write helpers for chapter events.
 #define EVENT_TOOLS
 
+// Test chapter: a new map, units, dialogue and events in place of the Lyn
+// mode prologue (Events/TestChapter, Maps/TestChapter.tmx). Off by default
+// so the story is unchanged.
+//#define USE_TEST_MAP
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================

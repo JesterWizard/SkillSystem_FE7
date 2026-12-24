@@ -1,0 +1,107 @@
+// A small FE7 test chapter: map, units, dialogue, a talk, a house, two shops
+// and an ending. Installed only when USE_TEST_MAP is defined in
+// EngineHacks/Config.event. It takes the place of the Lyn mode prologue, so
+// starting a new game plays it. See Events/README.md.
+
+#define TestLyn   0x03
+#define TestKent  0x2F
+#define TestSain  0x30
+#define TestBandit1 0x87
+#define TestBandit2 0x88
+
+// Chapter title and objective (chapter 0's entry in the chapter data table)
+PUSH
+ORG ChapterDataTable+0x70
+SHORT TestChapterTitle TestChapterTitle
+ORG ChapterDataTable+0x8C
+SHORT TestChapterGoalStatus TestChapterGoal
+POP
+
+// Chapter 0 reads its events from asset table slot 6
+EventPointerTable(6, TestChapterEvents)
+
+ALIGN 4
+TestChapterEvents:
+POIN TestTurnEvents TestCharacterEvents TestLocationEvents TestMiscEvents
+POIN TestTraps TestTraps
+POIN TestEnemies TestEnemies TestEnemies TestEnemies // Eliwood NM/HM, Hector NM/HM
+POIN TestAllies TestAllies TestAllies TestAllies
+POIN TestOpening TestEnding
+
+TestTurnEvents:
+OpeningTurnEvent(TestOpening)
+END_MAIN
+
+TestCharacterEvents:
+CharacterEventBothWays(8, TestTalk, TestLyn, TestSain)
+END_MAIN
+
+TestLocationEvents:
+House(9, TestHouse, 1, 4)
+Armory(TestArmory, 5, 1)
+Vendor(TestVendor, 7, 1)
+END_MAIN
+
+TestMiscEvents:
+DefeatAll(TestEnding)
+CauseGameOverIfLordDies
+END_MAIN
+
+ALIGN 4
+TestAllies:
+UNIT TestLyn LynLord 0x00 Level(1, Ally, 0) [0,6] [2,6] [SlimSword, Vulnerary] NoAI
+UNIT TestSain Cavalier TestLyn Level(1, Ally, 0) [0,7] [3,7] [IronLance, Vulnerary] NoAI
+UNIT
+
+ALIGN 4
+TestEnemies:
+UNIT TestBandit1 Brigand 0x00 Level(1, Enemy, 0) [14,4] [11,4] [IronAxe] [0x00,0x03,0x09,0x20]
+UNIT TestBandit2 Brigand TestBandit1 Level(1, Enemy, 0) [14,6] [12,6] [IronAxe] [0x00,0x03,0x09,0x20]
+UNIT
+
+ALIGN 4
+TestOpening:
+LOU1 TestAllies
+ENUN
+LOU1 TestEnemies
+ENUN
+// The screen is still black after the title card. Talk over a background,
+// which REMA then clears to leave the map.
+HIDEMAP
+BACG 0x02
+FADU 16
+SHOWMAP
+TEX1 TestChapterIntro
+REMA
+ENDA
+
+ALIGN 4
+TestTalk:
+MUSI
+TEX1 TestChapterTalk
+REMA
+MUNO
+ENDA
+
+ALIGN 4
+TestHouse:
+VillageEventItem(TestChapterHouse, 0x00, Vulnerary)
+
+ALIGN 4
+TestEnding:
+TEX1 TestChapterOutro
+REMA
+MoveToChapter(1)
+ENDA
+
+ALIGN 4
+TestArmory:
+SHORT IronSword SlimSword IronLance IronAxe 0
+
+ALIGN 4
+TestVendor:
+SHORT Vulnerary 0
+
+ALIGN 4
+TestTraps:
+ENDTRAP
