@@ -11,6 +11,7 @@ PostCombatLoop:
 
 PostCombatSkills: //I like having savage blow as the first one because it makes the activation sound play first
 POIN SavageBlow Despoil Lifetaker Fury BreathOfLife PoisonStrike GrislyWound
+POIN LullMov // before Canto, so a re-move sees the lowered movement
 POIN Canto CantoPlus Gridmaster Galeforce FailGale ReMove Powerstaff CulturedPostCombat
 POIN PoisonPoint Pathfinder
 #ifdef ENABLE_BUFF_SKILLS

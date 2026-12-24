@@ -1197,8 +1197,8 @@ Lull Spectrum: Negates the[N]
 effects of rallies on opponent.[X]
 
 ## SD_LullMov
-Lull Mov: Negates the effects[N]
-of rallies on opponent's movement.[X]
+Lull Mov: After combat, ends[N]
+Rally Mov on the foe.[X]
 
 ## SD_Shade
 Shade: Enemies are less[N]

@@ -24,3 +24,9 @@ BYTE LullMagID
 
 
 
+
+// Lull Mov runs after combat, from PostCombatSkills.
+ALIGN 4
+#include "LullMov.lyn.event"
+POIN SkillTester
+WORD LullMovID
