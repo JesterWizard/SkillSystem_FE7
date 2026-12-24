@@ -22,6 +22,7 @@
 	.type RallyFx_OnLoop, function
 	.type RallyFx_OnEnd,  function
 
+.global RallyFxProc
 RallyFxProc:
 	.word 1, RallyFxProc.name
 
@@ -44,7 +45,8 @@ RallyFxProc.name:
 	.align
 
 RallyFx_OnInit:
-	push {lr}
+	push {r4, lr}
+	mov r4, r0
 
 	@ Set [proc+2C] to 0
 	@ It will be our clock
@@ -94,10 +96,7 @@ RallyFx_OnInit:
 0:
 	@ TODO: use another palette for aura effect
 
-	ldr r0, =gActiveUnit
-	ldr r0, [r0]
-
-	bl GetUnitRallyBits
+	ldr r0, [r4, #0x30]		@ rally bits
 
 	mov r1, #0
 
@@ -106,7 +105,7 @@ RallyFx_OnInit:
 	tst r0, r2
 	beq 1f
 
-	lsr r2, r0
+	cmp r0, #1
 	bne 2f
 
 	@ load palette corresponding to rally type
@@ -135,6 +134,7 @@ RallyFx_OnInit:
 
 	bl BXR3
 
+	pop {r4}
 	pop {r1}
 	bx r1
 
@@ -208,185 +208,23 @@ RallyFx_OnLoop.break:
 	RALLY_FX_PERIOD = 0x28
 	GetUnit = 0x08018d0c|1
 
+@ r0 = rally bits, picks the aura colour.
 StartRallyFx:
-	push {lr}
-	ldr r0, =RallySeqProc
+	push {r4, lr}
+	mov r4, r0
+	ldr r0, =RallyFxProc
 	mov r1, #3
 	ldr r3, =StartProc
 	bl BXR3
+	cmp r0, #0
+	beq StartRallyFx_End
+	str r4, [r0, #0x30]		@ OnInit runs after the proc's first sleep
+StartRallyFx_End:
+	pop {r4}
 	pop {r3}
 BXR3:
 	bx r3
 .ltorg
-
-.align
-
-.global RallySeqProc
-RallySeqProc:
-	.word 1, RallyFxProc.name
-	.word 2, LockGame
-	.word 2, RallySeq_OnInit
-	.word 3, RallySeq_OnLoop
-	.word 2, UnlockGame
-	.word 0, 0
-
-.align
-
-.global RallySeq_OnInit
-.type RallySeq_OnInit, %function
-RallySeq_OnInit:
-	push {r4-r6, lr}
-	mov r4, r0
-	mov r0, #0
-	str r0, [r4, #0x2C]
-	mov r1, #0x2E
-	strb r0, [r4, r1]
-	ldr r3, =RallyAuraCheck
-	bl BXR3
-	cmp r0, #0
-	beq RallySeq_OnInit.start
-	mov r5, r0
-	mov r6, r4
-	add r6, #0x38
-	mov r1, #15
-RallySeq_OnInit.copy:
-	ldrb r0, [r5]
-	strb r0, [r6]
-	add r5, #1
-	add r6, #1
-	cmp r0, #0
-	beq RallySeq_OnInit.start
-	sub r1, #1
-	bne RallySeq_OnInit.copy
-	mov r0, #0
-	strb r0, [r6]
-RallySeq_OnInit.start:
-	mov r0, r4
-	bl RallySeq_GetNextUnit
-	cmp r0, #0
-	beq RallySeq_OnInit.end
-	ldr r3, =GetUnit
-	bl BXR3
-	mov r1, r4
-	bl StartBarrierOnUnit
-RallySeq_OnInit.end:
-	pop {r4-r6}
-	pop {r1}
-	bx r1
-	.pool
-
-.align
-
-.global RallySeq_OnLoop
-.type RallySeq_OnLoop, %function
-RallySeq_OnLoop:
-	push {r4, lr}
-	mov r4, r0
-	mov r0, r4
-	bl RallySeq_GetNextUnit
-	cmp r0, #0
-	beq RallySeq_OnLoop.break
-	ldr r3, =GetUnit
-	bl BXR3
-	mov r1, r4
-	bl StartBarrierOnUnit
-	b RallySeq_OnLoop.end
-RallySeq_OnLoop.break:
-	mov r0, r4
-	ldr r3, =BreakProcLoop
-	bl BXR3
-RallySeq_OnLoop.end:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.pool
-
-.align
-
-.global RallySeq_GetNextUnit
-.type RallySeq_GetNextUnit, %function
-RallySeq_GetNextUnit:
-	mov r3, #0x2E
-	ldrb r1, [r0, r3]
-	mov r2, r0
-	add r2, #0x38
-	ldrb r3, [r2, r1]
-	cmp r3, #0
-	beq RallySeq_GetNextUnit_done
-	add r1, #1
-	mov r2, #0x2E
-	strb r1, [r0, r2]
-	mov r0, r3
-	b RallySeq_GetNextUnit_End
-RallySeq_GetNextUnit_done:
-	mov r0, #0
-.global RallySeq_GetNextUnit_End
-RallySeq_GetNextUnit_End:
-	bx lr
-
-.align
-
-.global StartBarrierOnUnit
-.type StartBarrierOnUnit, %function
-StartBarrierOnUnit:
-	@ r0 = unit, r1 = parent proc (blocking). Map Barrier AP at unit x/y.
-	@ Do not start MapAnimBattle: that spawns a dummy at (0,0) and death quotes.
-	push {r4-r6, lr}
-	cmp r0, #0
-	beq StartBarrierOnUnit.end
-	mov r5, r0
-	mov r6, r1
-	blh 0x08073878
-	cmp r6, #0
-	beq StartBarrierOnUnit.end
-	ldr r0, =WaitForBarrierEndProc
-	mov r1, r6
-	blh 0x080044F8
-	add r0, #0x2C
-	ldr r1, =0x08C9DD24
-	str r1, [r0, #0x10]
-StartBarrierOnUnit.end:
-	pop {r4-r6}
-	pop {r1}
-.global StartBarrierOnUnit_End
-StartBarrierOnUnit_End:
-	bx r1
-	.pool
-
-.align
-
-.global WaitForBarrierEnd
-.type WaitForBarrierEnd, %function
-WaitForBarrierEnd:
-	push {r4, lr}
-	mov r4, r0
-	add r0, #0x2C
-	ldr r0, [r0, #0x10]
-	blh 0x080046A8
-	cmp r0, #0
-	bne WaitForBarrierEnd.busy
-	mov r0, r4
-	blh 0x080046A0
-WaitForBarrierEnd.busy:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.pool
-
-.align
-
-.global WaitForBarrierEndProc
-WaitForBarrierEndProc:
-	.word 1, RallyFxProc.name
-	.word 3, WaitForBarrierEnd
-	.word 0, 0
-
-.align
-
-.global AddMapAuraFxUnit
-.type AddMapAuraFxUnit, %function
-AddMapAuraFxUnit:
-	bx lr
 
 .align
 
@@ -499,7 +337,7 @@ ldr r0, [r4, #0x34]                 @ bits
 	tst r0, r2
 	beq 1f
 
-	lsr r2, r0
+	cmp r0, #1
 	bne 2f
 
 	@ load palette corresponding to rally type

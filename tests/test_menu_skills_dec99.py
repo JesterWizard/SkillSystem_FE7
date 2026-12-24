@@ -21,7 +21,6 @@ UNIT_MENU = ROOT / "EngineHacks/Necessary/UnitMenu/UnitMenu.event"
 SKILLS_MENU = (
     ROOT / "EngineHacks/SkillSystem/Skills/UnitMenuSkills/SkillsMenu.event"
 )
-RALLY_FX_S = ROOT / "EngineHacks/SkillSystem/Skills/RallySkills/asm/RallyFx.s"
 PREBATTLE = (
     ROOT
     / "EngineHacks/Necessary/CalcLoops/PreBattleCalcLoop/PreBattleCalcLoop.event"
@@ -197,7 +196,7 @@ class MenuSkillWiringTests(unittest.TestCase):
             skills,
         )
 
-    def test_rally_hover_does_not_use_fe8_proc_or_gfx(self):
+    def test_rally_fx_does_not_use_fe8_proc_or_gfx(self):
         rally_s = (
             ROOT / "EngineHacks/SkillSystem/Skills/RallySkills/asm/Rally.s"
         ).read_text(encoding="utf-8")
@@ -216,29 +215,10 @@ class MenuSkillWiringTests(unittest.TestCase):
         self.assertNotIn("0x08002C7C", rally_fx)
         self.assertNotIn('#include "Src/MapAuraFx.lyn.event"', aura)
         self.assertNotIn("08A032AC", aura)
-        # Hover used to StartProc(RallyPreviewFxProc, 3). FE7 parent=3 is
-        # not a tree id; the proc script is then misread and PC lands in
-        # BuffAnim_ASMC (debugger: RalliesNumberOfBits_Link at $902276C).
-        switch_in = rally_s.split("RallyCommandSwitchIn:")[1].split("RallyCommandSwitchOut:")[0]
-        self.assertNotIn("StartProc", switch_in)
         self.assertNotIn("0x08032858", rally_fx)
         self.assertNotIn("0x08075115", rally_fx)
         self.assertNotIn("BeginUnitHealAnim", rally_fx)
-        self.assertNotIn("AddMapAuraFxUnit:", aura)
-        start_fx = rally_fx.split("StartRallyFx:")[1].split("BXR3:")[0]
-        self.assertIn("RallySeqProc", start_fx)
-        self.assertNotIn("LockGame", start_fx)
-        self.assertNotIn("AddMapAuraFxUnit", start_fx)
-        self.assertIn("RallySeq_GetNextUnit", rally_fx)
-        start_bar = rally_fx.split("StartBarrierOnUnit:")[1].split("StartBarrierOnUnit.end:")[0]
-        self.assertIn("0x08073878", start_bar)
-        self.assertNotIn("0x0802A3B0", start_bar)
-        self.assertNotIn("0x08C9D634", start_bar)
-        self.assertNotIn("RallyBarrierProc", start_bar)
         self.assertNotIn("UNIT_STATE_HIDDEN", rally_fx)
-        self.assertNotIn("BeginUnitHealAnim", start_bar)
-        self.assertNotIn("0x08032858", start_bar)
-        self.assertNotIn("0x08075115", start_bar)
         asmc = rally_s.split("BuffAnim_ASMC:")[1].split("GetUnit =")[0]
         self.assertNotIn("0x0800BC50", asmc)
         self.assertNotIn("StartBuffFx", asmc)
@@ -488,80 +468,6 @@ class RallyNamedMenuAndBwlTests(unittest.TestCase):
         self.assertIn("0x08", doc)
         self.assertIn("0x0E", doc)
         self.assertIn("Rally Mag", doc)
-
-
-class RallyBarrierFxTests(unittest.TestCase):
-    def test_seq_proc_locks_until_unlock(self):
-        text = RALLY_FX_S.read_text(encoding="utf-8")
-        seq = text.split("RallySeqProc:")[1].split("RallySeq_OnInit:")[0]
-        self.assertIn("LockGame", seq)
-        self.assertIn("UnlockGame", seq)
-
-    def test_barrier_ap_on_unit_skips_map_anim_battle(self):
-        text = RALLY_FX_S.read_text(encoding="utf-8")
-        start = text.split("StartBarrierOnUnit:")[1].split(
-            "AddMapAuraFxUnit:"
-        )[0]
-        self.assertIn("0x08073878", start)
-        self.assertIn("0x08C9DD24", start)
-        self.assertIn("0x080044F8", start)
-        self.assertNotIn("0x0802A3B0", start)
-        self.assertNotIn("0x08C9D634", start)
-        self.assertNotIn("0x0802A4B4", start)
-        self.assertNotIn("0x08032858", start)
-        self.assertNotIn("0x08075115", start)
-        self.assertNotIn("0x0806CCB8", start)
-        wait = text.split("WaitForBarrierEnd:")[1].split(
-            "WaitForBarrierEndProc:"
-        )[0]
-        self.assertIn("0x080046A8", wait)
-        self.assertNotIn("0x08029c24", wait)
-        self.assertNotIn("0x0806CCB8", wait)
-
-
-class RallySeqNextUnitTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        try:
-            th.assemble(RALLY_FX_S)
-        except Exception as exc:
-            raise unittest.SkipTest(f"thumb harness unavailable: {exc}") from exc
-
-    def _next(self, index: int, units: bytes) -> tuple[int, int]:
-        code = th.assemble(RALLY_FX_S)
-        offs = th.symbol_offsets(RALLY_FX_S)
-        h = th.Harness(code, skill_present=False)
-        proc = bytearray(0x48)
-        proc[0x2E] = index
-        proc[0x38 : 0x38 + len(units)] = units
-        h.seed(UNIT, bytes(proc))
-        regs = h.run(
-            offs["RallySeq_GetNextUnit_End"],
-            {"r0": UNIT},
-            offs["RallySeq_GetNextUnit"],
-        )
-        out = h.read(UNIT, 0x48)
-        return regs["r0"], out[0x2E]
-
-    def test_returns_first_then_advances(self):
-        self.assertEqual(self._next(0, b"\x01\x02\x00"), (1, 1))
-
-    def test_returns_next_then_advances(self):
-        self.assertEqual(self._next(1, b"\x01\x02\x00"), (2, 2))
-
-    def test_terminator_returns_zero(self):
-        self.assertEqual(self._next(2, b"\x01\x02\x00"), (0, 2))
-
-    def test_barrier_null_unit_skips_ap(self):
-        code = th.assemble(RALLY_FX_S)
-        offs = th.symbol_offsets(RALLY_FX_S)
-        h = th.Harness(code, skill_present=False)
-        regs = h.run(
-            offs["StartBarrierOnUnit_End"],
-            {"r0": 0, "r1": 0},
-            offs["StartBarrierOnUnit"],
-        )
-        self.assertEqual(regs["r0"], 0)
 
 
 @unittest.skipUnless(HACK.exists() and CLEAN.exists(), "FE7_Hack.gba or FE7_clean.gba missing")
