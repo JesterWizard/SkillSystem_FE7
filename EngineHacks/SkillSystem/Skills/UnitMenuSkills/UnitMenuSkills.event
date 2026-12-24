@@ -447,6 +447,8 @@ MercyEffect:
 #include "Mercy/MercyEffect.lyn.event"
 
 
+#include "DragonVeins/DragonVeins.event"
+
 #include "SkillsMenu.event"
 
 #ifdef COMBAT_ARTS

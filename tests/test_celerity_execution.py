@@ -10,10 +10,15 @@ data and out of scope.
 """
 import re
 import struct
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tests import built_rom  # noqa: E402
 DEFS = ROOT / "EngineHacks" / "SkillSystem" / "skill_definitions.event"
 MOVEMENT = ROOT / "EngineHacks" / "Necessary" / "StatGetters" / "Movement.event"
 MSS_PAGE1 = (
@@ -128,6 +133,14 @@ class CelerityExecutionTests(unittest.TestCase):
             uc.mem_map(base, size)
         uc.mem_map(0x08000000, (len(self.rom) + 0xFFF) & ~0xFFF)
         uc.mem_write(0x08000000, self.rom)
+
+        # Switched-off skills all share ID 255, which the real SkillTester
+        # rejects but this stub cannot tell from a disabled Celerity. Give
+        # Push Mov, which sits in the same chain, an ID of its own.
+        syms = built_rom.symbols()
+        pointer = struct.pack("<I", syms["SkillTester"] | 1)
+        at = self.rom.index(pointer, (syms["prPushMov"] & ~1) - ROM_BASE) + 4
+        uc.mem_write(ROM_BASE + at, struct.pack("<I", 200))
 
         uc.mem_write(UNIT, struct.pack("<II", CHARACTER, CLASS) + b"\x00" * 0x44)
         uc.mem_write(CHARACTER, b"\x00" * 0x34)

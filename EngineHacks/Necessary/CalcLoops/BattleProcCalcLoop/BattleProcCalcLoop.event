@@ -4,7 +4,8 @@ POIN ProcLoop_Start	//start
 POIN Proc_Hurricane	//turns the round into a miss; must precede damage skills
 POIN Proc_Eclipse	//skills that do damage and all that
 POIN DownWithArch
-POIN Proc_BlackMagic Proc_Enrage Proc_Petrify
+POIN Proc_Sureshot Proc_Impale Proc_Flare Proc_Vengeance
+POIN Proc_BlackMagic Proc_Enrage Proc_Petrify Proc_Deadeye
 POIN Proc_Adept Proc_DragonFang 
 POIN Proc_Glacies Proc_Ignis Proc_Luna Proc_Corona Proc_Corrosion Proc_Moonbow Proc_Sol Proc_SolarBrace Proc_Aether
 POIN Proc_Colossus 
@@ -12,9 +13,10 @@ POIN Proc_Astra	//astra last before skills that set damage
 POIN Proc_Lethality Proc_Bane	//skills that set damage to max
 POIN Proc_Mercy			//leave the target at 1 HP
 POIN Proc_Foresight
-POIN Proc_Aegis
+POIN Proc_Aegis Proc_Pavise Proc_GreatShield
 POIN Proc_Devil
 POIN Proc_Pickup	//after everything that changes damage
+POIN Proc_Miracle	//survive: after everything that changes damage
 POIN Proc_Counter Proc_CounterMagic	//counters are last
 POIN Proc_StealHP			//Nosferatu / steal-HP weapons; after Counter so 0x80 skips steal
 POIN Proc_Finish 0	//end

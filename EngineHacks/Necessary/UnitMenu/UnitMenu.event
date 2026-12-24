@@ -21,7 +21,7 @@ UnitMenuTable:
   #endif
 
   #ifdef DRAGON_VEINS
-  MenuCommand(UMText_DV, UMText_DVDesc, GreenText, VeinUsability, VeinEffect)
+  MenuCommand(UMText_DV, UMText_DVDesc, GreenText, DragonVeinUsability, DragonVeinEffect)
   #endif
 
   UM_Attack

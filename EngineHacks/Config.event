@@ -68,6 +68,9 @@
 // If commented, Capture / Dragon Veins / Heroes Movement are global commands.
 #define CAPTURE_SKILL_REQUIRED
 #define DRAGON_VEIN_SKILL_REQUIRED
+
+// Dragon Vein unit menu command (tiles: UnitMenuSkills/DragonVeins).
+#define DRAGON_VEINS
 #define HEROES_MOVEMENT_SKILL_REQUIRED
 
 // If HEROES_MOVEMENT_SKILL_REQUIRED is off, still allow the skill check.

@@ -6,7 +6,7 @@ ALIGN 4
 pMovModifiers: // Movement
 	POIN prAddUnitBaseMov prAddUnitMovBonus prGetItemMovBonus 
 	POIN prDebuffMov 
-	POIN prItemPassiveMov prRallyMov prSkillCelerity prSkillPoise prSpeedBoost prArmorMarchCheck prIndoorMarch prNatureRush
+	POIN prItemPassiveMov prRallyMov prSkillCelerity prSkillPoise prSpeedBoost prArmorMarchCheck prIndoorMarch prNatureRush prPushMov
 	#ifdef STAIRS_ASM
 	POIN StairsMoveDebuff
 	#endif

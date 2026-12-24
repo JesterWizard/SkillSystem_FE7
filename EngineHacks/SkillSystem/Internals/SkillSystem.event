@@ -165,6 +165,15 @@ ALIGN 4
 TraceIDLink:
 WORD TraceID
 
+ALIGN 4
+Roll12IDLink:
+WORD Roll12ID
+
+// Skills 1d12 can draw from
+ALIGN 4
+Roll12SkillList:
+BYTE SureShotID IgnisID ColossusID ImpaleID PaviseID AegisID AstraID SolID LunaID AetherID AdeptID LethalityID 0
+
 
 ALIGN 4
 NegatedSkills: //comment or uncomment skills to your liking, this should come with an updated list of skills that work with nihil and are meant to

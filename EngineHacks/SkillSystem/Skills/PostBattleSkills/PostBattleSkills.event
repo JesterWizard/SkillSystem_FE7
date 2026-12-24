@@ -88,15 +88,16 @@ WORD FuryID
 //POIN FuryEvent
 //#include "Fury/FuryEvent.event"
 
-//ALIGN 4
-//#include "PoisonStrikeGrislyWound/PoisonStrikeGrislyWound.lyn.event"
-//#include "PoisonStrikeGrislyWound/PoisonStrikeGrislyWoundExtNoCheck.lyn.event"
-//PoisonStrikeIDLink:
-//BYTE PoisonStrikeID
-
-GrislyWoundIDLink:
-BYTE GrislyWoundID
-//#include "PoisonStrikeGrislyWound/PSGWEvent.event"
+ALIGN 4
+#include "PoisonStrikeGrislyWound/PoisonStrikeGrislyWound.lyn.event"
+POIN SkillTester
+WORD PoisonStrikeID
+WORD GrislyWoundID
+#ifdef RESIDUAL_DAMAGE_REQUIRES_BATTLE_DAMAGE
+WORD 1
+#else
+WORD 0
+#endif
 
 ALIGN 4
 Powerstaff:

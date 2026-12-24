@@ -13,11 +13,16 @@ ldr   r0,GetCharData
 mov   r14,r0
 ldrb  r0,[r3,#0xA]
 .short  0xF800          @returns char data pointer of moving unit
+cmp   r0,#0             @ fill with no mover: blocked as usual
+beq   NoMover
 ldr   r1,SkillTester
 mov   r14,r1
 ldr   r1,PassID
 .short  0xF800
 cmp   r0,#0x1           @set z flag if unit has Pass
+b     GoBack
+NoMover:
+cmp   r4,#0             @ r4 is non-zero here: clear the z flag
 GoBack:
 pop   {r0-r6}
 pop   {r4}

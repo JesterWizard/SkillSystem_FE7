@@ -62,3 +62,6 @@ _kernel_malloc_ewram gPostCombatYield, 0x4
 _kernel_malloc_ewram gSupportAuraDisplayArray, 0x10
 @ Downward bump: 0x0203FDF8 - 0x8 = 0x0203FDF0
 _kernel_malloc_ewram gSupportIndexArray, 0x8
+@ Acrobat's copy of the mover's terrain cost table.
+@ Downward bump: 0x0203FDF0 - 0x44 = 0x0203FDAC
+_kernel_malloc_ewram gAcrobatMoveCost, 0x44
