@@ -1,0 +1,10 @@
+// Talk and Support leave the unit able to act.
+// See CONTEMPORARY_TALK_SUPPORT in Config.event.
+#ifdef CONTEMPORARY_TALK_SUPPORT
+PUSH
+ORG $B93480 // player phase script: the call after an action
+  POIN AfterTalkOrSupport
+POP
+ALIGN 4
+#include "ContemporaryTalk.lyn.event"
+#endif
