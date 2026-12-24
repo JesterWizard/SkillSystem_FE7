@@ -7,7 +7,7 @@ ORG $39054
 jumpToHack(Provoke)
 
 //Shade — FE7 AiGetLowHpScoreComponent (FE8 $3E154 / callHack)
-ORG $39218
+ORG $3921C
 jumpToHack(Shade)
 
 //Shade+ — FE7 AiAttemptOffensiveAction target filter (FE8 $3D5A0)

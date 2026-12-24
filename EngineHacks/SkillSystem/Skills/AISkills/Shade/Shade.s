@@ -1,7 +1,8 @@
 .thumb
 .align
 
-@jumpToHack at FE7 AiGetLowHpScoreComponent (0x39218)
+@jumpToHack at FE7 AiGetLowHpScoreComponent (0x3921C, the function start;
+@0x39218 is the previous function's literal pool)
 @caller keeps combat score in r4; returning 0 leaves the r4 we set
 
 .equ SkillTester,EALiterals+0
@@ -11,6 +12,7 @@
 .equ gpAiBattleWeightFactorTable,0x30013C0
 
 ShadeCheck:
+push {lr} @ SkillTester's bl overwrites lr
 ldr r0,=gDefendingBattleUnit
 ldr r1,SkillTester
 mov r14,r1
@@ -39,7 +41,8 @@ mov r1,#0
 GoBack:
 mov r0,r1
 Done:
-bx lr
+pop {r1}
+bx r1
 
 .ltorg
 .align

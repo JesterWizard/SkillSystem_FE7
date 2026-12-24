@@ -116,7 +116,7 @@ bx r3
 @ DrawItemOnStatscreen @ 0x08016668; hook at lsl r1,#2 (0x16690)
 @ item halfword in r9; itemData ptr ends in r5
 .equ ReturnPointStatOk,0x801669D
-.equ ReturnPointStatVan,0x8016697
+.equ ReturnPointStatVan,0x8016699 @ bl; 16696 is now the hook literal
 
 NewItemNameGetter1: @hook at 16690
 lsl r1,r1,#2
@@ -177,7 +177,7 @@ bx r3
 
 @ DrawItemMenuLine (Menu A) @ hook at 0x1649C; item in r6; itemData in r4
 .equ ReturnPointMenuAOk,0x80164A9
-.equ ReturnPointMenuAVan,0x80164A3
+.equ ReturnPointMenuAVan,0x80164A5 @ bl; 164A2 is now the hook literal
 
 NewItemNameGetter2: @hook at 1649C
 lsl r1,r1,#2
@@ -238,7 +238,7 @@ bx r3
 
 @ DrawItemMenuLineLong-style (Menu B) @ hook at 0x16538; item in r8; itemData in r5
 .equ ReturnPointMenuBOk,0x8016545
-.equ ReturnPointMenuBVan,0x801653F
+.equ ReturnPointMenuBVan,0x8016541 @ bl; 1653E is now the hook literal
 
 NewItemNameGetter3: @hook at 16538
 lsl r1,r1,#2

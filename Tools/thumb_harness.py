@@ -24,6 +24,7 @@ from __future__ import annotations
 import subprocess
 import tempfile
 from dataclasses import dataclass
+import shutil
 from pathlib import Path
 
 from unicorn import Uc, UcError, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE
@@ -43,9 +44,17 @@ from unicorn.arm_const import (
 )
 
 DEVKITARM = Path(r"C:\devkitPro\devkitARM\bin")
-AS = DEVKITARM / "arm-none-eabi-as.exe"
-OBJCOPY = DEVKITARM / "arm-none-eabi-objcopy.exe"
-NM = DEVKITARM / "arm-none-eabi-nm.exe"
+
+
+def _devkit_tool(name: str) -> Path:
+    """devkitARM at its Windows default, else whatever is on PATH (Linux/macOS)."""
+    windows = DEVKITARM / f"{name}.exe"
+    return windows if windows.is_file() else Path(shutil.which(name) or windows)
+
+
+AS = _devkit_tool("arm-none-eabi-as")
+OBJCOPY = _devkit_tool("arm-none-eabi-objcopy")
+NM = _devkit_tool("arm-none-eabi-nm")
 
 REG_MAP = {
     "r0": UC_ARM_REG_R0,

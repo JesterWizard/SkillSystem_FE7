@@ -539,7 +539,7 @@ ORG SkillIcon(ForesightID)
 #incbin "SkillIcons/Foresight.dmp"
 
 ORG SkillIcon(AxeFaithID)
-#incbin "SkillIcons/AxeFaith.dmp"
+#incbin "SkillIcons/Axefaith.dmp"
 
 ORG SkillIcon(ArmorMarchID)
 #incbin "SkillIcons/ArmorMarch.dmp"

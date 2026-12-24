@@ -21,7 +21,7 @@ PROVOKE_ID, SHADE_ID, SHADEPLUS_ID = 43, 145, 146
 GP_AI = 0x030013C0
 G_TARGET = 0x0203A470
 G_ACTOR = 0x0203A3F0
-HOOK_PROVOKE, HOOK_SHADE, HOOK_SHADEPLUS = 0x39054, 0x39218, 0x386A0
+HOOK_PROVOKE, HOOK_SHADE, HOOK_SHADEPLUS = 0x39054, 0x3921C, 0x386A0
 # Continue after the isEnemy check (0x386C0). Skip must hit adds r6,#1
 # (0x38702). Landing on cmp r6,#0xBF (0x38704) never advances the unit
 # id and hangs enemy phase when Shade+ is the current candidate.
@@ -53,7 +53,7 @@ class AiSkillSourceTests(unittest.TestCase):
         self.assertIn("AISkills/AISkills.event", _active(MASTER))
         hooks = _active(AIS)
         self.assertIn("$39054", hooks)
-        self.assertIn("$39218", hooks)
+        self.assertIn("$3921C", hooks)
         self.assertIn("$386A0", hooks)
         self.assertNotIn("$3DF78", hooks)
         self.assertNotIn("$3E154", hooks)

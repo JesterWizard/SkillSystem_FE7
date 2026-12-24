@@ -40,6 +40,13 @@
       BYTE 3 // 3 pages
     #endif
 
+    #ifdef ALTERNATE_SKILL_SUPPORT_PAGES
+    PUSH
+    ORG $80A6C // page 4 has no title art; reuse page 3
+      jumpToHack(ClampPageName)
+    POP
+    #endif
+
     // Make all the arrows line up with the stats and stuff
 
     // Vanilla OBJ down-arrows at (Skl/Spd) while US_RESCUING. Savior skips
@@ -145,6 +152,10 @@
 
   #include "pages/AdjustBarBaseForSavior.lyn.event"
   #include "pages/SkipRescueArrowsIfSavior.lyn.event"
+  #ifdef ALTERNATE_SKILL_SUPPORT_PAGES
+  ALIGN 4
+  #include "pages/ClampPageName.lyn.event"
+  #endif
   POIN SkillTester
   WORD SaviorID
   #include "pages/signed_bonus_number.lyn.event"

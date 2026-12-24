@@ -234,7 +234,6 @@ class PreBattleDec103Tests(unittest.TestCase):
             "ChargePlus",
             "HolyAura",
             "Cultured",
-            "SteadyBrawler",
             "IndoorFighter",
             "OutdoorFighter",
             "SilentPride",
@@ -243,6 +242,8 @@ class PreBattleDec103Tests(unittest.TestCase):
             "LethalitySkill",
         ):
             self.assertRegex(loop, rf"\b{name}\b")
+        # compares both sides, so it lives in the post-stats list
+        self.assertRegex((ROOT / "EngineHacks/SkillSystem/Skills/PreBattleSkills/PreBattleSkills.event").read_text(encoding="utf-8"), r"Swarm SteadyBrawler KeenFighter")
         self.assertNotIn("TraceSkill", loop)
         self.assertIn("TraceIDLink", TESTER.read_text(encoding="utf-8"))
         self.assertIn("AuraSkillEntry(NiceThighsID)", loop)

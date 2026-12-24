@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -72,6 +73,7 @@ SUPPORT_POST_BATTLE_ASM = [
 
 MSS_PAGES = [
     MSS_PAGES_DIR / "AdjustBarBaseForSavior.s",
+    MSS_PAGES_DIR / "ClampPageName.s",
     MSS_PAGES_DIR / "SkipRescueArrowsIfSavior.s",
     MSS_PAGES_DIR / "signed_bonus_number.s",
     MSS_PAGES_DIR / "mss_page1_skills.s",
@@ -83,9 +85,17 @@ MSS_PAGES = [
 ]
 # .s files the pages pull in with .include; mtime changes here restale every page.
 MSS_PAGE_DEPS = [MSS_PAGES_DIR / "mss_defs.s", MSS_PAGES_DIR / "GetTalkee.s"]
-AS = Path(r"C:\devkitPro\devkitARM\bin\arm-none-eabi-as.exe")
-CC = Path(r"C:\devkitPro\devkitARM\bin\arm-none-eabi-gcc.exe")
-LYN = ROOT / "EventAssembler" / "Tools" / "lyn.exe"
+
+
+def _devkit_tool(name: str) -> Path:
+    """devkitARM at its Windows default, else whatever is on PATH (Linux/macOS)."""
+    windows = Path(r"C:\devkitPro\devkitARM\bin") / f"{name}.exe"
+    return windows if windows.is_file() else Path(shutil.which(name) or windows)
+
+
+AS = _devkit_tool("arm-none-eabi-as")
+CC = _devkit_tool("arm-none-eabi-gcc")
+LYN = ROOT / "EventAssembler" / "Tools" / ("lyn.exe" if os.name == "nt" else "lyn")
 CLIB_INCLUDE = Path(r"C:\devkitPro\FE-CLib\include")
 
 # C sources compiled to .lyn.event, newest-style skills. Each needs a sibling

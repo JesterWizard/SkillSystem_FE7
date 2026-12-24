@@ -6,4 +6,4 @@ POIN BreakerIDList
 
 ALIGN 4
 BreakerIDList:
-BYTE SwordbreakerID LancebreakerID AxebreakerID BowbreakerID StaffbreakerID AnimabreakerID DarkbreakerID LightbreakerID
+BYTE SwordbreakerID LancebreakerID AxebreakerID BowbreakerID StaffbreakerID AnimabreakerID LightbreakerID DarkbreakerID
