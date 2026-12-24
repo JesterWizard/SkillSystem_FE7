@@ -47,6 +47,8 @@
 .global WRankLetters
 .global DrawBattlePopup_WRank
 .global LearnScrollSkill
+.global ResolveSkillName
+.type ResolveSkillName, %function
 .global CallScrollLearnedPopup
 
 PopupLen_SkillIcon:

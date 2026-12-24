@@ -57,6 +57,41 @@ LearnScrollPopupProc:
 	POIN (CallScrollLearnedPopup|1)
 	SHORT 0x00 0 0 0 // END
 
+// Forget-skill menu, shown when a full unit uses a scroll on the map.
+ALIGN 4
+ForgetSkillProc:
+	SHORT 0x16 0 // CALL_ROUTINE_2: open the menu, wait for it
+	POIN (OpenForgetMenu|1)
+	SHORT 0x16 0 // CALL_ROUTINE_2: apply the choice, wait for the popup
+	POIN (FinishForgetSkill|1)
+	SHORT 0x00 0 0 0 // END
+
+// FE7 MenuDef. No B handler: the player must pick a row, and the bottom
+// (blue) row is the new skill, which keeps everything as it was.
+ALIGN 4
+ForgetSkillMenuDef:
+	BYTE 7 1 15 0 // x y w h
+	WORD 0
+	POIN ForgetSkillMenuItems
+	WORD 0 0 0 0
+	POIN 0x4A9D5 (ForgetSkillHelp|1) // R: vanilla help loop, skill text
+
+// 8 rows: up to 7 learned skills plus the new one.
+#define ForgetSkillRow "POIN ForgetSkillRowName; WORD 0; WORD 0; POIN ForgetSkillUsability|1 ForgetSkillDraw|1 ForgetSkillSelect|1; WORD 0 0 0"
+ALIGN 4
+ForgetSkillRowName:
+	WORD 0
+ForgetSkillMenuItems:
+	ForgetSkillRow
+	ForgetSkillRow
+	ForgetSkillRow
+	ForgetSkillRow
+	ForgetSkillRow
+	ForgetSkillRow
+	ForgetSkillRow
+	ForgetSkillRow
+	WORD 0 0 0 0 0 0 0 0 0
+
 // FE7 CreatePopup length/display only allow component ids 1..0xC / 1..0xB.
 // Extend both jump tables through 0x10 for skill icon, skill name, article, wrank letter.
 PUSH

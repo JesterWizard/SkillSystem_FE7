@@ -18,6 +18,24 @@
 .equ DoItemAction_CommonEnd, 0x0802D235
 .equ ApplyItemStatBoost_Resume, 0x0802CD41
 .equ UNIT_SUPPORTS,          0x32
+.equ ProcStartBlocking,      0x080044F8
+.equ LoadUiGraphics,         0x0804A210
+.equ StartMenuChild,         0x0804A254
+.equ StartHelpBox,           0x0808190C
+.equ LoadIconPalettes,       0x08004D2C
+.equ DrawIcon,               0x08004E28
+.equ Text_SetColorId,        0x08005580
+.equ Text_Display,           0x08005590
+.equ Text_DrawString,        0x08005718
+.equ SetPopupUnit,           0x0800AD1C
+.equ SetPopupShort,          0x0800AD28
+.equ gBG0TilemapBuffer,      0x02022C60
+.equ MENU_ITEM_X,            0x2A
+.equ MENU_ITEM_Y,            0x2C
+.equ MENU_ITEM_TEXT,         0x34
+.equ MENU_ITEM_NUMBER,       0x3C
+.equ PROC_PARENT,            0x14
+.equ PROC_CHOICE,            0x2C
 .equ LEARNED_SKILL_COUNT_PLAYER, 7
 .equ LEARNED_SKILL_COUNT_OTHER,  6
 
@@ -58,16 +76,6 @@ MultiScrollUsability:
     blh SkillTester
     cmp r0, #1
     beq UsabilityFalse
-
-    mov r0, r4
-    bl CountLearnedSkills
-    mov r1, r0              @ count
-    mov r0, r4
-    push {r1}
-    bl GetLearnedSkillCap
-    pop {r1}
-    cmp r1, r0              @ count >= cap?
-    bge UsabilityFalse
 
     mov r0, #1
     b UsabilityReturn
@@ -151,6 +159,28 @@ MultiScrollEffect:
     bl GetScrollSkillId
     mov r7, r0
 
+    mov r0, r6
+    bl CountLearnedSkills
+    mov r1, r0
+    mov r0, r6
+    push {r1}
+    bl GetLearnedSkillCap
+    pop {r1}
+    cmp r1, r0
+    blt MultiScrollEffect_Learn
+
+    @ Every slot is taken: ask which skill to forget. The scroll stays in the
+    @ inventory until the player has chosen.
+    ldr r0, =ForgetSkillProc
+    mov r1, r5
+    blh ProcStartBlocking
+    b MultiScrollEffect_End
+
+MultiScrollEffect_Learn:
+    mov r2, r6
+    add r2, #0x1E
+    lsl r1, r4, #1
+    add r2, r1
     mov r0, #0
     strh r0, [r2]
     mov r0, r6
@@ -161,6 +191,7 @@ MultiScrollEffect:
     mov r2, r5                  @ parent: blocking CreatePopup (FE8 LearnNewSkill style)
     blh LearnScrollSkill
 
+MultiScrollEffect_End:
     pop {r4, r6-r7}
     ldr r0, =DoItemAction_CommonEnd
     bx r0
@@ -246,16 +277,6 @@ MultiScrollTargeting:
     cmp r0, #1
     beq TargetingFalse
 
-    mov r0, r4
-    bl CountLearnedSkills
-    mov r1, r0              @ count
-    mov r0, r4
-    push {r1}
-    bl GetLearnedSkillCap
-    pop {r1}
-    cmp r1, r0              @ count >= cap?
-    bge TargetingFalse
-
     mov r0, #1
     b TargetingReturn
 
@@ -266,6 +287,247 @@ TargetingReturn:
     pop {r4-r5}
     pop {r1}
     bx r1
+
+.ltorg
+.align
+
+
+@-----------------------------------------------------------------------------
+@ Forget-skill menu. ForgetSkillProc (SkillScrolls.event) runs OpenForgetMenu,
+@ waits for the menu, then runs FinishForgetSkill. Rows 0..cap-1 are the learned
+@ skills and row cap is the scroll's skill. Picking the last row (the new skill)
+@ keeps the current skills and the scroll. Nothing is stored in RAM besides the
+@ chosen row in the proc: the unit and scroll are still in gActionData.
+@-----------------------------------------------------------------------------
+.global OpenForgetMenu
+.type OpenForgetMenu, %function
+.global ForgetSkillUsability
+.type ForgetSkillUsability, %function
+.global ForgetSkillDraw
+.type ForgetSkillDraw, %function
+.global ForgetSkillSelect
+.type ForgetSkillSelect, %function
+.global ForgetSkillHelp
+.type ForgetSkillHelp, %function
+.global FinishForgetSkill
+.type FinishForgetSkill, %function
+
+@ r0 = proc. Returns 0 so the proc script waits for the menu.
+OpenForgetMenu:
+    push {r4, lr}
+    mov r4, r0
+    blh LoadUiGraphics
+    mov r0, #4
+    blh LoadIconPalettes
+    ldr r0, =ForgetSkillMenuDef
+    mov r1, r4
+    blh StartMenuChild
+    mov r0, #0
+    pop {r4}
+    pop {r1}
+    bx r1
+
+.ltorg
+.align
+
+@ r0 = def, r1 = row. 1 = shown, 3 = hidden.
+ForgetSkillUsability:
+    push {r4, lr}
+    mov r4, r1
+    bl GetScrollUser
+    bl GetLearnedSkillCap
+    cmp r4, r0
+    bgt ForgetSkillUsability_Hidden
+    mov r0, #1
+    b ForgetSkillUsability_End
+ForgetSkillUsability_Hidden:
+    mov r0, #3
+ForgetSkillUsability_End:
+    pop {r4}
+    pop {r1}
+    bx r1
+
+.ltorg
+.align
+
+@ r0 = menu, r1 = menu item. Draws [icon] name; the new skill is green.
+ForgetSkillDraw:
+    push {r4-r7, lr}
+    mov r4, r1
+
+    mov r0, r4
+    add r0, #MENU_ITEM_NUMBER
+    ldrb r0, [r0]
+    bl GetRowSkill
+    mov r5, r0              @ skill
+    mov r6, r1              @ 1 = the new skill
+
+    mov r0, #MENU_ITEM_Y
+    ldsh r0, [r4, r0]
+    lsl r0, r0, #5
+    mov r1, #MENU_ITEM_X
+    ldsh r1, [r4, r1]
+    add r0, r1
+    lsl r0, r0, #1
+    ldr r7, =gBG0TilemapBuffer
+    add r7, r0
+
+    mov r0, r7
+    mov r1, #0x80
+    lsl r1, r1, #1
+    orr r1, r5              @ 0x100 | skill = skill icon
+    mov r2, #0x80
+    lsl r2, r2, #7          @ icon palette 4
+    blh DrawIcon
+
+    mov r0, r4
+    add r0, #MENU_ITEM_TEXT
+    lsl r1, r6, #2          @ colour 0 white, 4 green
+    blh Text_SetColorId
+
+    mov r0, r5
+    bl ResolveSkillName
+    mov r1, r0
+    mov r0, r4
+    add r0, #MENU_ITEM_TEXT
+    blh Text_DrawString
+
+    mov r0, r4
+    add r0, #MENU_ITEM_TEXT
+    mov r1, r7
+    add r1, #4              @ two tiles right of the icon
+    blh Text_Display
+
+    pop {r4-r7}
+    pop {r0}
+    bx r0
+
+.ltorg
+.align
+
+@ r0 = menu, r1 = menu item. Closes the menu (end, sound, clear).
+ForgetSkillSelect:
+    add r1, #MENU_ITEM_NUMBER
+    ldrb r1, [r1]
+    ldr r0, [r0, #PROC_PARENT]
+    str r1, [r0, #PROC_CHOICE]
+    mov r0, #0x17
+    bx lr
+
+.ltorg
+.align
+
+@ R button: skill description box. r0 = menu, r1 = menu item.
+ForgetSkillHelp:
+    push {r4-r5, lr}
+    mov r4, r1
+    mov r0, r4
+    add r0, #MENU_ITEM_NUMBER
+    ldrb r0, [r0]
+    bl GetRowSkill
+    lsl r0, r0, #1
+    ldr r1, =SkillDescTable
+    ldrh r2, [r1, r0]
+    mov r0, #MENU_ITEM_X
+    ldsh r0, [r4, r0]
+    lsl r0, r0, #3
+    mov r1, #MENU_ITEM_Y
+    ldsh r1, [r4, r1]
+    lsl r1, r1, #3
+    blh StartHelpBox
+    pop {r4-r5}
+    pop {r0}
+    bx r0
+
+.ltorg
+.align
+
+@ r0 = proc. Replaces the chosen skill, spends the scroll and shows the popup.
+@ Returns 0 to wait for the popup, 1 when nothing was learned.
+FinishForgetSkill:
+    push {r4-r7, lr}
+    mov r4, r0
+    bl GetScrollUser
+    mov r5, r0              @ unit
+    ldr r6, [r4, #PROC_CHOICE]
+    bl GetLearnedSkillCap   @ r0 = unit
+    cmp r6, r0
+    bge FinishForgetSkill_Keep
+
+    mov r0, r5
+    bl GetLearnedSkillCap   @ the row after the last slot is the new skill
+    bl GetRowSkill
+    mov r7, r0              @ new skill
+
+    mov r0, r5
+    add r0, #UNIT_SUPPORTS
+    strb r7, [r0, r6]
+
+    ldr r0, =gActionData
+    ldrb r1, [r0, #0x12]
+    lsl r1, r1, #1
+    mov r2, r5
+    add r2, #0x1E
+    mov r0, #0
+    strh r0, [r2, r1]
+    mov r0, r5
+    blh UnitRemoveInvalidItems
+
+    mov r0, r5
+    blh SetPopupUnit
+    mov r0, r7
+    blh SetPopupShort
+    mov r0, r4
+    bl CallScrollLearnedPopup   @ returns 0
+    b FinishForgetSkill_End
+
+FinishForgetSkill_Keep:
+    mov r0, #1
+FinishForgetSkill_End:
+    pop {r4-r7}
+    pop {r1}
+    bx r1
+
+.ltorg
+.align
+
+@ r0 = the unit using the scroll.
+GetScrollUser:
+    push {lr}
+    ldr r0, =gActionData
+    ldrb r0, [r0, #0xC]
+    blh GetUnit
+    pop {r1}
+    bx r1
+
+.ltorg
+.align
+
+@ r0 = menu row. Returns r0 = skill shown there, r1 = 1 if it is the new skill.
+GetRowSkill:
+    push {r4-r5, lr}
+    mov r4, r0
+    bl GetScrollUser
+    mov r5, r0
+    bl GetLearnedSkillCap
+    cmp r4, r0
+    bge GetRowSkill_New
+    add r5, #UNIT_SUPPORTS
+    ldrb r0, [r5, r4]
+    mov r1, #0
+    b GetRowSkill_End
+GetRowSkill_New:
+    ldr r0, =gActionData
+    ldrb r1, [r0, #0x12]
+    lsl r1, r1, #1
+    add r5, #0x1E
+    ldrh r0, [r5, r1]
+    bl GetScrollSkillId
+    mov r1, #1
+GetRowSkill_End:
+    pop {r4-r5}
+    pop {r2}
+    bx r2
 
 .ltorg
 .align
