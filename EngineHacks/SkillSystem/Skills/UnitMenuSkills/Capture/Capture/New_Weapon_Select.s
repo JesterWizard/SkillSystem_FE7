@@ -1,41 +1,52 @@
+@ Attack command weapon list: while capturing, only offer range 1 weapons that
+@ have a capturable target.
+@
+@ FE7: replaces 0x08021BC4-0x08021BCB (ldr r0,[r5]; mov r1,r4;
+@ bl CanUnitUseAsWeapon). r4 = item, r5 = &gActiveUnit.
+@ Resumes at 0x08021BDA (GetTargetListSize) or 0x08021BEC (not usable).
+
 .thumb
-.org 0x0
+.equ Fill_Capture_Range_Map, Is_Capture_Set+4
 
-@branched to from 22D08
-@fills in the range for 1-2+ as only 1-1 when capturing after selecting a weapon
-@r4=3004e50
+.macro blh to, reg=r3
+  ldr \reg, =\to
+  mov lr, \reg
+  .short 0xf800
+.endm
 
-push	{r14}
-ldr		r0,Func_4E884
-mov		r14,r0
-.short  0xF800                          @I think this clears backgrounds and stuff?
-ldr		r0,Is_Capture_Set
-mov		r14,r0
-ldr		r0,[r4]
-.short	0xF800
-cmp		r0,#0x0
-beq		RegularRange
-ldr             r0,Is_Capture_Set+4     @actually Fill_Capture_Range_Map
-mov		r14,r0
-ldr		r0,[r4]
-.short	0xF800
-b		GoBack
+ldr r0, [r5]
+mov r1, r4
+blh 0x080161A4          @ CanUnitUseAsWeapon
+lsl r0, r0, #24
+beq Unusable
+ldr r3, Is_Capture_Set
+mov lr, r3
+ldr r0, [r5]
+.short 0xf800
+cmp r0, #0
+beq Regular
+mov r0, r4
+blh 0x0801736C          @ GetItemMinRange
+cmp r0, #1
+bne Unusable
+ldr r3, Fill_Capture_Range_Map
+mov lr, r3
+ldr r0, [r5]
+.short 0xf800
+b CountTargets
+Regular:
+ldr r0, [r5]
+mov r1, r4
+blh 0x08023C58          @ MakeTargetListForWeapon
+CountTargets:
+ldr r3, =0x08021BDB
+bx r3
+Unusable:
+ldr r3, =0x08021BED
+bx r3
 
-RegularRange:
-ldr		r0,RegularAttackMap
-mov		r14,r0
-ldr		r0,[r4]
-ldrh	r1,[r0,#0x1E]
-.short	0xF800
-
-GoBack:
-pop		{r0}
-bx		r0
-
+.ltorg
 .align
-Func_4E884:
-.long 0x0804A040
-RegularAttackMap:
-.long 0x08023C58
 Is_Capture_Set:
-@Fill_Capture_Range_Map
+@POIN Is_Capture_Set
+@POIN Fill_Capture_Range_Map

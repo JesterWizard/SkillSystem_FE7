@@ -1,5 +1,7 @@
 
 ALIGN 4
+#include "../../../Necessary/FixWpnRnk.event"
+
 Shadowgift: //Also includes Lumina
 #include "Shadowgift/shadowgift.lyn.event"
 POIN CheckSkillBuffer

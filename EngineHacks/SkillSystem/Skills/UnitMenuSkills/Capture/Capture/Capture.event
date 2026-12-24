@@ -52,6 +52,13 @@
 	ORG $2AE14
 	callHack_r3(Trade_Item_Usability_Fix)
 
+
+	// While capturing, the weapon list and target list are range 1 only.
+	ORG $21BC4
+	jumpToHack(New_Weapon_Select)
+	ORG $21C0C
+	jumpToHack(New_Attack_Map)
+
 	POP
 
 	#ifdef CAPTURE_SKILL_REQUIRED
@@ -85,6 +92,10 @@
 	Capture_Effect_Func:
 	#include "Capture_Effect_Func.lyn.event"
 	
+	ALIGN 4
+	Attack_Clear_Capture:
+	#include "Attack_Clear_Capture.lyn.event"
+
 	ALIGN 4
 	New_Attack_Map:
 	#include "New_Attack_Map.lyn.event"
