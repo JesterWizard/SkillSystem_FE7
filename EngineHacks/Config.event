@@ -137,6 +137,9 @@
 // The map menu and unit action menu show the map through their windows.
 #define SEMITRANSPARENT_MENUS
 
+// Battle themes by character and chapter: QualityOfLife/BattleThemes.
+#define BATTLE_THEMES
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================

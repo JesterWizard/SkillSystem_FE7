@@ -1,0 +1,22 @@
+// Character and chapter battle themes, for any faction.
+// Fill in BattleThemeTable below. See BATTLE_THEMES in Config.event.
+#ifdef BATTLE_THEMES
+
+#define BattleTheme(character,chapter,song) "BYTE character chapter; SHORT song"
+#define AnyChapter 0xFF
+
+PUSH
+ORG $68110
+  jumpToHack(BattleThemeSong)
+ORG $67F96 // was: song = none, for player units
+  SHORT 0x46C0 0x46C0
+POP
+
+ALIGN 4
+BattleThemeTable:
+// The first matching row wins, so put chapter rows above AnyChapter rows.
+// e.g. BattleTheme(Lyn, AnyChapter, 0x1A)
+WORD 0 // end
+
+#include "BattleThemes.lyn.event"
+#endif
