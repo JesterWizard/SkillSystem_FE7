@@ -40,6 +40,18 @@ SkillMenuName98: BYTE $61 0
 SkillMenuName99: BYTE $62 0
 SkillMenuName9A: BYTE $63 0
 
+#ifdef COMBAT_ARTS
+SkillMenuArtAdept: BYTE $64 0
+SkillMenuArtAether: BYTE $65 0
+SkillMenuArtAstra: BYTE $66 0
+SkillMenuArtDragonFang: BYTE $67 0
+SkillMenuArtGlacies: BYTE $68 0
+SkillMenuArtIgnis: BYTE $69 0
+SkillMenuArtLuna: BYTE $6A 0
+SkillMenuArtSol: BYTE $6B 0
+SkillMenuArtSureShot: BYTE $6C 0
+#endif
+
 ALIGN 4
 SkillsMenuDef:
 BYTE 1
@@ -90,5 +102,17 @@ SkillsMenuCommand(SkillMenuName97, UM_SummonName, UM_SummonDesc, $7F, NewSummonU
 SkillsMenuCommand(SkillMenuName98, UM_GoddessDance, UM_GoddessDanceDesc, $01, GoddessDanceUsability, GoddessDanceEffect)
 SkillsMenuCommand(SkillMenuName99, UM_Stride, UM_StrideDesc, $02, StrideUsability, StrideEffect)
 SkillsMenuCommand(SkillMenuName9A, UM_Detonate, UM_DetonateDesc, $03, DetonateUsability, DetonateEffect, FE7_AttackHover, FE7_AttackUnhover)
+
+#ifdef COMBAT_ARTS
+SkillsMenuCommand(SkillMenuArtAdept, UM_Adept, UM_AdeptDesc, $04, AdeptUsability, AdeptEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtAether, UM_Aether, UM_AetherDesc, $05, AetherUsability, AetherEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtAstra, UM_Astra, UM_AstraDesc, $06, AstraUsability, AstraEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtDragonFang, UM_DragonFang, UM_DragonFangDesc, $07, DragonFangUsability, DragonFangEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtGlacies, UM_Glacies, UM_GlaciesDesc, $08, GlaciesUsability, GlaciesEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtIgnis, UM_Ignis, UM_IgnisDesc, $09, IgnisUsability, IgnisEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtLuna, UM_Luna, UM_LunaDesc, $0A, LunaUsability, LunaEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtSol, UM_Sol, UM_SolDesc, $0B, SolUsability, SolEffect, FE7_AttackHover, FE7_AttackUnhover)
+SkillsMenuCommand(SkillMenuArtSureShot, UM_SureShot, UM_SureShotDesc, $0C, SureShotUsability, SureShotEffect, FE7_AttackHover, FE7_AttackUnhover)
+#endif
 
 UM_Separator

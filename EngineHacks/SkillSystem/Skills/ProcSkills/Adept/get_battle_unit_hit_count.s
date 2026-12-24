@@ -64,7 +64,8 @@ beq CheckAether
 @if user has Astra, check for proc rate (also in proc_astra.s)
 ldrb r0, [r4, #0x15]    @skill stat as activation rate
 mov r1, r4              @skill user
-blh d100Result
+mov r2, #8                 @ Combat Art id
+bl CombatArtRoll
 cmp r0, #1
 bne CheckAether
 mov r5, #5              @5 consecutive attacks this swing
@@ -89,7 +90,8 @@ beq CheckAdept
 ldrb r0, [r4, #0x15]    @skill stat as activation rate
 lsr r0, r0, #1          @Skill/2 %
 mov r1, r4              @skill user
-blh d100Result
+mov r2, #7                 @ Combat Art id
+bl CombatArtRoll
 cmp r0, #1
 bne CheckAdept
 mov r5, #2              @2 consecutive attacks this swing
@@ -115,7 +117,8 @@ beq Return
 ldrb r0, [r4, #0x16]    @speed stat as activation rate
 @mov r0, #0x64
 mov r1, r4
-blh d100Result
+mov r2, #6                 @ Combat Art id
+bl CombatArtRoll
 cmp r0, #1
 bne Return
 add r5, #1

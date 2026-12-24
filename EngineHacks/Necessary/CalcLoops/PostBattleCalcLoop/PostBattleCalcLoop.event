@@ -19,6 +19,7 @@ POIN StrTaker SklTaker SpdTaker DefTaker ResTaker LukTaker MagTaker MovTaker
 #ifdef SUPPORT_AFTER_BATTLE
 POIN PostBattleSupports_Hook
 #endif
+POIN ClearAttackMarker // after anything that reads the marker
 WORD 0 //Terminator
 
 PROTECT $1CC54 $1CC60

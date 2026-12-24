@@ -4,61 +4,37 @@
 .global Proc_CombatArtCost
 .type Proc_CombatArtCost, %function
 
-
+@ Proc loop, once per strike. r0 = attacker, r1 = defender.
+@ Takes the art's extra uses from the attacker's weapon. It stops at 1 use, so
+@ the strike itself still breaks the weapon the vanilla way.
 Proc_CombatArtCost:
-push {r4-r7,r14}
-mov r4, r0              @attacker
-mov r5, r1              @defender
-mov r6, r2              @battle buffer
-mov r7, r3              @battle data
-
-@is our equipped weapon unbreakable?
-mov r0,r4
-add r0,#0x4C
-ldr r0,[r0]
-mov r1,#0x8
-and r0,r1
-cmp r0,#0
-bne GoBack              @if so, don't do durability loss
-
-@table indexed by attack type containing extra durability cost
-ldr r0,=CombatArtCostTable
-ldr r1,=#0x0203F101     @location of attack type byte 
-ldrb r1,[r1]
-add r0,r1
-ldrb r0,[r0]            @r0 = amount to subtract
-lsl r0,r0,#8
-
-@subtract from post-battle durability
-add r4,#0x48
-ldrh r1,[r4]
-@can't just blindly subtract in case it'll go below 0
-@let's split the short in half
-
-mov r2,#0xFF
-lsl r2,r2,#8
-and r2,r1
-mov r3,#0xFF
-and r1,r3
-
-@now we can subtract from the durability and floor at 0
-sub r2,r0
-cmp r2,#0
-bgt NotNegative 
-mov r2,#0
-mov r1,#0
-
-NotNegative:
-@recombine them
-
-orr r1,r2
-strh r1,[r4]
-
-GoBack:
-pop {r4-r7}
-pop {r0}
-bx r0
-
+    ldr r2, =0x0203A3F0     @ gBattleActor
+    cmp r0, r2
+    bne Proc_CombatArtCost_End
+    ldr r2, =0x0203F101     @ attack marker
+    ldrb r2, [r2]
+    cmp r2, #6
+    blo Proc_CombatArtCost_End
+    cmp r2, #14
+    bhi Proc_CombatArtCost_End
+    ldr r3, [r0, #0x4C]     @ weapon attributes
+    mov r1, #0x8            @ unbreakable
+    tst r3, r1
+    bne Proc_CombatArtCost_End
+    ldr r1, =CombatArtCostTable
+    ldrb r2, [r1, r2]
+    mov r1, #0x49           @ uses byte of the battle weapon
+    ldrb r3, [r0, r1]
+    cmp r3, #0
+    beq Proc_CombatArtCost_End
+    sub r3, r3, r2
+    cmp r3, #1
+    bge Proc_CombatArtCost_Store
+    mov r3, #1
+Proc_CombatArtCost_Store:
+    strb r3, [r0, r1]
+Proc_CombatArtCost_End:
+    bx lr
 
 .ltorg
 .align

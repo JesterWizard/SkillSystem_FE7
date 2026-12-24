@@ -38,7 +38,8 @@ beq End
 ldrb r0, [r4, #0x15]        @skill/2 stat as activation rate
 lsr r0, #1
 mov r1, r4                  @skill user
-blh d100Result
+mov r2, #7                 @ Combat Art id
+bl CombatArtRoll
 cmp r0, #1
 bne End
 mov r0, #1                  @first hit (Sol)
