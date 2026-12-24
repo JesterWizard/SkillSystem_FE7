@@ -1,0 +1,18 @@
+// Items may have negative weight and crit (-1 to -128, written as 256-n).
+// The getters read the two bytes as signed and the help box draws the sign. A negative total
+// crit rate counts as 0.
+// See NEGATIVE_WTCRIT in Config.event.
+#ifdef NEGATIVE_WTCRIT
+PUSH
+ORG $1731E // GetItemWeight: movs r0,#0x17; ldrsb r0,[r1,r0]; bx lr
+  SHORT 0x2017 0x5608 0x4770
+ORG $17336 // GetItemCrit
+  SHORT 0x2018 0x5608 0x4770
+ORG $28D00 // ComputeBattleUnitCritRate
+  jumpToHack(CritRate)
+ORG $828B0
+  jumpToHack(HelpBoxWeaponStats)
+POP
+ALIGN 4
+#include "NegativeStats.lyn.event"
+#endif

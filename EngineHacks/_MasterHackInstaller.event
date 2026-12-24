@@ -90,6 +90,9 @@ ALIGN 4
 ALIGN 4
 #include "QualityOfLife/MoveOntoEnemy/MoveOntoEnemy.event"
 
+ALIGN 4
+#include "QualityOfLife/NegativeStats/NegativeStats.event"
+
 #ifdef SUPPORT_AFTER_BATTLE
 ALIGN 4
 #include "ExternalHacks/SupportPostBattle/Installer.event"

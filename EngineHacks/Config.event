@@ -131,6 +131,9 @@
 // Press A on an enemy in red range to walk to the end of the movement arrow.
 #define MOVE_ONTO_ENEMY
 
+// Items may have negative weight and crit, shown with a minus sign.
+#define NEGATIVE_WTCRIT
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================
