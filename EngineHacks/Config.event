@@ -140,6 +140,9 @@
 // Battle themes by character and chapter: QualityOfLife/BattleThemes.
 #define BATTLE_THEMES
 
+// Talk and Support do not end the unit's turn.
+#define CONTEMPORARY_TALK_SUPPORT
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================

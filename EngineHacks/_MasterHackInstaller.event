@@ -99,6 +99,9 @@ ALIGN 4
 ALIGN 4
 #include "QualityOfLife/BattleThemes/BattleThemes.event"
 
+ALIGN 4
+#include "QualityOfLife/ContemporaryTalk/ContemporaryTalk.event"
+
 #ifdef SUPPORT_AFTER_BATTLE
 ALIGN 4
 #include "ExternalHacks/SupportPostBattle/Installer.event"
