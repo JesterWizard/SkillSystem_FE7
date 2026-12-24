@@ -1,0 +1,9 @@
+// Hold L as a battle starts to toggle its animation. See L_TOGGLE_ANIMATIONS in Config.event.
+#ifdef L_TOGGLE_ANIMATIONS
+PUSH
+ORG $2A430
+  jumpToHack(LToggleAnimKind)
+POP
+ALIGN 4
+#include "LToggle.lyn.event"
+#endif

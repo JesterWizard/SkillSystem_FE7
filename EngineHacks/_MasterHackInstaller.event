@@ -81,6 +81,9 @@ ALIGN 4
 ALIGN 4
 #include "QualityOfLife/CasualMode/CasualMode.event"
 
+ALIGN 4
+#include "QualityOfLife/LToggle/LToggle.event"
+
 #ifdef SUPPORT_AFTER_BATTLE
 ALIGN 4
 #include "ExternalHacks/SupportPostBattle/Installer.event"
