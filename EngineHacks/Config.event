@@ -99,7 +99,7 @@
 #define ARTS_HIT_ONCE True
 
 // ModularPreBattleSkills (combat-art modifiers).
-// #define MODULAR_PRE_BATTLE_SKILLS
+#define MODULAR_PRE_BATTLE_SKILLS
 
 // Range-skill checks use SkillTester2 (no equipped-weapon skills; avoids recursion).
 // #define RANGE_SKILLS_CHECK_USES_SKILLTESTER2
