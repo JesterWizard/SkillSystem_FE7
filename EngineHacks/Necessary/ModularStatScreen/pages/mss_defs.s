@@ -8,6 +8,7 @@
 .equ Text_GetStringTextWidth, 0x080055FC //FE8 -> 0x08003EDC
 .equ Text_GetStringTextCenteredPos, 0x080056A8 //FE8 -> 0x08003F90
 .equ Text_DrawString, 0x08005718 //FE8 -> 0x08004004
+.equ Text_Clear, 0x080054E0
 .equ DrawTextInline, 0x08005AD4  //FE8 -> 0x0800443C
 .equ Text_InsertString, 0x08005B18 //FE8 -> 0x08004480
 .equ DrawSpecialUiChar, 0x0800615C //FE8 -> 0x08004B0C
@@ -1419,6 +1420,11 @@
   mov     r1, r5
   blh     Text_GetStringTextCenteredPos
   mov     r6, r0
+
+  @ a redraw ORs glyphs into the tiles, so wipe the old name first
+  mov     r0, r7
+  add     r0, #0x18
+  blh     Text_Clear
 
   mov     r0, r7
   add     r0, #0x18

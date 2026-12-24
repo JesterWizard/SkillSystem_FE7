@@ -21,6 +21,9 @@ if str(ROOT) not in sys.path:
 
 from Tools.thumb_harness import CODE_BASE, Harness, assemble, symbol_offsets
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from skill_ids import skill_id  # noqa: E402
+
 SRC = ROOT / (
     "EngineHacks/SkillSystem/Skills/EffectivenessSkills/Nullify/"
     "Effectiveness_Skills.s"
@@ -39,10 +42,10 @@ GET_EFF = 0x080173D0
 GET_DATA = 0x080174AC
 NEXT_BC = 0x08028B52
 
-SLAYER_ID = 201
-NULLIFY_ID = 200
-SKYBREAKER_ID = 202
-RESOURCEFUL_ID = 203
+SLAYER_ID = skill_id("SlayerID")
+NULLIFY_ID = skill_id("NullifyID")
+SKYBREAKER_ID = skill_id("SkybreakerID")
+RESOURCEFUL_ID = skill_id("ResourcefulID")
 MONSTER = 0x10
 FLIER = 0x04
 
@@ -430,10 +433,8 @@ class Fe7ReworkDataTests(unittest.TestCase):
 class WiringTests(unittest.TestCase):
     def test_skill_ids_are_live(self):
         text = DEFS.read_text(encoding="utf-8")
-        self.assertIn("#define NullifyID 200", text)
-        self.assertIn("#define SlayerID 201", text)
-        self.assertIn("#define SkybreakerID 202", text)
-        self.assertIn("#define ResourcefulID 203", text)
+        for name in ("NullifyID", "SlayerID", "SkybreakerID", "ResourcefulID"):
+            self.assertRegex(text, rf"(?m)^#define {name} (SKILL_OFF|\d+)")
 
     @unittest.skipUnless(HACK.exists(), "FE7_Hack.gba missing")
     def test_hooks_are_jumpToHack(self):

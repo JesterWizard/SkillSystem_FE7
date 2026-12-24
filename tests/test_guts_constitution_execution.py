@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import built_rom  # noqa: E402
+from skill_ids import skill_id  # noqa: E402
 
 ROM_BASE = 0x08000000
 PAGE = 0x1000
@@ -26,8 +27,8 @@ STATUS = 0x30
 STOP = 0x08000100
 BL_SUFFIX = b"\x00\xf8"
 MOV_LR_R3 = b"\x9e\x46"
-GUTS_ID = 2
-STRONGCON_ID = 11
+GUTS_ID = skill_id("GutsID")
+STRONGCON_ID = skill_id("StrongConstitutionID")
 BASE = 10
 RING = 0x55  # dancer Str ring: high nibble duration, low nibble status
 
@@ -98,7 +99,7 @@ class GutsConstitutionExecutionTests(unittest.TestCase):
             if (addr & ~1) == skilltester:
                 sid = u.reg_read(UC_ARM_REG_R1) & 0xFF
                 seen.append(sid)
-                result = 1 if sid and sid != 255 and sid in _supports(u) else 0
+                result = 1 if sid and sid in _supports(u) else 0
                 u.reg_write(UC_ARM_REG_R0, result)
                 u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR) | 1)
                 return

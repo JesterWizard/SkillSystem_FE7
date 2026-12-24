@@ -8,7 +8,11 @@ becomes a Unicorn fault instead of being mistaken for a successful assemble.
 """
 import struct
 import unittest
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import built_rom  # noqa: E402
 
 try:
     from unicorn import Uc, UcError, UC_ARCH_ARM, UC_HOOK_CODE, UC_MODE_THUMB
@@ -156,6 +160,8 @@ class DanceUnicornTests(unittest.TestCase):
             alloc_head_literal, struct.pack("<I", PROC_ALLOC_SLOT + 4)
         )
 
+        skill_tester = built_rom.symbols()["SkillTester"]
+
         def return_from_direct_call(uc_):
             uc_.reg_write(UC_ARM_REG_PC, uc_.reg_read(UC_ARM_REG_LR))
 
@@ -238,6 +244,8 @@ class DanceUnicornTests(unittest.TestCase):
                 begin_configs.append(
                     bytes(uc_.mem_read(G_PLAY_STATUS + 0x42, 1))[0]
                 )
+            elif target == _base(skill_tester):
+                uc_.reg_write(UC_ARM_REG_R0, 0)  # no Vigor Dance on this dancer
             else:
                 raise AssertionError(f"unexpected DanceAction call {target:08X}")
 

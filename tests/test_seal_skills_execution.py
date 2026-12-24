@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import built_rom  # noqa: E402
+from skill_ids import skill_id  # noqa: E402
 
 ROM_BASE = 0x08000000
 PAGE = 0x1000
@@ -32,7 +33,7 @@ HOOK = 0x29AD0
 UPDATE_UNIT = 0x08029C24
 BALLISTA = 0x0802A314
 BITS = 6
-SEAL_STR_ID = 10
+SEAL_STR_ID = skill_id("SealStrID")
 # SealSkillList order: Str Skl Spd Def Res Luk Mag
 SEAL_NTH = {"str": 0, "skl": 1, "spd": 2, "def": 3, "res": 4, "luk": 5, "mag": 6}
 SEAL_IDS = {
@@ -279,6 +280,14 @@ class SealSkillsExecutionTests(unittest.TestCase):
                 built_rom.offset(self.rom, apply_debuff) + 0x100,
             )
         )
+        synchronize = self.sym["Synchronize"] & ~1
+        # Synchronize loads lr from r0, not r3, so take every BL suffix in it
+        start = built_rom.offset(self.rom, synchronize)
+        tramps |= {
+            synchronize + i
+            for i in range(0, 0x70, 2)
+            if self.rom[start + i : start + i + 2] == b"\x00\xf8"
+        }
         seen = []
 
         def on_code(u, addr, _size, _d):
@@ -290,7 +299,7 @@ class SealSkillsExecutionTests(unittest.TestCase):
                 seen.append(sid)
                 unit = u.reg_read(UC_ARM_REG_R0)
                 owns = sid in list(u.mem_read(unit + SUPPORTS, 6))
-                result = 1 if sid and sid != 255 and owns else 0
+                result = 1 if sid and owns else 0
                 u.reg_write(UC_ARM_REG_R0, result)
                 u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR) | 1)
                 return

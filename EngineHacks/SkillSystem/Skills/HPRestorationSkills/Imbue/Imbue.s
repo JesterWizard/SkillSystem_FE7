@@ -22,10 +22,10 @@ cmp r0,#0
 beq GoBack
 
 @unit is in r4
-@get str stat
+@get mag stat
 mov r0,r4
-add r0,#0x14            @Jester - this was originally #0x3A which was used to hold the magic stat in the str/mag split hack, but I'm not using that
-ldrb r0,[r0]            @r0 = str
+add r0,#0x47            @ Mag (Str/Mag split)
+ldrb r0,[r0]            @r0 = mag
 
 @multiply it by 100
 mov r1,#100

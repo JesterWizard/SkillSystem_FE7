@@ -4,7 +4,11 @@ from __future__ import annotations
 import re
 import struct
 import unittest
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import built_rom  # noqa: E402
 
 try:
     from unicorn import Uc, UcError, UC_ARCH_ARM, UC_HOOK_CODE, UC_MODE_THUMB
@@ -282,10 +286,10 @@ class StealPlusUnicornTests(unittest.TestCase):
         uc.mem_write(G_ACTIVE_UNIT, struct.pack("<I", ACTOR))
         if r0 == TARGET:
             uc.mem_write(TARGET + 0x1E + r1 * 2, struct.pack("<H", 0x0001))
-        freespace_calls = 0
+        symbols = built_rom.symbols()
+        skill_tester = _base(symbols["SkillTester"])
 
         def on_code(uc_, addr, _size, _user_data):
-            nonlocal freespace_calls
             if struct.unpack("<H", bytes(uc_.mem_read(addr, 2)))[0] != 0xF800:
                 return
             target = _base(uc_.reg_read(UC_ARM_REG_LR))
@@ -295,14 +299,12 @@ class StealPlusUnicornTests(unittest.TestCase):
                 uc_.reg_write(UC_ARM_REG_R0, equipped_slot)
             elif target == GET_ITEM_WEIGHT:
                 uc_.reg_write(UC_ARM_REG_R0, weight)
+            elif target == skill_tester:
+                asked = uc_.reg_read(UC_ARM_REG_R1) & 0xFF
+                owns = steal_plus and asked == STEAL_PLUS_ID
+                uc_.reg_write(UC_ARM_REG_R0, int(owns))
             else:
-                # Watchful is SKILL_OFF, so the first freespace trampoline is
-                # Steal+ SkillTester and the second is Con_Getter.
-                freespace_calls += 1
-                if freespace_calls == 1:
-                    uc_.reg_write(UC_ARM_REG_R0, int(steal_plus))
-                else:
-                    uc_.reg_write(UC_ARM_REG_R0, con)
+                uc_.reg_write(UC_ARM_REG_R0, con)  # Con_Getter
             ret = (addr + 2) | 1
             uc_.reg_write(UC_ARM_REG_LR, ret)
             uc_.reg_write(UC_ARM_REG_PC, ret)

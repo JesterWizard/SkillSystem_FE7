@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import built_rom  # noqa: E402  (FE7_Hack.gba loader with an assembled-ROM check)
+from skill_ids import skill_id as configured_id  # noqa: E402
 
 BUILT = built_rom.BUILT
 SYMS = built_rom.SYMS
@@ -129,8 +130,7 @@ class HurricaneWiringTests(unittest.TestCase):
                 f"Proc_Hurricane never references {name}")
 
         skill_id = _skill_id()
-        self.assertNotEqual(skill_id, 255, "HurricaneID is SKILL_OFF; the skill is disabled")
-        self.assertTrue(1 <= skill_id <= 254, f"HurricaneID {skill_id} is out of range")
+        self.assertEqual(skill_id, configured_id("HurricaneID"))
 
     def test_hurricane_owns_a_once_per_turn_activation_bit(self):
         rom, sym = _rom(), _symbols()

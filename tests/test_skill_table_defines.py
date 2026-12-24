@@ -2,6 +2,7 @@
 Personal, class, and character skill tables can use any catalog name
 from skill_definitions.event (CantoID, CritUpID, SKILL_OFF, ...).
 """
+import os
 import re
 import struct
 import subprocess
@@ -21,7 +22,7 @@ CLASS_EVENT = ROOT / "Tables" / "NightmareModules" / "Skills" / "ClassSkillEdito
 BYTE_ROW_RE = re.compile(r"^BYTE\s+(\S+)")
 CLEAN_ROM = ROOT / "FE7_clean.gba"
 HACK_ROM = ROOT / "FE7_Hack.gba"
-COLORZCORE = ROOT / "EventAssembler" / "ColorzCore.exe"
+COLORZCORE = ROOT / "EventAssembler" / ("ColorzCore.exe" if os.name == "nt" else "ColorzCore")
 C2EA_DIR = ROOT / "Tools" / "C2EA"
 GET_SKILLS_LYN = ROOT / "EngineHacks" / "SkillSystem" / "Internals" / "asm" / "GetSkills.lyn.event"
 
@@ -103,7 +104,7 @@ class SkillTableDefineTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual(rom.read_bytes()[:1], b"\xff")
+            self.assertEqual(rom.read_bytes()[:1], bytes([252]))  # CantoID
 
     def test_c2ea_keeps_skill_id_names_in_byte_cells(self):
         sys.path.insert(0, str(C2EA_DIR))

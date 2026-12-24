@@ -58,6 +58,8 @@ G_UNIT_LOOKUP = 0x08B92EB0  # ROM table of EWRAM Unit pointers, read by GetUnit
 ACT_FLAGS = 0x3A
 SUPPORTS = 0x32
 HURRICANE_BIT = 0
+SKILL_OFF = 255
+STAND_IN_ID = 20  # no enabled skill uses it
 ATTR_MISS = 0x2
 IDX_A, IDX_B = 0x05, 0x0A
 
@@ -104,6 +106,13 @@ class Combat:
 
         lit = built_rom.offset(rom, self.sym["HurricaneID_Link"], 4)
         self.skill_id = struct.unpack_from("<I", rom, lit)[0]
+        if self.skill_id == SKILL_OFF:
+            # Disabled in this build: give the routine a stand-in ID in the
+            # emulator's copy of the ROM so it can still be exercised.
+            self.skill_id = STAND_IN_ID
+            uc.mem_write(ROM_BASE + lit, struct.pack("<I", STAND_IN_ID))
+            table = built_rom.offset(rom, self.sym["SkillActivationFlagTable"], 256)
+            uc.mem_write(ROM_BASE + table + STAND_IN_ID, bytes([HURRICANE_BIT + 1]))
 
         self._unit(self.unit_a, IDX_A, 1, 1, [self.skill_id])
         self._unit(self.unit_b, IDX_B, 2, 2, [])

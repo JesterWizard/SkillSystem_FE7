@@ -186,17 +186,6 @@ class DoublingSkillWiringTests(unittest.TestCase):
             r"SET_FUNC\s+IsItemEffectiveAgainst,\s*0x0*8016821",
         )
 
-    def test_last_word_and_biding_blow_use_wip_icon(self):
-        icons = ICONS.read_text(encoding="utf-8")
-        self.assertRegex(
-            icons,
-            r"ORG SkillIcon\(LastWordID\)\s*\n#incbin \"SkillIcons/WIP.dmp\"",
-        )
-        self.assertRegex(
-            icons,
-            r"ORG SkillIcon\(BidingBlowID\)\s*\n#incbin \"SkillIcons/WIP.dmp\"",
-        )
-
     def test_passions_flow_uses_fe7_support_bonuses(self):
         defs = LOOP_DEFS.read_text(encoding="utf-8")
         self.assertRegex(

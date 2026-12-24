@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "Tests" / "scripts" / "check_table_overlaps.py"
+SCRIPT = ROOT / "tests" / "scripts" / "check_table_overlaps.py"
 
 
 class TableOverlapTests(unittest.TestCase):
