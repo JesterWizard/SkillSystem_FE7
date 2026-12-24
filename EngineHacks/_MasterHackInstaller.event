@@ -93,6 +93,9 @@ ALIGN 4
 ALIGN 4
 #include "QualityOfLife/NegativeStats/NegativeStats.event"
 
+ALIGN 4
+#include "QualityOfLife/SeeThroughMenus/SeeThroughMenus.event"
+
 #ifdef SUPPORT_AFTER_BATTLE
 ALIGN 4
 #include "ExternalHacks/SupportPostBattle/Installer.event"

@@ -134,6 +134,9 @@
 // Items may have negative weight and crit, shown with a minus sign.
 #define NEGATIVE_WTCRIT
 
+// The map menu and unit action menu show the map through their windows.
+#define SEMITRANSPARENT_MENUS
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================
