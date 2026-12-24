@@ -62,6 +62,13 @@ mov r1,r4
 .short 0xF800
 mov r5,r0                      @ child MenuProc
 
+@ Procs are not zeroed. A stale value in the B-return marker makes
+@ SkillsMenuOnEnd keep the parent alive, so it swallows the A press meant
+@ for target selection and no command in this submenu can be confirmed.
+mov r3,#0x68
+mov r2,#0
+strh r2,[r5,r3]
+
 @ Put the child immediately beside the parent. Prefer the left side when
 @ there is room; otherwise put it to the right.
 mov r3,#0x2C

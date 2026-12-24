@@ -343,7 +343,7 @@ Rally Resistance: +4 Res[N]
 to allies within 2 tiles.[X]
 
 ## SD_RallyMov
-Rally Movement: +1 Move[N]
+Rally Movement: +2 Move[N]
 to allies within 2 tiles.[X]
 
 ## SD_RallySpectrum
@@ -552,7 +552,7 @@ instantly kill the enemy unit.[N]
 ## SD_UpWithArch
 Up with Arch: Adjacent ally units gain[N]
 might equal to half this unit's might.[N]
-(ONy if name starts with "Arch")[X]
+(Only if name starts with "Arch")[X]
 
 ## SD_RightfulArch
 Rightful Arch: Sets Skill[N]
@@ -739,7 +739,7 @@ Fortress Defense:[N]
 +5 Def, -3 Str/Mag[X]
 
 ## SD_FortressResistance
-Fortress Resistance:[N]
+Fortress Res:[N]
 +5 Res, -3 Str/Mag[X]
 
 ## SD_Foresight
@@ -974,7 +974,7 @@ Prescience: When initiating[N]
 battle, Hit and Avo +15.[X]
 
 ## SD_DefiantAvo
-Deviant Avoid: When HP is 25%[N]
+Defiant Avoid: When HP is 25%[N]
 or lower, gain +30 Avoid.[X]
 
 ## SD_DefiantCrit
@@ -991,7 +991,7 @@ or lower, gain +4 Magic.[X]
 
 ## SD_DefiantSkl
 Defiant Skl: When HP is 25%[N]
-[N]or lower, gain +4 Skill.[X]
+or lower, gain +4 Skill.[X]
 
 ## SD_DefiantSpd
 Defiant Spd: When HP is 25%[N]
@@ -1014,15 +1014,15 @@ Bargain: Halves prices in shops.[X]
 
 ## SD_ShortShield
 Short Shield: Gain 6 defense[N]
-against attacks recieved in melee.[X]
+against attacks received in melee.[X]
 
 ## SD_TowerShield
 Tower Shield: Gain 6 defense[N]
-against attacks recieved at range.[X]
+against attacks received at range.[X]
 
 ## SD_TowerShieldPlus
 Tower Shield+: Take no damage[N]
-against attacks recieved at range.[X]
+against attacks received at range.[X]
 
 ## SD_VoidCurse
 Void Curse: This unit gives[N]
@@ -1378,7 +1378,7 @@ is x1.5.[X]
 ## SD_Analytic
 Analytic: +10 attack if speed is less than[N]
 opponent's by 4 or more, if between 1-3[N]
-poits, then +5 attack.[X]
+points, then +5 attack.[X]
 
 ## SD_CatchingUp
 Catching Up: If foe doubles unit, unit's[N]
@@ -1435,7 +1435,7 @@ Minus: +4 to all stats for adjacent[N]
 units with the 'Plus' skill.[X]
 
 ## SD_PastelVeil
-SD_PastelVeil: Allies[N]
+Pastel Veil: Allies[N]
 in a 3 tile radius are[N]
 immune to poison.[X]
 

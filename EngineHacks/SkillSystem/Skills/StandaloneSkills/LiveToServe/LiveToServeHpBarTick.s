@@ -237,7 +237,7 @@ CallR3:
 @ Anims-off floating HP. Vanilla: one signed delta, then its negate (steal).
 @ Ooze: both use the same sign so the defender does not tick up.
 @ A 0x0806C610 (r1 loaded). Resume 0x0806C619.
-@ B 0x0806C6E0 (includes ldrsh). Resume 0x0806C6E7.
+@ B 0x0806C6E0 (ldrsh, neg, lsl, ldr r2,[r7,#4]). Resume 0x0806C6E9.
     .thumb_func
 MapHpSkipNegA:
     push    {r1, lr}
@@ -273,10 +273,11 @@ MapHpBSame:
     mov     r0, r1
 MapHpBShift:
     lsl     r1, r0, #4
+    ldr     r2, [r7, #4]    @ overwritten by the hook
 MapHpBDone:
     pop     {r3}
     mov     lr, r3
-    ldr     r3, =0x0806C6E7
+    ldr     r3, =0x0806C6E9
     bx      r3
 
     .align

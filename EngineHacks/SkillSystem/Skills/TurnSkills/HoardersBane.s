@@ -19,7 +19,7 @@
 @ for a 200-slot convoy -- hiding the last slot from the search and the pack.
 .equ ConvoyItemCount, 200
 .equ ConvoyPointer, 0x802E7B0 
-.equ GetItemAfterUse, 0x801672e
+.equ GetItemAfterUse, 0x8016730
 .equ RemoveUnitBlankItems, 0x8017688 
 
 .equ DeployByte,                        0   @ 0x2c 

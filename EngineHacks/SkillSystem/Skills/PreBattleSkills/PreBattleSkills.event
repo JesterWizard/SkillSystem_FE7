@@ -51,7 +51,7 @@ WORD DancingBladeID
 
 ALIGN 4
 DragonSkin:
-#include "DragonSkin/DragonSkin.lyn.event"
+#include "Dragonskin/DragonSkin.lyn.event"
 POIN SkillTester
 WORD DragonSkinID
 
@@ -486,7 +486,7 @@ POIN PostStatsList
 ALIGN 4
 PostStatsList:
 // order matters: flat damage first, then the multipliers
-POIN Analytic CatchingUp FactionSlayer Flank Swarm Multiscale
+POIN Analytic CatchingUp FactionSlayer Flank Swarm SteadyBrawler KeenFighter Multiscale
 POIN 0
 
 ALIGN 4

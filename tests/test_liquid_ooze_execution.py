@@ -554,11 +554,14 @@ class HpBarTickOozeTests(unittest.TestCase):
         h.seed(HITS, struct.pack("<I", HPSTEAL | OOZE_DISPLAY))
         h.seed(0x0203A50C, struct.pack("<I", HITS))
         h.seed(table, struct.pack("<h", 10))
+        frame = 0x0203B100
+        h.seed(frame + 4, struct.pack("<I", 0x200))
         out = h.run(
             offsets["MapHpBDone"],
-            regs={"r0": table, "r2": 0},
+            regs={"r0": table, "r2": 0, "r7": frame},
             entry_offset=offsets["MapHpSkipNegB"],
         )
+        self.assertEqual(out["r2"], 0x200)  # the overwritten ldr r2,[r7,#4]
         self.assertEqual(out["r0"] & 0xFFFF, 10)
         self.assertEqual(out["r1"] & 0xFFFF, 10 << 4)
 
