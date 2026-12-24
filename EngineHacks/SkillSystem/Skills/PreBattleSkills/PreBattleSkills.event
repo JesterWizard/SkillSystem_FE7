@@ -486,6 +486,9 @@ POIN PostStatsList
 ALIGN 4
 PostStatsList:
 // order matters: flat damage first, then the multipliers
+#ifdef MODULAR_PRE_BATTLE_SKILLS
+POIN ModularPreBattleSkill
+#endif
 POIN Analytic CatchingUp FactionSlayer Flank Swarm SteadyBrawler KeenFighter Multiscale
 POIN 0
 
