@@ -146,6 +146,9 @@
 // ipatix's cleaner sound mixer.
 #define IMPROVED_SOUND_MIXER
 
+// Rescue, convoy, trap and memory-write helpers for chapter events.
+#define EVENT_TOOLS
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================
