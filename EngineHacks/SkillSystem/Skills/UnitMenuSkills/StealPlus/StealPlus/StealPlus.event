@@ -59,6 +59,18 @@ POIN($23118+1)
 #endif
 
 #ifdef ENABLE_AI_STEAL_PLUS
-	// FE8 AI steal inline sites ($3DB70, $3DC0C, $3DC66) are not steal AI
-	// on FE7. Enemy steal stays vanilla (items only).
+
+	// FE7's steal AI asks these two which item to take and how much it wants it.
+	PUSH
+	ORG $3688C
+	jumpToHack(AIStealItemPriority)
+	ORG $368C0
+	jumpToHack(AIStealItemSlot)
+	POP
+
+	ALIGN 4
+	#include "AIStealPlus.lyn.event"
+	POIN SkillTester
+	WORD StealPlusID
+
 #endif
