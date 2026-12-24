@@ -1,0 +1,33 @@
+// Hit, damage, crit and attack speed on the map combat boxes (animations off).
+// Box art and stat names from the FE8 hack by Tequila and Alusq; BoxTSA.dmp
+// joins the two halves of their layout into one closed 12x7 box.
+PUSH
+ORG $C9D7A8 // box layouts for a fight between two units
+  POIN BattleStatBoxTSA
+  POIN BattleStatBoxTSA
+ORG $6F8AA
+  BYTE 0x0C 0x22 // left box 12 tiles left of the right one (was 10)
+// Keep the taller boxes on screen
+ORG $6EA22
+  BYTE 0x08 0x20 // units far apart: y = 8 (was 0x40)
+ORG $6EA44
+  BYTE 0x5F 0x29 // go above the units below this line (was 0x6F)
+ORG $6EA5C
+  BYTE 0x40 0x38 // and sit 0x40 above them (was 0x28)
+ORG $6FD2C
+  jumpToHack(BattleStatsBox)
+POP
+ALIGN 4
+#include "BattleStats.lyn.event"
+ALIGN 4
+BattleStatBoxGraphics:
+#incbin "BoxGraphics.dmp"
+ALIGN 4
+BattleStatBoxTSA:
+#incbin "BoxTSA.dmp"
+ALIGN 4
+BattleStatNames:
+#incbin "StatNames.dmp"
+ALIGN 4
+BattleStatPalette:
+#incbin "StatNamesPal.dmp"
