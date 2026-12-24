@@ -1,0 +1,24 @@
+// ipatix's replacement m4a sound mixer (less noise, cleaner reverb).
+// The FE7 build of the FE8 buildfile's copy: SoundMixer.s with USED_GAME set to
+// GAME_AE7E. Rebuild SoundMixer.dmp with
+//   arm-none-eabi-as -mcpu=arm7tdmi -mthumb-interwork SoundMixer.s -o m.o
+//   arm-none-eabi-objcopy -O binary m.o SoundMixer.dmp
+// RAM it takes, unused by vanilla: code 0x03006500-0x03006D60, buffer from
+// 0x03006D60. See IMPROVED_SOUND_MIXER in Config.event.
+#ifdef IMPROVED_SOUND_MIXER
+
+#define SoundMixerRAM 0x03006500
+
+ALIGN 4
+SoundMixer:
+  #incbin "SoundMixer.dmp"
+
+PUSH
+ORG $BE564 // m4aSoundInit: CpuSet source, destination, control
+  POIN SoundMixer
+  WORD SoundMixerRAM 0x04000218
+ORG $BD8D4 // SoundMain: the mixer it jumps to
+  WORD (SoundMixerRAM|1)
+POP
+
+#endif // IMPROVED_SOUND_MIXER

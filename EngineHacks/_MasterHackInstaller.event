@@ -102,6 +102,9 @@ ALIGN 4
 ALIGN 4
 #include "QualityOfLife/ContemporaryTalk/ContemporaryTalk.event"
 
+ALIGN 4
+#include "QualityOfLife/SoundMixer/SoundMixer.event"
+
 #ifdef SUPPORT_AFTER_BATTLE
 ALIGN 4
 #include "ExternalHacks/SupportPostBattle/Installer.event"

@@ -143,6 +143,9 @@
 // Talk and Support do not end the unit's turn.
 #define CONTEMPORARY_TALK_SUPPORT
 
+// ipatix's cleaner sound mixer.
+#define IMPROVED_SOUND_MIXER
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================
