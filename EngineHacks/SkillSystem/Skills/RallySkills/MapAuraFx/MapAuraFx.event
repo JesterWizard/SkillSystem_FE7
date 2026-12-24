@@ -1,20 +1,25 @@
 #ifndef HAX_MAP_AURA_FX
 #define HAX_MAP_AURA_FX
 
-// FE8 aura unpack reads another game's ROM. LZ77 never returns on FE7; Rally hover hangs.
-// Stub until FE7 tiles and SMS blend are ported.
+// Map aura over rallied units (menu preview and the rally itself).
+// MapAuraFx.s is the FE7 version; Src/ is the FE8 original, not assembled.
 
 ALIGN 4
-StartMapAuraFx:
-EndMapAuraFx:
-SetMapAuraFxSpeed:
-SetMapAuraFxBlend:
-SetMapAuraFxPalette:
-SHORT $4770
+MapAuraFxProc:
+	SHORT 0x02 0 // call
+	POIN (MapAuraFx_OnInit|1)
+	SHORT 0x04 0 // end callback
+	POIN (MapAuraFx_OnEnd|1)
+	SHORT 0x03 0 // loop
+	POIN (MapAuraFx_OnLoop|1)
+	SHORT 0x00 0 0 0
+
+#include "MapAuraFx.lyn.event"
 
 ALIGN 4
-IsMapAuraFxActive:
-FindMapAuraProc:
-SHORT $2000 $4770
+MapAuraFxGfxPointer:
+	POIN MapAuraFxGfx
+MapAuraFxGfx:
+	#incext Png2Dmp "../data/fx-template.png"
 
 #endif // HAX_MAP_AURA_FX

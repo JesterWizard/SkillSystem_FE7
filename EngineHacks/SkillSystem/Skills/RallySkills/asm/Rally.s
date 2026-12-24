@@ -235,18 +235,23 @@ RallySpectrumCommandEffect:
 	b RallyBitCommandEffect
 
 RallyBitCommandEffect:
-	push {lr}
+	push {r4, lr}
+	mov r4, r1
+	bl EndMapAuraFx			@ the menu preview
+	mov r1, r4
 	adr r0, RallyCommandEffect_apply
 	add r0, #1
 	ldr r2, =gActiveUnit
 	ldr r2, [r2]
 	bl ForEachRalliedUnit
+	mov r0, r4
 	ldr r3, =StartRallyFx
 	bl  BXR3
 	ldr  r0, =gActionData
 	mov  r1, #1
 	strb r1, [r0, #0x11]
 	mov r0, #0x17
+	pop {r4}
 	pop {r1}
 	bx r1
 
@@ -254,13 +259,16 @@ RallyBitCommandEffect:
 	.align
 
 RallyCommandEffect:
-	push {lr}
+	push {r4, lr}
 
 	ldr r0, =gActiveUnit
         ldr r0, [r0]                    @ arg r0 = active unit
 
 	bl GetUnitRallyBits
 
+	mov r4, r0
+	bl EndMapAuraFx
+        mov r0, r4
         mov r1, r0                      @ arg r1 = user argument
 
 	adr r0, RallyCommandEffect_apply
@@ -269,6 +277,7 @@ RallyCommandEffect:
         ldr r2, [r2]                    @ arg r2 = active unit
 	bl ForEachRalliedUnit
 
+	mov r0, r4
 	ldr r3, =StartRallyFx
 	bl  BXR3
 
@@ -278,6 +287,7 @@ RallyCommandEffect:
 
 	mov r0, #0x17
 
+	pop {r4}
 	pop {r1}
 	bx r1
 	
@@ -351,13 +361,46 @@ RallyCommandEffect_apply.end:
 	.pool
 	.align
 
+@ Menu hover: preview the aura. r0 = menu, r1 = menu item. The aura is a
+@ child of the menu, so it also ends when the menu does.
 RallyCommandSwitchIn:
+	push {r4-r5, lr}
+	mov r4, r0
+	ldr r1, [r1, #0x30]		@ item definition
+	ldrb r5, [r1, #9]		@ command id: $68..$6F, $7E = Mag
+	sub r5, #0x68
+	cmp r5, #8
+	blo RallyCommandSwitchIn.colour
+	mov r5, #8
+RallyCommandSwitchIn.colour:
+	bl EndMapAuraFx
+	mov r0, r4
+	bl StartMapAuraFxOn
+	ldr r0, =AddMapAuraFxUnit
+	ldr r2, =gActiveUnit
+	ldr r2, [r2]
+	bl ForEachRalliedUnit
+	ldr r0, =gActiveUnit
+	ldr r0, [r0]
+	bl AddMapAuraFxUnit
+	ldr r0, =RallyFxPaletteLookup
+	lsl r5, r5, #2
+	ldr r0, [r0, r5]
+	bl SetMapAuraFxPalette
+	mov r0, #0
+	pop {r4-r5}
+	pop {r1}
+	bx r1
+
+	.pool
+	.align
+
 RallyCommandSwitchOut:
-	@ Preview proc StartProc(..., 3) is FE8 tree-root. On FE7 that
-	@ parent is not a tree id; execution lands in BuffAnim_ASMC
-	@ ($902276C, next to RalliesNumberOfBits_Link). Aura is already stubbed.
-        mov r0, #0
-	bx lr
+	push {lr}
+	bl EndMapAuraFx
+	mov r0, #0
+	pop {r1}
+	bx r1
 
 	.pool
 	.align
