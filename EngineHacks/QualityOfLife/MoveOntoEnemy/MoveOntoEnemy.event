@@ -1,0 +1,10 @@
+// Press A on an enemy in red range to walk to the end of the movement arrow.
+// See MOVE_ONTO_ENEMY in Config.event.
+#ifdef MOVE_ONTO_ENEMY
+PUSH
+ORG $1CEF4
+  jumpToHack(MoveCheck)
+POP
+ALIGN 4
+#include "MoveOntoEnemy.lyn.event"
+#endif
