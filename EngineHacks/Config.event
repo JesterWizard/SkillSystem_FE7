@@ -125,6 +125,9 @@
 // 0 = off, 1 = always on, or an event flag ID (0x65-0xA4) that turns it on.
 #define CASUAL_MODE 0
 
+// Hold L as a battle starts to toggle its animation.
+#define L_TOGGLE_ANIMATIONS
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================
