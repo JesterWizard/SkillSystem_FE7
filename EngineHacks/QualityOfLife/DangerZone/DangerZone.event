@@ -1,0 +1,11 @@
+// Danger zone: Select shows every enemy's attack range, Select or B closes it.
+PUSH
+ORG $1C3CC
+  jumpToHack(DangerZoneSelect)
+ORG $1C74A
+  BYTE 0x06 0x20 // movs r0,#6: the range view closes on B or Select
+ORG $B93540
+  POIN DangerZoneShow // PlayerPhase label 0xC
+POP
+ALIGN 4
+#include "DangerZone.lyn.event"

@@ -75,6 +75,9 @@ ALIGN 4
 
 #include "ExternalHacks/VeslyDebugger/Installer.event"
 
+ALIGN 4
+#include "QualityOfLife/DangerZone/DangerZone.event"
+
 #ifdef SUPPORT_AFTER_BATTLE
 ALIGN 4
 #include "ExternalHacks/SupportPostBattle/Installer.event"
