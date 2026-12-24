@@ -95,7 +95,7 @@
 #define ALSO_USE_VANILLA_STEAL_CHECK True
 
 // Combat Arts: extra durability per hit, selected from a submenu.
-// #define COMBAT_ARTS
+#define COMBAT_ARTS
 #define ARTS_HIT_ONCE True
 
 // ModularPreBattleSkills (combat-art modifiers).

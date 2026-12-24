@@ -41,7 +41,8 @@ beq End
 @if user has Adept, check for proc rate
 ldrb r0, [r4, #0x16]    @speed stat as activation rate
 mov r1, r4              @skill user
-blh d100Result
+mov r2, #6                 @ Combat Art id
+bl CombatArtRoll
 cmp r0, #1
 bne End
 

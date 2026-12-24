@@ -36,6 +36,9 @@ POIN IsAttackerWeaponUnableToDouble
 POIN WaryFighter MoonlightDoublingFunc QuickRiposte
 POIN RecklessFighter PridefulWarrior BoldFighter VengefulFighter AdvantageChaser
 POIN LastWord QuickLearner PassionsFlow BidingBlow
+#ifdef COMBAT_ARTS
+POIN CombatArtsRestrictDoubling
+#endif
 WORD 0
 
 

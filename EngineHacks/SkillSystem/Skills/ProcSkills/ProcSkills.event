@@ -250,6 +250,9 @@ WORD VengeanceID
 #include "CombatArts/CombatArtProcSkills.event"
 
 ALIGN 4
+#include "CombatArtRoll.lyn.event"
+
+ALIGN 4
 Proc_CmbArtHpCost:
 #include "CmbArtHpCost/CmbArtHpCost.lyn.event"
 

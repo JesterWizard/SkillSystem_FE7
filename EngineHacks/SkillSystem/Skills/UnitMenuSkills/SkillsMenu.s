@@ -13,6 +13,12 @@
 SkillsUsability:
 push {r4-r7,r14}
 
+@ Built each time the unit menu opens: drop a Combat Art, Gamble, etc. left
+@ over from a command the player backed out of.
+ldr r0,=0x203F101
+mov r1,#0
+strb r1,[r0]
+
 ldr r4,=SkillsMenu
 add r4,#0xC
 

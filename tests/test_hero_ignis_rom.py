@@ -175,7 +175,7 @@ class IgnisRomTests(unittest.TestCase):
                 self.assertIn(IGNIS_RES_LIT, body)
                 break
         self.assertTrue(found, "Proc_Ignis missing from the battle proc loop")
-        tail = built_rom.offset(rom, sym["Proc_Ignis"], 156) + 152
+        tail = built_rom.offset(rom, sym["Proc_Ignis"], 152) + 148
         self.assertEqual(struct.unpack_from("<I", rom, tail)[0], IGNIS_ID)
 
     def _ignis(self, *, has_skill=True, defense=10, resist=8, dmg=10, bufword=0):

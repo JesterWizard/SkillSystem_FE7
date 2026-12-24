@@ -114,6 +114,25 @@ def _cache_key(src: Path, include_dirs=None) -> tuple:
     return (str(src), src.stat().st_mtime_ns, extras)
 
 
+# Art-capable procs `bl CombatArtRoll`, which lyn links in the real build. For a
+# lone .s it is appended here as "no art chosen": a plain d100Result call, shaped
+# like the other trampolines so skill_present / intercept_calls treat it alike.
+_ROLL_SHIM = """
+.thumb
+.align 2
+CombatArtRoll:
+    push {lr}
+    ldr r3, =0x0802857D
+    mov lr, r3
+    mov r8, r8
+    mov r8, r8
+    .short 0xf800
+    pop {r3}
+    bx r3
+.ltorg
+"""
+
+
 def _assemble_once(src: Path, include_dirs=None) -> _Asm:
     """One `as` + objcopy + nm; reused by assemble() and symbol_offsets()."""
     src = Path(src)
@@ -125,9 +144,14 @@ def _assemble_once(src: Path, include_dirs=None) -> _Asm:
         elf = Path(tmp) / (src.stem + ".elf")
         binf = Path(tmp) / (src.stem + ".bin")
         flags = _include_flags(src, include_dirs)
+        source = src
+        text = src.read_text(encoding="utf-8", errors="replace")
+        if "bl CombatArtRoll" in text:
+            source = Path(tmp) / src.name
+            source.write_text(text + _ROLL_SHIM, encoding="utf-8")
         subprocess.run(
             [str(AS), "-mcpu=arm7tdmi", "-mthumb", "-mthumb-interwork",
-             *flags, str(src), "-o", str(elf)],
+             *flags, str(source), "-o", str(elf)],
             check=True, capture_output=True, text=True,
         )
         subprocess.run(

@@ -30,8 +30,10 @@ bne RetNoChange
 @are we using a combat art?
 ldr r0,=#0x0203F101
 ldrb r0,[r0]
-cmp r0,#0
-beq RetNoChange
+cmp r0,#6           @art ids are 6..14
+blo RetNoChange
+cmp r0,#14
+bhi RetNoChange
 
 mov r0,#0
 b GoBack
