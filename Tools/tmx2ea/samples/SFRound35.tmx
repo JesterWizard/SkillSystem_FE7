@@ -4,7 +4,7 @@
   <property name="Main" value=""/>
  </properties>
  <tileset firstgid="1" name="01003803" tilewidth="16" tileheight="16" tilecount="1024" columns="32">
-  <image source="01000203.png" width="512" height="512"/>
+  <image source="../../../Maps/01000203.png" width="512" height="512"/>
  </tileset>
  <layer id="1" name="Tile Layer 1" width="20" height="35">
   <properties>

@@ -145,3 +145,29 @@ a skill when used.[X]
 ## SD_Hurricane
 Hurricane: Dodges the first attack[N]
 against this unit every turn.[X]
+
+## TestChapterTitle
+Test Chapter[X]
+
+## TestChapterGoal
+Rout enemy[X]
+
+## TestChapterGoalStatus
+Defeat all enemies[X]
+
+## TestChapterIntro
+[OpenMidLeft][LoadFace][0x16][0x01][OpenMidRight][LoadFace][0x30][0x01][OpenMidLeft]Bandits ahead, Sain.[A]
+[OpenMidRight]Say the word and I'll[NL]
+charge them.[A][X]
+
+## TestChapterTalk
+[OpenMidLeft][LoadFace][0x16][0x01][OpenMidRight][LoadFace][0x30][0x01][OpenMidLeft]Stay close to me.[A]
+[OpenMidRight]Gladly![A][X]
+
+## TestChapterHouse
+[OpenMidLeft][LoadFace][0x16][0x01][OpenMidLeft]Someone left a[NL]
+vulnerary for us.[A][X]
+
+## TestChapterOutro
+[OpenMidLeft][LoadFace][0x16][0x01][OpenMidLeft]That's the last of them.[A][X]
+

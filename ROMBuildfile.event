@@ -17,6 +17,15 @@
     #include "EngineHacks/_MasterHackInstaller.event"
     MESSAGE Used hax space ends at currentOffset
 
+    //Test chapter (USE_TEST_MAP in EngineHacks/Config.event)
+    #ifdef USE_TEST_MAP
+    ALIGN 4
+    #include "Maps/MasterMapInstaller.event"
+    ALIGN 4
+    #include "Events/TestChapter/TestChapter.event"
+    MESSAGE Used test chapter space ends at currentOffset
+    #endif
+
 	ASSERT (FreeSpaceEnd - currentOffset) // So that you don't overwrite vanilla tables if using default freespace
 	
     MESSAGE Used free space ends at currentOffset
