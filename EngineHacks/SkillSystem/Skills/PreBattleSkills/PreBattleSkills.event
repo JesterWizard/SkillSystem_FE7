@@ -25,6 +25,12 @@ LastHitCrit:
 #endif
 
 ALIGN 4
+#include "Awestruck/Awestruck.lyn.event"
+POIN SkillTester
+WORD AwestruckID
+WORD NiceThighsID
+
+ALIGN 4
 DoubleLion:
 #include "DoubleLion/DoubleLion.lyn.event"
 POIN SkillTester

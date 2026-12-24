@@ -201,3 +201,9 @@ Pathfinder:
 #include "Pathfinder/Pathfinder.lyn.event"
 POIN SkillTester
 WORD PathfinderID
+
+ALIGN 4
+#include "Awestruck/AwestruckMove.lyn.event"
+POIN SkillTester
+WORD AwestruckID
+WORD NiceThighsID

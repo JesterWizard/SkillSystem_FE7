@@ -273,6 +273,7 @@
 #define DoubleLionID SKILL_OFF
 #define ThighdeologyID SKILL_OFF
 #define ThotslayerID SKILL_OFF
+#define AwestruckID SKILL_OFF
 #define HurricaneID SKILL_OFF
 #define HeavyBladeID SKILL_OFF
 #define DancingBladeID SKILL_OFF
