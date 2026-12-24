@@ -1,0 +1,12 @@
+// Semitransparent map menu and unit action menu.
+// See SEMITRANSPARENT_MENUS in Config.event.
+#ifdef SEMITRANSPARENT_MENUS
+PUSH
+ORG $B95B00 // gMapMenuDef.onInit
+  POIN SeeThroughMenu
+ORG $B95AB8 // gUnitActionMenuDef.onInit
+  POIN SeeThroughMenu
+POP
+ALIGN 4
+#include "SeeThroughMenus.lyn.event"
+#endif
