@@ -24,8 +24,17 @@ UnitMenuTable:
   MenuCommand(UMText_DV, UMText_DVDesc, GreenText, DragonVeinUsability, DragonVeinEffect)
   #endif
 
+UnitMenuAttack:
   UM_Attack
+UnitMenuAttackB:
   UM_Attack_B
+  // Plain Attack must not inherit a capture the player backed out of.
+  PUSH
+  ORG UnitMenuAttack+0x14
+  POIN Attack_Clear_Capture|1
+  ORG UnitMenuAttackB+0x14
+  POIN Attack_Clear_Capture|1
+  POP
   #ifdef GAIDEN_MAGIC
 	MenuCommand(UM_GaidenBlackMagic,UM_GaidenMagicDesc,NormalText,GaidenBlackMagicUMUsability,GaidenBlackMagicUMEffect,GaidenBlackMagicUMHover,GaidenMagicUMUnhover)
 	MenuCommand(UM_GaidenWhiteMagic,UM_GaidenMagicDesc,NormalText,GaidenWhiteMagicUMUsability,GaidenWhiteMagicUMEffect,GaidenWhiteMagicUMHover,GaidenMagicUMUnhover)

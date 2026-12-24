@@ -1,51 +1,40 @@
+@ Attack command after picking a weapon: while capturing, list only adjacent
+@ capturable targets.
+@
+@ FE7: replaces 0x08021C0C-0x08021C13 (bl ClearBG0BG1; ldr r0,[r4];
+@ ldrh r1,[r0,#0x1E]). r4 = &gActiveUnit.
+@ Resumes at 0x08021C14 (MakeTargetListForWeapon) or 0x08021C18 (list built).
+
 .thumb
-.org 0x0
+.equ Fill_Capture_Range_Map, Is_Capture_Set+4
 
-@modifies the check to figure out which weapons can be selected after pressing attack. Function checks if capture bit is set and then branches appropriately. Bxed to from 22CD0
-@r0=current char data ptr, r5=current char pointer (3004e50), r4=item id/uses. Already checked if weapon can be wielded.
-ldr		r1,Is_Capture_Set
-mov		r14,r1
-.short	0xF800
-cmp		r0,#0x0
-bne		CaptureWeapons
-ldr		r0,Fill_Attack_Range_Map
-mov		r14,r0
-ldr		r0,[r5]
-mov		r1,r4
-.short	0xF800
-b		CheckResults
+.macro blh to, reg=r3
+  ldr \reg, =\to
+  mov lr, \reg
+  .short 0xf800
+.endm
 
-CaptureWeapons:
-mov		r0,r4
-ldr             r1,=#0x801736C          @get min range
-mov		r14,r1
-.short	0xF800
-mov		r1,#0x3
-cmp		r0,#0x1
-bne		GoBack
-ldr             r0,Is_Capture_Set+4     @Fill_Capture_Range_Map
-mov		r14,r0
-ldr		r0,[r5]
-.short	0xF800
-
-CheckResults:
-ldr		r0,Is_Target_Queue_Empty
-mov		r14,r0
-.short	0xF800
-mov		r1,#0x3
-cmp		r0,#0x0
-beq		GoBack
-mov		r1,#0x1
-GoBack:
-mov		r0,r1
-pop		{r4-r5}
-pop		{r1}
-bx		r1
+blh 0x0804A040          @ ClearBG0BG1
+ldr r3, Is_Capture_Set
+mov lr, r3
+ldr r0, [r4]
+.short 0xf800
+cmp r0, #0
+beq Regular
+ldr r3, Fill_Capture_Range_Map
+mov lr, r3
+ldr r0, [r4]
+.short 0xf800
+ldr r3, =0x08021C19
+bx r3
+Regular:
+ldr r0, [r4]
+ldrh r1, [r0, #0x1E]
+ldr r3, =0x08021C15
+bx r3
 
 .ltorg
-Fill_Attack_Range_Map:
-.long 0x08023C58
-Is_Target_Queue_Empty:
-.long 0x0804B174
+.align
 Is_Capture_Set:
-@Fill_Capture_Range_Map
+@POIN Is_Capture_Set
+@POIN Fill_Capture_Range_Map

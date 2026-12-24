@@ -1,20 +1,17 @@
 #ifndef FIX_WPN_RNK_GAIN
 #define FIX_WPN_RNK_GAIN
 
-// Documented skill dependency (not installed in the current build).
-// Required when WeaponUsabilitySkills / Shadowgift / Lumina are enabled:
-// you cannot gain weapon ranks for weapons you don't have a rank in.
-// Also covers the ECG/Evil Eye vanilla case. Hack by Stan.
-
+// Required by Shadowgift / Lumina: you cannot gain weapon ranks for weapons
+// you do not have a rank in. Hack by Stan.
 
 ALIGN 4
 FixWpnRnkHook:
 	#incbin "NewFixWpnRank.dmp" 
-	// - Edited slightly by Vesly to account for weapon types past 0x7 
+	 
 
 PUSH
 
-	ORG $02C0F0
+	ORG $29B74
 		jumpToHack(FixWpnRnkHook)
 
 POP
