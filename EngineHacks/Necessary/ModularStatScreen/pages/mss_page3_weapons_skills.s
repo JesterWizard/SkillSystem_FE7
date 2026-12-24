@@ -12,7 +12,7 @@ MSS_page3:
 page_start
 
 @ DrawWeaponRank uses page-buffer tiles (x=1 is the left of the right panel).
-@ draw_skill_* uses tile_origin, where icons sit at x=20 so long names fit.
+@ draw_skill_* uses tile_origin, where icons sit at x=19 so long names fit.
 draw_weapon_rank_at 1, 1, Sword, 0
 draw_weapon_rank_at 1, 3, Lance, 1
 draw_weapon_rank_at 1, 5, Axe, 2
@@ -41,14 +41,14 @@ bne Skill1Draw
 b SkillEnd
 Skill1Draw:
 mov r5, r0
-draw_skill_icon_at 20, 3
+draw_skill_icon_at 19, 3
 mov r0, r5
 ldr r1, =SkillDescTable
 lsl r0, #1
 ldrh r0, [r1, r0]
 cmp r0, #0
 beq Skill2
-draw_skillname_at 22, 3, width=8, colour=White
+draw_skillname_at 21, 3, width=8, colour=White
 
 Skill2:
 ldrb r0, [r6, #1]
@@ -57,14 +57,14 @@ bne Skill2Draw
 b SkillEnd
 Skill2Draw:
 mov r5, r0
-draw_skill_icon_at 20, 5
+draw_skill_icon_at 19, 5
 mov r0, r5
 ldr r1, =SkillDescTable
 lsl r0, #1
 ldrh r0, [r1, r0]
 cmp r0, #0
 beq Skill3
-draw_skillname_at 22, 5, width=8, colour=White
+draw_skillname_at 21, 5, width=8, colour=White
 
 Skill3:
 ldrb r0, [r6, #2]
@@ -73,14 +73,14 @@ bne Skill3Draw
 b SkillEnd
 Skill3Draw:
 mov r5, r0
-draw_skill_icon_at 20, 7
+draw_skill_icon_at 19, 7
 mov r0, r5
 ldr r1, =SkillDescTable
 lsl r0, #1
 ldrh r0, [r1, r0]
 cmp r0, #0
 beq Skill4
-draw_skillname_at 22, 7, width=8, colour=White
+draw_skillname_at 21, 7, width=8, colour=White
 b Skill4
 .ltorg
 
@@ -91,14 +91,14 @@ bne Skill4Draw
 b SkillEnd
 Skill4Draw:
 mov r5, r0
-draw_skill_icon_at 20, 9
+draw_skill_icon_at 19, 9
 mov r0, r5
 ldr r1, =SkillDescTable
 lsl r0, #1
 ldrh r0, [r1, r0]
 cmp r0, #0
 beq Skill5
-draw_skillname_at 22, 9, width=8, colour=White
+draw_skillname_at 21, 9, width=8, colour=White
 
 Skill5:
 ldrb r0, [r6, #4]
@@ -107,14 +107,14 @@ bne Skill5Draw
 b SkillEnd
 Skill5Draw:
 mov r5, r0
-draw_skill_icon_at 20, 11
+draw_skill_icon_at 19, 11
 mov r0, r5
 ldr r1, =SkillDescTable
 lsl r0, #1
 ldrh r0, [r1, r0]
 cmp r0, #0
 beq Skill6
-draw_skillname_at 22, 11, width=8, colour=White
+draw_skillname_at 21, 11, width=8, colour=White
 
 Skill6:
 ldrb r0, [r6, #5]
@@ -123,14 +123,14 @@ bne Skill6Draw
 b SkillEnd
 Skill6Draw:
 mov r5, r0
-draw_skill_icon_at 20, 13
+draw_skill_icon_at 19, 13
 mov r0, r5
 ldr r1, =SkillDescTable
 lsl r0, #1
 ldrh r0, [r1, r0]
 cmp r0, #0
 beq SkillEnd
-draw_skillname_at 22, 13, width=8, colour=White
+draw_skillname_at 21, 13, width=8, colour=White
 
 SkillEnd:
 page_end
@@ -150,6 +150,10 @@ GetSkillNameFromSkillDesc.cut:
 	mov r1, #0
 	strb r1, [r2]
 GetSkillNameFromSkillDesc.narrow:
+	ldr r0, =MssNarrowSkillNames
+	ldr r0, [r0]
+	cmp r0, #0
+	beq GetSkillNameFromSkillDesc.done
 	mov r2, r3
 GetSkillNameFromSkillDesc.loop:
 	ldrb r1, [r2]

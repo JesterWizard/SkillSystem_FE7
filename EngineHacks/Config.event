@@ -17,6 +17,10 @@
 // Comment out to skip install. This is not the UTF-8 font rewrite.
 #define NARROW_FONT
 
+// Stat screen skill names use the narrow menu glyphs (needs NARROW_FONT).
+// Comment out for vanilla-width names.
+#define NARROW_SKILL_NAMES
+
 // If uncommented, will use allegiance-based statscreen palettes.
 #define STATSCREEN_ALLEGIANCE
 

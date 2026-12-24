@@ -1193,7 +1193,7 @@ ORG SkillIcon(PridefulWarriorID)
 #incbin "SkillIcons/PridefulWarrior.dmp"
 
 ORG SkillIcon(LastWordID)
-#incbin "SkillIcons/WIP.dmp"
+#incbin "SkillIcons/LastWord.dmp"
 ORG SkillIcon(BoldFighterID)
 #incbin "SkillIcons/BoldFighter.dmp"
 ORG SkillIcon(VengefulFighterID)
@@ -1205,7 +1205,7 @@ ORG SkillIcon(QuickLearnerID)
 ORG SkillIcon(PassionsFlowID)
 #incbin "SkillIcons/PassionsFlow.dmp"
 ORG SkillIcon(BidingBlowID)
-#incbin "SkillIcons/WIP.dmp"
+#incbin "SkillIcons/BidingBlow.dmp"
 
 ORG SkillIcon(OddFootedID)
 #incbin "SkillIcons/OddFooted.dmp"
@@ -1217,13 +1217,13 @@ ORG SkillIcon(AdvantageChaserID)
 #incbin "SkillIcons/AdvantageChaser.dmp"
 
 ORG SkillIcon(DrawBackID)
-#incbin "SkillIcons/WIP.dmp"
+#incbin "SkillIcons/DrawBack.dmp"
 ORG SkillIcon(SacrificeID)
-#incbin "SkillIcons/WIP.dmp"
+#incbin "SkillIcons/Sacrifice.dmp"
 ORG SkillIcon(ArdentSacrificeID)
-#incbin "SkillIcons/WIP.dmp"
+#incbin "SkillIcons/ArdentSacrifice.dmp"
 ORG SkillIcon(ReciprocalAidID)
-#incbin "SkillIcons/WIP.dmp"
+#incbin "SkillIcons/ReciprocalAid.dmp"
 ORG SkillIcon(FailGaleID)
 #incbin "SkillIcons/FailGale.dmp"
 

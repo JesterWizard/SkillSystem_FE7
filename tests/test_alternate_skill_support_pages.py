@@ -56,9 +56,9 @@ class AlternateSkillSupportPagesTests(unittest.TestCase):
         for weapon in ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark"):
             self.assertIn(weapon, src)
         self.assertIn("draw_weapon_rank_at 1, 1, Sword", src)
-        self.assertIn("draw_skill_icon_at 20,", src)
+        self.assertIn("draw_skill_icon_at 19,", src)
         self.assertNotIn("draw_skill_icon_at 16,", src)
-        self.assertIn("draw_skillname_at 22,", src)
+        self.assertIn("draw_skillname_at 21,", src)
         self.assertIn("GetSkillNameFromSkillDesc", src)
         self.assertIn("NarrowMenuLut", src)
         self.assertIn("width=8", src)
@@ -149,26 +149,15 @@ class AlternateSkillSupportPagesTests(unittest.TestCase):
     def test_page3_skill_names_remap_to_narrow_menu_glyphs(self):
         if str(ROOT) not in sys.path:
             sys.path.insert(0, str(ROOT))
-        from Tools.thumb_harness import CODE_BASE, Harness, assemble, symbol_offsets
+        from tests.test_statscreen_skill_names import run_get_skill_name
 
-        code = assemble(PAGE3)
-        offsets = symbol_offsets(PAGE3)
-        entry = offsets["GetSkillNameFromSkillDesc"]
-        halt = len(code)
-        buf = 0x02004000
         src = b"Triangle Adept: If this unit has WTA, +15 hit.\x00"
         # NARROW_MENU_DICT: T,i,l,t stay vanilla; rest + space remap.
         expected = bytes.fromhex("548f69818b876c85bc9b84858d74") + b"\x00"
 
-        h = Harness(code)
-        h.seed(buf, src)
-        regs = h.run(
-            halt,
-            regs={"r0": buf, "lr": (CODE_BASE + halt) | 1},
-            entry_offset=entry,
-        )
-        self.assertEqual(h.read(buf, len(expected)), expected)
-        self.assertEqual(regs["r0"], buf)
+        buf, r0, addr = run_get_skill_name(src, 1)
+        self.assertEqual(buf[: len(expected)], expected)
+        self.assertEqual(r0, addr)
 
 
 if __name__ == "__main__":

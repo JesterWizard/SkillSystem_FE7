@@ -42,6 +42,12 @@
 
     #ifdef ALTERNATE_SKILL_SUPPORT_PAGES
     PUSH
+    // Shorter weapon-rank bars (34px to 26px) so page 3 skill names fit.
+    ORG $803DE
+    SHORT 0x201A // movs r0, #26
+    ORG $803E4
+    SHORT 0x201A 0x4348 0x46C0 // movs r0, #26; muls r0, r1; nop
+
     ORG $80A6C // page 4 has no title art; reuse page 3
       jumpToHack(ClampPageName)
     POP
@@ -162,6 +168,17 @@
   #include "pages/mss_page1_skills.lyn.event"
   #include "pages/mss_page2_original.lyn.event"
   #ifdef ALTERNATE_SKILL_SUPPORT_PAGES
+  ALIGN 4
+  MssNarrowSkillNames:
+  #ifdef NARROW_FONT
+    #ifdef NARROW_SKILL_NAMES
+      WORD 1
+    #else
+      WORD 0
+    #endif
+  #else
+    WORD 0
+  #endif
   #include "pages/mss_page3_weapons_skills.lyn.event"
   #include "pages/mss_page4_supports.lyn.event"
   #else
