@@ -3,7 +3,7 @@
 /*Helper functions*/
 static int  absolute(int value)        {return value < 0 ? -value : value;}
 static bool IsSkillIDValid(u8 skillID) {return skillID != 0 && skillID != 255;}
-static bool IsBattleReal() {
+static inline __attribute__((always_inline)) bool IsBattleReal() {
     return gBattleStats.config & (BATTLE_CONFIG_REAL | BATTLE_CONFIG_SIMULATE);
 }
 
@@ -277,6 +277,28 @@ bool CheckSkillBuffer(Unit* unit, u8 skillID) {
     return IsSkillInBuffer(buffer, skillID);
 }
 
+//1d12: the holder also has one skill out of Roll12SkillList (0 terminated).
+//The draw is fixed by turn, chapter and unit, so the forecast, every hit of the
+//fight and buffer rebuilds agree without any RAM. Disabled list entries (255)
+//are left out of the draw.
+static u8 Roll12Pick(Unit* unit) {
+    u8 enabled[12];
+    int count = 0;
+    for (int i = 0; i < 12 && Roll12SkillList[i] != 0; ++i) {
+        if (IsSkillIDValid(Roll12SkillList[i])) {
+            enabled[count++] = Roll12SkillList[i];
+        }
+    }
+    if (!count) {
+        return 0;
+    }
+    u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+    while (seed >= count) {
+        seed -= count;
+    }
+    return enabled[seed];
+}
+
 //Checks unit for a given skill.
 //If the unit tested is the same as last time, uses the previous skill buffer
 bool SkillTester(Unit* unit, u8 skillID) {
@@ -301,6 +323,11 @@ bool SkillTester(Unit* unit, u8 skillID) {
     //Check if matching skill is in buffer
     if (IsSkillInBuffer(buffer, skillID)) {
         //Reverse check since NihilTester returns true if nihil is found
+        return !NihilTester(unit, skillID);
+    }
+
+    if (IsBattleReal() && IsSkillIDValid(Roll12IDLink) && IsSkillInBuffer(buffer, Roll12IDLink)
+        && skillID == Roll12Pick(unit)) {
         return !NihilTester(unit, skillID);
     }
 

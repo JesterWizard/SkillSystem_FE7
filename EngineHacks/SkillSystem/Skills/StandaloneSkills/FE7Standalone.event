@@ -72,6 +72,10 @@ jumpToHack(ShrewdPotentialPreview)
 ORG $175BC
 jumpToHack(CunningFog)
 
+// Concealed Weapon: FE7 arena setup picks the unit's weapon here.
+ORG $2ED88
+jumpToHack(ConcealedWeapon)
+
 // Boon: FE7 TickActiveFactionTurn status duration (unit+0x30).
 // ldr r0 / mov pc: jumpToHack is ldr r3 / bx r3 and r3 is &status.
 ORG $18390
@@ -79,6 +83,12 @@ BYTE 0x00 0x48 0x87 0x46
 POIN (Boon|1)
 
 POP
+
+ALIGN 4
+ConcealedWeapon:
+#include "ConcealedWeapon/ConcealedWeapon.lyn.event"
+POIN SkillTester
+WORD ConcealedWeaponID
 
 ALIGN 4
 Vantage:

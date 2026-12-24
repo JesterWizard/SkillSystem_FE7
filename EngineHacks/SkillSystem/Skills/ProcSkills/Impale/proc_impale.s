@@ -50,8 +50,6 @@ and     r0,r2               @ 0802B436 4010
 orr     r0,r1               @ 0802B438 4308     
 str     r0,[r6]             @ 0802B43A 6018  
 
-ldrb  r0, ImpaleID
-strb  r0, [r6,#4] 
 
 @and make it a crit with 4x damage
 ldrh r0, [r7, #6]           @final mt

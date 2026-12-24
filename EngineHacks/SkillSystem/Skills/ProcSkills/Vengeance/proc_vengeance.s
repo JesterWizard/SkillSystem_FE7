@@ -53,8 +53,6 @@ and     r0,r2               @ 0802B436 4010
 orr     r0,r1               @ 0802B438 4308     
 str     r0,[r6]             @ 0802B43A 6018  
 
-ldrb  r0, VengeanceID
-strb  r0, [r6,#4] 
 
 @get HP before battle
 mov r0,r4
@@ -63,13 +61,14 @@ ldrb r0,[r0]                @current HP before battle
 ldrb r1,[r4,#0x13]          @current HP during battle
 sub r0,r1                   @r0=difference in HP
 lsr r0,#1                   @r0=difference in HP/2
-ldrb r2,[r7,#4]
+mov r2,#4
+ldrsh r2,[r7,r2]             @signed damage
 add r2,r0                   @add half damage taken to attack
 cmp r2,#0x7f                @damage cap of 127
 ble NotCap
-mov r0, #0x7f
+mov r2, #0x7f
 NotCap:
-strb r2,[r7,#4]             @final damage
+strh r2,[r7,#4]             @final damage
 
 
 End:

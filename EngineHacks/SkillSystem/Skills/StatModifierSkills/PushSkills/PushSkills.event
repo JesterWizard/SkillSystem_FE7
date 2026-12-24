@@ -35,3 +35,59 @@ prPushRes:
 #include "PushSkill.lyn.event"
 POIN SkillTester
 WORD PushResID
+
+ALIGN 4
+prPushLck:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushLckID
+
+ALIGN 4
+prPushMov:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushMovID
+
+// Push Spectrum: one copy per stat chain, so it stacks with the single Push skills.
+
+ALIGN 4
+prPushSpectrumStr:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushSpectrumID
+
+ALIGN 4
+prPushSpectrumMag:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushSpectrumID
+
+ALIGN 4
+prPushSpectrumSkl:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushSpectrumID
+
+ALIGN 4
+prPushSpectrumSpd:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushSpectrumID
+
+ALIGN 4
+prPushSpectrumDef:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushSpectrumID
+
+ALIGN 4
+prPushSpectrumRes:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushSpectrumID
+
+ALIGN 4
+prPushSpectrumLck:
+#include "PushSkill.lyn.event"
+POIN SkillTester
+WORD PushSpectrumID

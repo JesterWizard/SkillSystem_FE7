@@ -8,9 +8,16 @@ mov     r6,r9                @ 0802B3F0 464E
 mov     r5,r8                @ 0802B3F2 4645     
 push    {r5-r7}                @ 0802B3F4 B4E0     
 
-ldr     r1,=#0x203A470    @load the defender
-mov     r8,r0             @Attacker                @ 0802B3F6 1C06     
-mov     r9,r1             @Defender                @ 0802B3F8 4688     
+mov     r8,r0             @this round's attacker
+
+@ r9 = the unit taking the hit: the other battle struct. It is not always
+@ gBattleTarget, because the target is the attacker when it counterattacks.
+ldr     r1,=#0x203A470    @gBattleTarget
+cmp     r0,r1
+bne     HaveHitTaker
+ldr     r1,=#0x203A3F0    @gBattleActor
+HaveHitTaker:
+mov     r9,r1             @unit being hit
 
 ldr     r0,=#0x203A50C
 @ ldr     r0,=0x8029290 //FE8 -> 0x802b444    @pointer to the current round

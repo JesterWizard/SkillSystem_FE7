@@ -46,6 +46,10 @@ extern u8 ClassSkillTable[];
 extern u8 NihilIDLink;
 extern u8 CatchEmAllIDLink;
 extern u8 TraceIDLink;
+extern u8 Roll12IDLink;
+extern u8 Roll12SkillList[];
+#define gChapterIndex (*(const u8*)0x0202BC06)
+#define gTurnNumber (*(const u16*)0x0202BC08)
 extern u32 PassiveSkillBit;
 
 extern SkillTestConfig gSkillTestConfig;

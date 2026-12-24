@@ -1,27 +1,17 @@
 PUSH
 
-// Disabled until FE7 movement-fill is stable. These run during chapter
-// start MOVE/fill: Pass patches ARM occupancy, Acrobat hooks StoreMovCostTable.
-// A bad SkillTester call from that path leaves the map drawn with no events.
+// Acrobat: FE7 GetUnitMovementCost.
+ORG $187D4
+jumpToHack(AcrobatCheck)
 
-//Acrobat
-//ORG $19CE0 //FE8 -> $1A4CC
-//jumpToHack(AcrobatCheck)
-
-//ORG $19C84 //FE8 -> $1A440
-//callHack_r0(MapRangeFillMovementHook)
-
-//Pass
-//ORG $7DC //FE8 -> $800
-//WORD 0xE59FC000 0xE12FFF1C
-//POIN PassCheck|1
+// Pass: ARM flood fill (ROM $7DC, run from its IWRAM copy at 0x030034F4).
+ORG $7DC
+WORD 0xE59FC000 0xE12FFF1C
+POIN PassCheck|1
 
 POP
 
-#include "Acrobat/MapRangeFillMovementHook.lyn.event" 
-
 ALIGN 4
-AcrobatCheck:
 #include "Acrobat/Acrobat.lyn.event"
 POIN SkillTester
 WORD AcrobatID

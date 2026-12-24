@@ -57,8 +57,6 @@ and     r0,r2               @ 0802B436 4010
 orr     r0,r1               @ 0802B438 4308     
 str     r0,[r6]             @ 0802B43A 6018  
 
-ldrb  r0, PetrifyID
-strb  r0, [r6,#4]
 
 
 WriteStatus:

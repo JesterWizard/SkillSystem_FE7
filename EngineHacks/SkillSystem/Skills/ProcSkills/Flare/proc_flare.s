@@ -47,6 +47,7 @@ ldr r1,=#0x00000002
 and r0,r1
 cmp r0,r1
 beq ActivateSkill
+mov r0,r2
 ldr r1,=0x00000040
 and r0,r1
 cmp r0,r1
@@ -72,8 +73,6 @@ and     r0,r2               @ 0802B436 4010
 orr     r0,r1               @ 0802B438 4308     
 str     r0,[r6]             @ 0802B43A 6018  
 
-ldrb  r0, CoronaID
-strb  r0, [r6,#4] 
 
 
 NegateDefenses:

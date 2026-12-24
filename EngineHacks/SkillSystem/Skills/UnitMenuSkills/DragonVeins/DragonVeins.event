@@ -1,0 +1,22 @@
+// Dragon Vein command (Dragon's Blood). See DragonVeins.s.
+//
+// Add a tile with DragonVein(chapter, x, y, flag, event) above the terminator.
+// The flag makes it single use; pick a temporary chapter flag your chapter
+// events do not use. The command never shows while the list is empty.
+
+#define DragonVein(chapter, x, y, flag, event) "BYTE chapter x y flag; POIN event"
+
+ALIGN 4
+DragonVeinList:
+BYTE 0xFF 0 0 0
+WORD 0
+
+ALIGN 4
+#include "DragonVeins.lyn.event"
+POIN SkillTester
+#ifdef DRAGON_VEIN_SKILL_REQUIRED
+WORD DragonsBloodID
+#else
+WORD 0
+#endif
+POIN DragonVeinList

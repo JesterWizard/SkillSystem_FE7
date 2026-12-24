@@ -11,11 +11,11 @@
 	.eabi_attribute 34, 0	@ Tag_CPU_unaligned_access
 	.eabi_attribute 18, 4	@ Tag_ABI_PCS_wchar_t
 	.file	"SkillTester.c"
-@ GNU C17 (devkitARM release 63) version 13.2.0 (arm-none-eabi)
-@	compiled by GNU C version 10.3.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version isl-0.18-GMP
+@ GNU C17 (15:13.2.rel1-2) version 13.2.1 20231009 (arm-none-eabi)
+@	compiled by GNU C version 13.2.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
 
 @ GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
-@ options passed: -mcpu=arm7tdmi -mthumb -mthumb-interwork -mtune=arm7tdmi -mlong-calls -march=armv4t -Os
+@ options passed: -mcpu=arm7tdmi -mthumb -mthumb-interwork -mtune=arm7tdmi -mlong-calls -mfloat-abi=soft -march=armv4t -Os
 	.text
 	.align	1
 	.syntax unified
@@ -100,17 +100,17 @@ NihilTester:
 @ _src/SkillTester.c:40:     if (!IsBattleReal() || !NegatedSkills[skillID]) {
 	beq	.L12		@,
 @ _src/SkillTester.c:45:     if (unit->index == gBattleTarget.unit.index) {
-	movs	r1, #11	@ _5,
+	movs	r1, #11	@ _4,
 @ _src/SkillTester.c:45:     if (unit->index == gBattleTarget.unit.index) {
 	movs	r0, #11	@ tmp159,
 @ _src/SkillTester.c:45:     if (unit->index == gBattleTarget.unit.index) {
 	ldr	r2, .L31+8	@ tmp158,
 @ _src/SkillTester.c:45:     if (unit->index == gBattleTarget.unit.index) {
-	ldrsb	r1, [r3, r1]	@ _5,* _5
+	ldrsb	r1, [r3, r1]	@ _4,* _4
 @ _src/SkillTester.c:45:     if (unit->index == gBattleTarget.unit.index) {
 	ldrsb	r0, [r2, r0]	@ tmp159,
 	ldr	r3, .L31+12	@ opponent,
-	cmp	r0, r1	@ tmp159, _5
+	cmp	r0, r1	@ tmp159, _4
 	beq	.L13		@,
 @ _src/SkillTester.c:48:     else if (unit->index == gBattleActor.unit.index) {
 	ldrb	r3, [r3, #11]	@ tmp161,
@@ -119,21 +119,21 @@ NihilTester:
 	movs	r0, #0	@ <retval>,
 @ _src/SkillTester.c:48:     else if (unit->index == gBattleActor.unit.index) {
 	asrs	r3, r3, #24	@ tmp161, tmp161,
-	cmp	r3, r1	@ tmp161, _5
+	cmp	r3, r1	@ tmp161, _4
 	bne	.L12		@,
 @ _src/SkillTester.c:49:         opponent = &gBattleTarget.unit;
 	movs	r3, r2	@ opponent, tmp158
 .L13:
 @ _src/SkillTester.c:55:     if (!opponent->pCharacterData || !opponent->pClassData) {
-	ldr	r5, [r3]	@ _9, opponent_22->pCharacterData
+	ldr	r5, [r3]	@ _8, opponent_21->pCharacterData
 @ _src/SkillTester.c:41:         return FALSE;
-	subs	r0, r5, #0	@ <retval>, _9,
+	subs	r0, r5, #0	@ <retval>, _8,
 @ _src/SkillTester.c:55:     if (!opponent->pCharacterData || !opponent->pClassData) {
 	beq	.L12		@,
 @ _src/SkillTester.c:55:     if (!opponent->pCharacterData || !opponent->pClassData) {
-	ldr	r1, [r3, #4]	@ _10, opponent_22->pClassData
+	ldr	r1, [r3, #4]	@ _9, opponent_21->pClassData
 @ _src/SkillTester.c:41:         return FALSE;
-	subs	r0, r1, #0	@ <retval>, _10,
+	subs	r0, r1, #0	@ <retval>, _9,
 @ _src/SkillTester.c:55:     if (!opponent->pCharacterData || !opponent->pClassData) {
 	beq	.L12		@,
 @ _src/SkillTester.c:59:     u8 nihil = NihilIDLink;
@@ -177,11 +177,11 @@ NihilTester:
 	ble	.L14		@,
 	movs	r2, #6	@ learnedLimit,
 .L14:
-	adds	r3, r3, #50	@ ivtmp.46,
-	adds	r2, r3, r2	@ _40, ivtmp.46, learnedLimit
+	adds	r3, r3, #50	@ ivtmp.52,
+	adds	r2, r3, r2	@ _40, ivtmp.52, learnedLimit
 .L16:
 @ _src/SkillTester.c:71:     for (int i = 0; i < learnedLimit; ++i) {
-	cmp	r3, r2	@ ivtmp.46, _40
+	cmp	r3, r2	@ ivtmp.52, _40
 	bne	.L17		@,
 .L26:
 @ _src/SkillTester.c:41:         return FALSE;
@@ -194,17 +194,17 @@ NihilTester:
 	bx	r1
 .L17:
 @ _src/SkillTester.c:72:         if (!IsSkillIDValid(opponent->supports[i])) {
-	ldrb	r0, [r3]	@ _21, MEM[(unsigned char *)_41]
+	ldrb	r0, [r3]	@ _20, MEM[(unsigned char *)_41]
 @ _src/SkillTester.c:5: static bool IsSkillIDValid(u8 skillID) {return skillID != 0 && skillID != 255;}
-	subs	r1, r0, #1	@ tmp174, _21,
+	subs	r1, r0, #1	@ tmp174, _20,
 @ _src/SkillTester.c:72:         if (!IsSkillIDValid(opponent->supports[i])) {
 	lsls	r1, r1, #24	@ tmp177, tmp174,
 	lsrs	r1, r1, #24	@ tmp177, tmp177,
 	cmp	r1, #253	@ tmp177,
 	bhi	.L26		@,
 @ _src/SkillTester.c:75:         if (opponent->supports[i] == nihil) {
-	adds	r3, r3, #1	@ ivtmp.46,
-	cmp	r0, r4	@ _21, nihil
+	adds	r3, r3, #1	@ ivtmp.52,
+	cmp	r0, r4	@ _20, nihil
 	bne	.L16		@,
 @ _src/SkillTester.c:61:         return TRUE;
 	movs	r0, #1	@ <retval>,
@@ -239,27 +239,27 @@ MakeSkillBuffer:
 	cmp	r0, #0	@ unit,
 	beq	.L66		@,
 @ _src/SkillTester.c:95:     buffer->lastUnitChecked = unit->index;
-	movs	r2, #11	@ pretmp_62,
-	ldrsb	r2, [r7, r2]	@ pretmp_62,* pretmp_62
+	movs	r2, #11	@ pretmp_59,
+	ldrsb	r2, [r7, r2]	@ pretmp_59,* pretmp_59
 @ _src/SkillTester.c:88:     if (!unit || !unit->pCharacterData || !unit->pClassData) {
-	ldr	r0, [r0]	@ _1, unit_81(D)->pCharacterData
+	ldr	r0, [r0]	@ _1, unit_78(D)->pCharacterData
 @ _src/SkillTester.c:95:     buffer->lastUnitChecked = unit->index;
-	lsls	r3, r2, #24	@ _55, pretmp_62,
-	lsrs	r3, r3, #24	@ _55, _55,
+	lsls	r3, r2, #24	@ _52, pretmp_59,
+	lsrs	r3, r3, #24	@ _52, _52,
 @ _src/SkillTester.c:88:     if (!unit || !unit->pCharacterData || !unit->pClassData) {
 	cmp	r0, #0	@ _1,
 	beq	.L34		@,
 @ _src/SkillTester.c:88:     if (!unit || !unit->pCharacterData || !unit->pClassData) {
-	ldr	r1, [r7, #4]	@ _2, unit_81(D)->pClassData
+	ldr	r1, [r7, #4]	@ _2, unit_78(D)->pClassData
 @ _src/SkillTester.c:88:     if (!unit || !unit->pCharacterData || !unit->pClassData) {
 	cmp	r1, #0	@ _2,
 	bne	.L35		@,
 .L34:
 @ _src/SkillTester.c:89:         buffer->lastUnitChecked = unit ? unit->index : 0;
-	strb	r3, [r5]	@ _55, buffer_84(D)->lastUnitChecked
+	strb	r3, [r5]	@ _52, buffer_81(D)->lastUnitChecked
 @ _src/SkillTester.c:90:         buffer->skills[0] = 0;
 	movs	r3, #0	@ tmp218,
-	strb	r3, [r5, #1]	@ tmp218, buffer_84(D)->skills[0]
+	strb	r3, [r5, #1]	@ tmp218, buffer_81(D)->skills[0]
 .L105:
 @ _src/SkillTester.c:217: }
 	movs	r0, r5	@, buffer
@@ -270,13 +270,13 @@ MakeSkillBuffer:
 	bx	r1
 .L66:
 @ _src/SkillTester.c:89:         buffer->lastUnitChecked = unit ? unit->index : 0;
-	movs	r3, r0	@ _55, unit
+	movs	r3, r0	@ _52, unit
 	b	.L34		@
 .L35:
 @ _src/SkillTester.c:94:     unitNum = unit->pCharacterData->number;
 	ldrb	r0, [r0, #4]	@ unitNum,
 @ _src/SkillTester.c:95:     buffer->lastUnitChecked = unit->index;
-	strb	r3, [r5]	@ _55, buffer_84(D)->lastUnitChecked
+	strb	r3, [r5]	@ _52, buffer_81(D)->lastUnitChecked
 @ _src/SkillTester.c:98:     temp = PersonalSkillTable[unitNum];
 	ldr	r3, .L112	@ tmp221,
 	ldrb	r0, [r3, r0]	@ _7, PersonalSkillTable
@@ -292,7 +292,7 @@ MakeSkillBuffer:
 	cmp	r3, #253	@ tmp225,
 	bhi	.L37		@,
 @ _src/SkillTester.c:100:         buffer->skills[count++] = temp;
-	strb	r0, [r5, #1]	@ _7, buffer_84(D)->skills[0]
+	strb	r0, [r5, #1]	@ _7, buffer_81(D)->skills[0]
 @ _src/SkillTester.c:100:         buffer->skills[count++] = temp;
 	adds	r4, r4, #1	@ count,
 .L37:
@@ -311,7 +311,7 @@ MakeSkillBuffer:
 	bhi	.L38		@,
 @ _src/SkillTester.c:106:         buffer->skills[count++] = temp;
 	adds	r3, r5, r4	@ tmp235, buffer, count
-	strb	r1, [r3, #1]	@ _10, buffer_84(D)->skills[count_51]
+	strb	r1, [r3, #1]	@ _10, buffer_81(D)->skills[count_48]
 @ _src/SkillTester.c:106:         buffer->skills[count++] = temp;
 	adds	r4, r4, #1	@ count,
 .L38:
@@ -322,7 +322,7 @@ MakeSkillBuffer:
 @ _src/SkillTester.c:110:     int learnedLimit = gSkillTestConfig.genericLearnedSkillLimit;
 	ldrb	r3, [r3, #2]	@ learnedLimit,
 @ _src/SkillTester.c:111:     if ((unit->index & 0xC0) != 0) {
-	tst	r2, r1	@ pretmp_62, tmp239
+	tst	r2, r1	@ pretmp_59, tmp239
 	beq	.L39		@,
 @ _src/SkillTester.c:112:         if (learnedLimit > 6) {
 	cmp	r3, #6	@ learnedLimit,
@@ -338,14 +338,14 @@ MakeSkillBuffer:
 	cmp	r4, r1	@ count, _165
 	bne	.L43		@,
 .L42:
-	movs	r3, r7	@ ivtmp.76, unit
-	adds	r3, r3, #30	@ ivtmp.76,
-	str	r3, [sp]	@ ivtmp.76, %sfp
+	movs	r3, r7	@ ivtmp.82, unit
+	adds	r3, r3, #30	@ ivtmp.82,
+	str	r3, [sp]	@ ivtmp.82, %sfp
 	adds	r3, r3, #10	@ _161,
 	str	r3, [sp, #12]	@ _161, %sfp
 .L48:
 @ _src/SkillTester.c:124:     for (int i = 0; i < 5 && unit->items[i]; ++i) {
-	ldr	r3, [sp]	@ ivtmp.76, %sfp
+	ldr	r3, [sp]	@ ivtmp.82, %sfp
 	ldrh	r6, [r3]	@ _24, MEM[(short unsigned int *)_159]
 @ _src/SkillTester.c:124:     for (int i = 0; i < 5 && unit->items[i]; ++i) {
 	cmp	r6, #0	@ _24,
@@ -389,7 +389,7 @@ MakeSkillBuffer:
 	adds	r3, r4, #1	@ count, count,
 @ _src/SkillTester.c:128:                 buffer->skills[count++] = GetItemData(temp & 0xFF)->skill;
 	adds	r4, r5, r4	@ tmp264, buffer, count
-	strb	r2, [r4, #1]	@ tmp266, buffer_84(D)->skills[count_142]
+	strb	r2, [r4, #1]	@ tmp266, buffer_81(D)->skills[count_139]
 @ _src/SkillTester.c:130:                 if (!gSkillTestConfig.passiveSkillStack) {
 	ldr	r2, .L112+8	@ tmp268,
 @ _src/SkillTester.c:130:                 if (!gSkillTestConfig.passiveSkillStack) {
@@ -401,11 +401,11 @@ MakeSkillBuffer:
 	beq	.L47		@,
 .L46:
 @ _src/SkillTester.c:124:     for (int i = 0; i < 5 && unit->items[i]; ++i) {
-	ldr	r3, [sp]	@ ivtmp.76, %sfp
+	ldr	r3, [sp]	@ ivtmp.82, %sfp
 	ldr	r2, [sp, #12]	@ _161, %sfp
-	adds	r3, r3, #2	@ ivtmp.76,
-	str	r3, [sp]	@ ivtmp.76, %sfp
-	cmp	r3, r2	@ ivtmp.76, _161
+	adds	r3, r3, #2	@ ivtmp.82,
+	str	r3, [sp]	@ ivtmp.82, %sfp
+	cmp	r3, r2	@ ivtmp.82, _161
 	bne	.L48		@,
 .L47:
 @ _src/SkillTester.c:139:     if (unit->index == gBattleActor.unit.index && IsBattleReal()) {
@@ -444,9 +444,9 @@ MakeSkillBuffer:
 	beq	.L53		@,
 @ _src/SkillTester.c:152:         if (itemData && IsSkillIDValid(itemData->skill)) {
 	adds	r0, r0, #4	@ tmp302,
-	ldrb	r2, [r0, #31]	@ _33,
+	ldrb	r2, [r0, #31]	@ _31,
 @ _src/SkillTester.c:5: static bool IsSkillIDValid(u8 skillID) {return skillID != 0 && skillID != 255;}
-	subs	r3, r2, #1	@ tmp303, _33,
+	subs	r3, r2, #1	@ tmp303, _31,
 @ _src/SkillTester.c:152:         if (itemData && IsSkillIDValid(itemData->skill)) {
 	lsls	r3, r3, #24	@ tmp306, tmp303,
 	lsrs	r3, r3, #24	@ tmp306, tmp306,
@@ -454,7 +454,7 @@ MakeSkillBuffer:
 	bhi	.L53		@,
 @ _src/SkillTester.c:153:             buffer->skills[count++] = itemData->skill;
 	adds	r3, r5, r4	@ tmp308, buffer, count
-	strb	r2, [r3, #1]	@ _33, buffer_84(D)->skills[count_56]
+	strb	r2, [r3, #1]	@ _31, buffer_81(D)->skills[count_53]
 @ _src/SkillTester.c:153:             buffer->skills[count++] = itemData->skill;
 	adds	r4, r4, #1	@ count,
 .L53:
@@ -465,13 +465,13 @@ MakeSkillBuffer:
 	beq	.L54		@,
 @ _src/SkillTester.c:162:         u8 traceId = TraceIDLink;
 	ldr	r3, .L112+32	@ tmp318,
-	adds	r1, r5, #1	@ ivtmp.59, buffer,
+	adds	r1, r5, #1	@ ivtmp.65, buffer,
 	ldrb	r0, [r3]	@ traceId, TraceIDLink
 @ _src/SkillTester.c:164:         for (int i = 0; i < count; ++i) {
-	movs	r3, r1	@ ivtmp.67, ivtmp.59
+	movs	r3, r1	@ ivtmp.73, ivtmp.65
 .L55:
 @ _src/SkillTester.c:164:         for (int i = 0; i < count; ++i) {
-	subs	r2, r3, r5	@ tmp321, ivtmp.67, buffer
+	subs	r2, r3, r5	@ tmp321, ivtmp.73, buffer
 	subs	r2, r2, #1	@ i,
 	cmp	r4, r2	@ count, i
 	bgt	.L57		@,
@@ -479,7 +479,7 @@ MakeSkillBuffer:
 @ _src/SkillTester.c:214:     buffer->skills[count++] = 0;
 	movs	r3, #0	@ tmp361,
 	adds	r4, r5, r4	@ tmp360, buffer, count
-	strb	r3, [r4, #1]	@ tmp361, buffer_84(D)->skills[count_58]
+	strb	r3, [r4, #1]	@ tmp361, buffer_81(D)->skills[count_55]
 @ _src/SkillTester.c:216:     return buffer;
 	b	.L105		@
 .L43:
@@ -495,7 +495,7 @@ MakeSkillBuffer:
 @ _src/SkillTester.c:120:         buffer->skills[count++] = unit->supports[i];
 	adds	r4, r4, #1	@ count,
 @ _src/SkillTester.c:120:         buffer->skills[count++] = unit->supports[i];
-	strb	r0, [r5, r4]	@ _14, MEM[(unsigned char *)buffer_84(D) + _166 * 1]
+	strb	r0, [r5, r4]	@ _14, MEM[(unsigned char *)buffer_81(D) + _166 * 1]
 	b	.L41		@
 .L50:
 @ _src/SkillTester.c:142:     else if (unit->index == gBattleTarget.unit.index && IsBattleReal()) {
@@ -519,23 +519,23 @@ MakeSkillBuffer:
 	b	.L51		@
 .L57:
 @ _src/SkillTester.c:165:             if (buffer->skills[i] == traceId) {
-	adds	r3, r3, #1	@ ivtmp.67,
+	adds	r3, r3, #1	@ ivtmp.73,
 @ _src/SkillTester.c:165:             if (buffer->skills[i] == traceId) {
-	subs	r2, r3, #1	@ tmp319, ivtmp.67,
+	subs	r2, r3, #1	@ tmp319, ivtmp.73,
 @ _src/SkillTester.c:165:             if (buffer->skills[i] == traceId) {
 	ldrb	r2, [r2]	@ MEM[(unsigned char *)_154 + 4294967295B], MEM[(unsigned char *)_154 + 4294967295B]
 	cmp	r2, r0	@ MEM[(unsigned char *)_154 + 4294967295B], traceId
 	bne	.L55		@,
 @ _src/SkillTester.c:172:             if (unit->index == gBattleTarget.unit.index) {
-	movs	r3, #11	@ _36,
-	ldrsb	r3, [r7, r3]	@ _36,* _36
+	movs	r3, #11	@ _33,
+	ldrsb	r3, [r7, r3]	@ _33,* _33
 @ _src/SkillTester.c:172:             if (unit->index == gBattleTarget.unit.index) {
 	movs	r7, #11	@ tmp367,
 @ _src/SkillTester.c:172:             if (unit->index == gBattleTarget.unit.index) {
 	ldr	r2, .L112+36	@ tmp366,
 @ _src/SkillTester.c:172:             if (unit->index == gBattleTarget.unit.index) {
 	ldrsb	r7, [r2, r7]	@ tmp367,
-	cmp	r7, r3	@ tmp367, _36
+	cmp	r7, r3	@ tmp367, _33
 	bne	.L107		@,
 @ _src/SkillTester.c:173:                 opponent = &gBattleActor.unit;
 	movs	r2, r6	@ opponent, tmp270
@@ -545,18 +545,18 @@ MakeSkillBuffer:
 	ldrb	r6, [r6, #11]	@ tmp324,
 	lsls	r6, r6, #24	@ tmp324, tmp324,
 	asrs	r6, r6, #24	@ tmp324, tmp324,
-	cmp	r6, r3	@ tmp324, _36
+	cmp	r6, r3	@ tmp324, _33
 	bne	.L54		@,
 .L64:
 @ _src/SkillTester.c:178:             if (opponent && opponent->pCharacterData && opponent->pClassData) {
-	ldr	r3, [r2]	@ _39, opponent_80->pCharacterData
+	ldr	r3, [r2]	@ _36, opponent_77->pCharacterData
 @ _src/SkillTester.c:178:             if (opponent && opponent->pCharacterData && opponent->pClassData) {
-	cmp	r3, #0	@ _39,
+	cmp	r3, #0	@ _36,
 	beq	.L54		@,
 @ _src/SkillTester.c:178:             if (opponent && opponent->pCharacterData && opponent->pClassData) {
-	ldr	r7, [r2, #4]	@ _40, opponent_80->pClassData
+	ldr	r7, [r2, #4]	@ _37, opponent_77->pClassData
 @ _src/SkillTester.c:178:             if (opponent && opponent->pCharacterData && opponent->pClassData) {
-	cmp	r7, #0	@ _40,
+	cmp	r7, #0	@ _37,
 	beq	.L54		@,
 @ _src/SkillTester.c:179:                 u8 copied = PersonalSkillTable[opponent->pCharacterData->number];
 	ldr	r6, [sp, #4]	@ tmp221, %sfp
@@ -634,21 +634,21 @@ MakeSkillBuffer:
 	bgt	.L54		@,
 .L61:
 @ _src/SkillTester.c:199:                     for (int i = 0; i < count; ++i) {
-	subs	r2, r1, r5	@ tmp358, ivtmp.59, buffer
+	subs	r2, r1, r5	@ tmp358, ivtmp.65, buffer
 	subs	r2, r2, #1	@ i,
 	cmp	r4, r2	@ count, i
 	bgt	.L62		@,
 @ _src/SkillTester.c:206:                         buffer->skills[count++] = copied;
 	adds	r2, r5, r4	@ tmp364, buffer, count
-	strb	r3, [r2, #1]	@ copied, buffer_84(D)->skills[count_57]
+	strb	r3, [r2, #1]	@ copied, buffer_81(D)->skills[count_54]
 @ _src/SkillTester.c:206:                         buffer->skills[count++] = copied;
 	adds	r4, r4, #1	@ count,
 	b	.L54		@
 .L62:
 @ _src/SkillTester.c:200:                         if (buffer->skills[i] == copied) {
-	adds	r1, r1, #1	@ ivtmp.59,
+	adds	r1, r1, #1	@ ivtmp.65,
 @ _src/SkillTester.c:200:                         if (buffer->skills[i] == copied) {
-	subs	r2, r1, #1	@ tmp356, ivtmp.59,
+	subs	r2, r1, #1	@ tmp356, ivtmp.65,
 @ _src/SkillTester.c:200:                         if (buffer->skills[i] == copied) {
 	ldrb	r2, [r2]	@ MEM[(unsigned char *)_145 + 4294967295B], MEM[(unsigned char *)_145 + 4294967295B]
 	cmp	r2, r3	@ MEM[(unsigned char *)_145 + 4294967295B], copied
@@ -725,7 +725,7 @@ MakeAuraSkillBuffer:
 	str	r3, [sp, #20]	@ tmp195, %sfp
 @ _src/SkillTester.c:234:         buffer = MakeSkillBuffer(other, buffer);
 	movs	r5, r0	@ buffer, tmp200
-	adds	r0, r0, #1	@ ivtmp.101,
+	adds	r0, r0, #1	@ ivtmp.107,
 .L117:
 @ _src/SkillTester.c:237:         for (int j = 0; buffer->skills[j] != 0; ++j) {
 	ldrb	r3, [r0]	@ _29, MEM[(unsigned char *)_69]
@@ -828,7 +828,7 @@ MakeAuraSkillBuffer:
 @ _src/SkillTester.c:252:                 ++count;
 	adds	r4, r4, #1	@ count,
 .L118:
-	adds	r0, r0, #1	@ ivtmp.101,
+	adds	r0, r0, #1	@ ivtmp.107,
 	b	.L117		@
 .L130:
 	.align	2
@@ -874,7 +874,7 @@ CheckSkillBuffer:
 @ _src/SkillTester.c:270:     SkillBuffer* buffer = &gAttackerSkillBuffer;
 	ldr	r3, .L140+4	@ buffer,
 .L133:
-	adds	r3, r3, #1	@ ivtmp.116,
+	adds	r3, r3, #1	@ ivtmp.122,
 .L134:
 @ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
 	ldrb	r0, [r3]	@ _10, MEM[(unsigned char *)_17]
@@ -887,7 +887,7 @@ CheckSkillBuffer:
 	bx	lr
 .L135:
 @ _src/SkillTester.c:29:         if (buffer->skills[i] == skillID) {
-	adds	r3, r3, #1	@ ivtmp.116,
+	adds	r3, r3, #1	@ ivtmp.122,
 	cmp	r1, r0	@ skillID, _10
 	bne	.L134		@,
 @ _src/SkillTester.c:267:     if (skillID == 0)   {return TRUE;}
@@ -907,136 +907,231 @@ CheckSkillBuffer:
 	.type	SkillTester, %function
 SkillTester:
 	@ Function supports interworking.
-	@ args = 0, pretend = 0, frame = 0
+	@ args = 0, pretend = 0, frame = 16
 	@ frame_needed = 0, uses_anonymous_args = 0
-	push	{r4, r5, r6, lr}	@
-@ _src/SkillTester.c:282: bool SkillTester(Unit* unit, u8 skillID) {
-	movs	r5, r0	@ unit, tmp162
-	movs	r6, r1	@ skillID, tmp163
-@ _src/SkillTester.c:283:     if (skillID == 0)   {return TRUE;}
+	push	{r4, r5, r6, r7, lr}	@
+	movs	r4, r0	@ unit, tmp229
+	movs	r5, r1	@ skillID, tmp230
+@ _src/SkillTester.c:305:     if (skillID == 0)   {return TRUE;}
 	movs	r0, #1	@ <retval>,
-@ _src/SkillTester.c:283:     if (skillID == 0)   {return TRUE;}
+@ _src/SkillTester.c:304: bool SkillTester(Unit* unit, u8 skillID) {
+	sub	sp, sp, #20	@,,
+@ _src/SkillTester.c:305:     if (skillID == 0)   {return TRUE;}
 	cmp	r1, #0	@ skillID,
-	beq	.L167		@,
-@ _src/SkillTester.c:284:     if (skillID == 255) {return FALSE;}
+	beq	.L188		@,
+@ _src/SkillTester.c:306:     if (skillID == 255) {return FALSE;}
 	cmp	r1, #255	@ skillID,
 	bne	.L144		@,
 .L145:
-@ _src/SkillTester.c:284:     if (skillID == 255) {return FALSE;}
+@ _src/SkillTester.c:306:     if (skillID == 255) {return FALSE;}
 	movs	r0, #0	@ <retval>,
-.L167:
-@ _src/SkillTester.c:313: }
+.L188:
+@ _src/SkillTester.c:340: }
+	add	sp, sp, #20	@,,
 	@ sp needed	@
-	pop	{r4, r5, r6}
+	pop	{r4, r5, r6, r7}
 	pop	{r1}
 	bx	r1
 .L144:
-@ _src/SkillTester.c:285:     if (!unit || !unit->pCharacterData || !unit->pClassData) {return FALSE;}
-	cmp	r5, #0	@ unit,
+@ _src/SkillTester.c:307:     if (!unit || !unit->pCharacterData || !unit->pClassData) {return FALSE;}
+	cmp	r4, #0	@ unit,
 	beq	.L145		@,
-@ _src/SkillTester.c:285:     if (!unit || !unit->pCharacterData || !unit->pClassData) {return FALSE;}
-	ldr	r3, [r5]	@ unit_18(D)->pCharacterData, unit_18(D)->pCharacterData
-	cmp	r3, #0	@ unit_18(D)->pCharacterData,
+@ _src/SkillTester.c:307:     if (!unit || !unit->pCharacterData || !unit->pClassData) {return FALSE;}
+	ldr	r3, [r4]	@ unit_21(D)->pCharacterData, unit_21(D)->pCharacterData
+	cmp	r3, #0	@ unit_21(D)->pCharacterData,
 	beq	.L145		@,
-@ _src/SkillTester.c:285:     if (!unit || !unit->pCharacterData || !unit->pClassData) {return FALSE;}
-	ldr	r3, [r5, #4]	@ unit_18(D)->pClassData, unit_18(D)->pClassData
-	cmp	r3, #0	@ unit_18(D)->pClassData,
+@ _src/SkillTester.c:307:     if (!unit || !unit->pCharacterData || !unit->pClassData) {return FALSE;}
+	ldr	r3, [r4, #4]	@ unit_21(D)->pClassData, unit_21(D)->pClassData
+	cmp	r3, #0	@ unit_21(D)->pClassData,
 	beq	.L145		@,
-@ _src/SkillTester.c:287:     int index = unit->index;
+@ _src/SkillTester.c:309:     int index = unit->index;
 	movs	r3, #11	@ index,
-@ _src/SkillTester.c:293:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
-	ldr	r2, .L170	@ tmp139,
-@ _src/SkillTester.c:293:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
-	ldrb	r2, [r2, #11]	@ tmp140,
-@ _src/SkillTester.c:287:     int index = unit->index;
-	ldrsb	r3, [r5, r3]	@ index,* index
-@ _src/SkillTester.c:293:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
-	lsls	r2, r2, #24	@ tmp140, tmp140,
-@ _src/SkillTester.c:290:     SkillBuffer* buffer = &gAttackerSkillBuffer;
-	ldr	r4, .L170+4	@ buffer,
-@ _src/SkillTester.c:293:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
-	asrs	r2, r2, #24	@ tmp140, tmp140,
-	cmp	r2, r3	@ tmp140, index
+@ _src/SkillTester.c:315:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
+	ldr	r2, .L191	@ tmp166,
+@ _src/SkillTester.c:315:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
+	ldrb	r2, [r2, #11]	@ tmp167,
+@ _src/SkillTester.c:309:     int index = unit->index;
+	ldrsb	r3, [r4, r3]	@ index,* index
+@ _src/SkillTester.c:315:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
+	lsls	r2, r2, #24	@ tmp167, tmp167,
+@ _src/SkillTester.c:312:     SkillBuffer* buffer = &gAttackerSkillBuffer;
+	ldr	r6, .L191+4	@ buffer,
+@ _src/SkillTester.c:315:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
+	asrs	r2, r2, #24	@ tmp167, tmp167,
+	cmp	r2, r3	@ tmp167, index
 	bne	.L146		@,
 @ _src/SkillTester.c:7:     return gBattleStats.config & (BATTLE_CONFIG_REAL | BATTLE_CONFIG_SIMULATE);
-	ldr	r2, .L170+8	@ tmp141,
-@ _src/SkillTester.c:293:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
+	ldr	r2, .L191+8	@ tmp168,
+@ _src/SkillTester.c:315:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
 	ldrh	r2, [r2]	@ gBattleStats, gBattleStats
-@ _src/SkillTester.c:294:         buffer = &gDefenderSkillBuffer;
-	ldr	r4, .L170+12	@ buffer,
-@ _src/SkillTester.c:293:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
-	lsls	r2, r2, #30	@ tmp167, gBattleStats,
+@ _src/SkillTester.c:316:         buffer = &gDefenderSkillBuffer;
+	ldr	r6, .L191+12	@ buffer,
+@ _src/SkillTester.c:315:     if (index == gBattleTarget.unit.index && IsBattleReal()) {
+	lsls	r2, r2, #30	@ tmp236, gBattleStats,
 	bne	.L146		@,
-@ _src/SkillTester.c:290:     SkillBuffer* buffer = &gAttackerSkillBuffer;
-	ldr	r4, .L170+4	@ buffer,
+@ _src/SkillTester.c:312:     SkillBuffer* buffer = &gAttackerSkillBuffer;
+	ldr	r6, .L191+4	@ buffer,
 .L146:
-@ _src/SkillTester.c:297:     if (index != buffer->lastUnitChecked) {
-	ldrb	r2, [r4]	@ *buffer_13, *buffer_13
-@ _src/SkillTester.c:297:     if (index != buffer->lastUnitChecked) {
-	cmp	r2, r3	@ *buffer_13, index
+@ _src/SkillTester.c:319:     if (index != buffer->lastUnitChecked) {
+	ldrb	r2, [r6]	@ *buffer_16, *buffer_16
+@ _src/SkillTester.c:319:     if (index != buffer->lastUnitChecked) {
+	cmp	r2, r3	@ *buffer_16, index
 	beq	.L147		@,
-@ _src/SkillTester.c:298:         MakeSkillBuffer(unit, buffer);
-	movs	r1, r4	@, buffer
-	movs	r0, r5	@, unit
+@ _src/SkillTester.c:320:         MakeSkillBuffer(unit, buffer);
+	movs	r1, r6	@, buffer
+	movs	r0, r4	@, unit
 	bl	MakeSkillBuffer		@
 .L147:
-	adds	r4, r4, #1	@ ivtmp.127,
+	adds	r3, r6, #1	@ ivtmp.134, buffer,
 @ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
-	movs	r3, r4	@ ivtmp.135, ivtmp.127
+	movs	r2, r3	@ ivtmp.164, ivtmp.134
 .L148:
 @ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
-	ldrb	r2, [r3]	@ _26, MEM[(unsigned char *)_40]
+	ldrb	r1, [r2]	@ _30, MEM[(unsigned char *)_95]
 @ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
-	cmp	r2, #0	@ _26,
+	cmp	r1, #0	@ _30,
 	bne	.L150		@,
-@ _src/SkillTester.c:308:     if (IsSkillIDValid(CatchEmAllIDLink) && IsSkillInBuffer(buffer, CatchEmAllIDLink)) {
-	ldr	r3, .L170+16	@ tmp156,
-	ldrb	r2, [r3]	@ CatchEmAllIDLink.13_10, CatchEmAllIDLink
+@ _src/SkillTester.c:7:     return gBattleStats.config & (BATTLE_CONFIG_REAL | BATTLE_CONFIG_SIMULATE);
+	ldr	r2, .L191+8	@ tmp220,
+@ _src/SkillTester.c:329:     if (IsBattleReal() && IsSkillIDValid(Roll12IDLink) && IsSkillInBuffer(buffer, Roll12IDLink)
+	ldrh	r2, [r2]	@ gBattleStats, gBattleStats
+	lsls	r2, r2, #30	@ tmp237, gBattleStats,
+	beq	.L160		@,
+@ _src/SkillTester.c:329:     if (IsBattleReal() && IsSkillIDValid(Roll12IDLink) && IsSkillInBuffer(buffer, Roll12IDLink)
+	ldr	r2, .L191+16	@ tmp177,
+	ldrb	r0, [r2]	@ Roll12IDLink.13_9, Roll12IDLink
 @ _src/SkillTester.c:5: static bool IsSkillIDValid(u8 skillID) {return skillID != 0 && skillID != 255;}
-	subs	r3, r2, #1	@ tmp157, CatchEmAllIDLink.13_10,
-@ _src/SkillTester.c:308:     if (IsSkillIDValid(CatchEmAllIDLink) && IsSkillInBuffer(buffer, CatchEmAllIDLink)) {
-	lsls	r3, r3, #24	@ tmp160, tmp157,
-	lsrs	r3, r3, #24	@ tmp160, tmp160,
-	cmp	r3, #253	@ tmp160,
-	bls	.L153		@,
-	b	.L145		@
-.L150:
+	subs	r2, r0, #1	@ tmp178, Roll12IDLink.13_9,
+@ _src/SkillTester.c:329:     if (IsBattleReal() && IsSkillIDValid(Roll12IDLink) && IsSkillInBuffer(buffer, Roll12IDLink)
+	lsls	r2, r2, #24	@ tmp181, tmp178,
+	lsrs	r2, r2, #24	@ tmp181, tmp181,
+	cmp	r2, #253	@ tmp181,
+	bls	.L170		@,
+.L160:
+@ _src/SkillTester.c:335:     if (IsSkillIDValid(CatchEmAllIDLink) && IsSkillInBuffer(buffer, CatchEmAllIDLink)) {
+	ldr	r2, .L191+20	@ tmp203,
+	ldrb	r1, [r2]	@ CatchEmAllIDLink.15_13, CatchEmAllIDLink
+@ _src/SkillTester.c:5: static bool IsSkillIDValid(u8 skillID) {return skillID != 0 && skillID != 255;}
+	subs	r2, r1, #1	@ tmp204, CatchEmAllIDLink.15_13,
+@ _src/SkillTester.c:335:     if (IsSkillIDValid(CatchEmAllIDLink) && IsSkillInBuffer(buffer, CatchEmAllIDLink)) {
+	lsls	r2, r2, #24	@ tmp207, tmp204,
+	lsrs	r2, r2, #24	@ tmp207, tmp207,
+	cmp	r2, #253	@ tmp207,
+	bhi	.L145		@,
+.L163:
+@ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
+	ldrb	r2, [r3]	@ _38, MEM[(unsigned char *)_84]
+@ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
+	cmp	r2, #0	@ _38,
+	beq	.L145		@,
 @ _src/SkillTester.c:29:         if (buffer->skills[i] == skillID) {
-	adds	r3, r3, #1	@ ivtmp.135,
-	cmp	r6, r2	@ skillID, _26
+	adds	r3, r3, #1	@ ivtmp.134,
+	cmp	r1, r2	@ CatchEmAllIDLink.15_13, _38
+	bne	.L163		@,
+	b	.L149		@
+.L150:
+	adds	r2, r2, #1	@ ivtmp.164,
+	cmp	r5, r1	@ skillID, _30
 	bne	.L148		@,
 .L149:
-@ _src/SkillTester.c:304:         return !NihilTester(unit, skillID);
-	movs	r1, r6	@, skillID
-	movs	r0, r5	@, unit
+@ _src/SkillTester.c:326:         return !NihilTester(unit, skillID);
+	movs	r1, r5	@, skillID
+	movs	r0, r4	@, unit
 	bl	NihilTester		@
-@ _src/SkillTester.c:304:         return !NihilTester(unit, skillID);
-	movs	r3, #1	@ tmp153,
-	eors	r0, r3	@ tmp152, tmp153
-	lsls	r0, r0, #24	@ <retval>, tmp152,
+@ _src/SkillTester.c:326:         return !NihilTester(unit, skillID);
+	movs	r3, #1	@ tmp218,
+	eors	r0, r3	@ tmp217, tmp218
+	lsls	r0, r0, #24	@ <retval>, tmp217,
 	lsrs	r0, r0, #24	@ <retval>, <retval>,
-@ _src/SkillTester.c:304:         return !NihilTester(unit, skillID);
-	b	.L167		@
-.L152:
-@ _src/SkillTester.c:29:         if (buffer->skills[i] == skillID) {
-	adds	r4, r4, #1	@ ivtmp.127,
-	cmp	r2, r3	@ CatchEmAllIDLink.13_10, _23
-	beq	.L149		@,
-.L153:
-@ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
-	ldrb	r3, [r4]	@ _23, MEM[(unsigned char *)_5]
-@ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
-	cmp	r3, #0	@ _23,
-	bne	.L152		@,
-	b	.L145		@
-.L171:
-	.align	2
+@ _src/SkillTester.c:326:         return !NihilTester(unit, skillID);
+	b	.L188		@
 .L170:
+	movs	r2, r3	@ ivtmp.156, ivtmp.134
+.L152:
+@ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
+	ldrb	r1, [r2]	@ _24, MEM[(unsigned char *)_90]
+@ _src/SkillTester.c:28:     for (int i = 0; buffer->skills[i] != 0; ++i) {
+	cmp	r1, #0	@ _24,
+	beq	.L160		@,
+@ _src/SkillTester.c:29:         if (buffer->skills[i] == skillID) {
+	adds	r2, r2, #1	@ ivtmp.156,
+	cmp	r0, r1	@ Roll12IDLink.13_9, _24
+	bne	.L152		@,
+	movs	r2, #0	@ i,
+	movs	r1, r2	@ count, i
+@ _src/SkillTester.c:287:     for (int i = 0; i < 12 && Roll12SkillList[i] != 0; ++i) {
+	ldr	r6, .L191+24	@ tmp186,
+@ _src/SkillTester.c:289:             enabled[count++] = Roll12SkillList[i];
+	add	r7, sp, #4	@ tmp228,,
+.L154:
+@ _src/SkillTester.c:287:     for (int i = 0; i < 12 && Roll12SkillList[i] != 0; ++i) {
+	ldrb	r0, [r6, r2]	@ _44, MEM[(unsigned char *)&Roll12SkillList + _85 * 1]
+@ _src/SkillTester.c:287:     for (int i = 0; i < 12 && Roll12SkillList[i] != 0; ++i) {
+	cmp	r0, #0	@ _44,
+	beq	.L157		@,
+@ _src/SkillTester.c:288:         if (IsSkillIDValid(Roll12SkillList[i])) {
+	cmp	r0, #255	@ _44,
+	beq	.L156		@,
+@ _src/SkillTester.c:289:             enabled[count++] = Roll12SkillList[i];
+	strb	r0, [r7, r1]	@ _44, enabled[count_45]
+@ _src/SkillTester.c:289:             enabled[count++] = Roll12SkillList[i];
+	adds	r1, r1, #1	@ count,
+.L156:
+@ _src/SkillTester.c:287:     for (int i = 0; i < 12 && Roll12SkillList[i] != 0; ++i) {
+	adds	r2, r2, #1	@ i,
+@ _src/SkillTester.c:287:     for (int i = 0; i < 12 && Roll12SkillList[i] != 0; ++i) {
+	cmp	r2, #12	@ i,
+	bne	.L154		@,
+.L157:
+@ _src/SkillTester.c:292:     if (!count) {
+	cmp	r1, #0	@ count,
+	beq	.L160		@,
+@ _src/SkillTester.c:295:     u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+	ldr	r2, .L191+28	@ tmp187,
+	ldrh	r0, [r2]	@ MEM[(const u16 *)33733640B], MEM[(const u16 *)33733640B]
+@ _src/SkillTester.c:295:     u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+	movs	r2, #7	@ tmp189,
+	muls	r2, r0	@ tmp190, MEM[(const u16 *)33733640B]
+@ _src/SkillTester.c:295:     u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+	ldr	r0, .L191+32	@ tmp191,
+	ldrb	r6, [r0]	@ MEM[(const u8 *)33733638B], MEM[(const u8 *)33733638B]
+@ _src/SkillTester.c:295:     u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+	movs	r0, #5	@ tmp193,
+	muls	r0, r6	@ tmp194, MEM[(const u8 *)33733638B]
+@ _src/SkillTester.c:295:     u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+	adds	r2, r2, r0	@ tmp195, tmp190, tmp194
+@ _src/SkillTester.c:295:     u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+	movs	r0, #11	@ tmp196,
+	ldrsb	r0, [r4, r0]	@ tmp196,
+@ _src/SkillTester.c:295:     u32 seed = gTurnNumber * 7 + gChapterIndex * 5 + unit->index;
+	adds	r2, r2, r0	@ seed, tmp195, tmp196
+.L161:
+@ _src/SkillTester.c:296:     while (seed >= count) {
+	cmp	r2, r1	@ seed, count
+	bcs	.L162		@,
+@ _src/SkillTester.c:299:     return enabled[seed];
+	add	r1, sp, #4	@ tmp197,,
+	ldrb	r2, [r1, r2]	@ _66, enabled
+@ _src/SkillTester.c:330:         && skillID == Roll12Pick(unit)) {
+	cmp	r5, r2	@ skillID, _66
+	bne	.L160		@,
+	b	.L149		@
+.L162:
+@ _src/SkillTester.c:297:         seed -= count;
+	subs	r2, r2, r1	@ seed, seed, count
+	b	.L161		@
+.L192:
+	.align	2
+.L191:
 	.word	gBattleTarget
 	.word	gAttackerSkillBuffer
 	.word	gBattleStats
 	.word	gDefenderSkillBuffer
+	.word	Roll12IDLink
 	.word	CatchEmAllIDLink
+	.word	Roll12SkillList
+	.word	33733640
+	.word	33733638
 	.size	SkillTester, .-SkillTester
 	.align	1
 	.global	NewAuraSkillCheck
@@ -1050,113 +1145,113 @@ NewAuraSkillCheck:
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, r6, r7, lr}	@
 	sub	sp, sp, #20	@,,
-@ _src/SkillTester.c:316: bool NewAuraSkillCheck(Unit* unit, u8 skillID, int allyOption, int maxRange) {
+@ _src/SkillTester.c:343: bool NewAuraSkillCheck(Unit* unit, u8 skillID, int allyOption, int maxRange) {
 	str	r3, [sp, #12]	@ tmp169, %sfp
-@ _src/SkillTester.c:317:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
-	ldr	r3, .L191	@ iftmp.15_22,
-@ _src/SkillTester.c:316: bool NewAuraSkillCheck(Unit* unit, u8 skillID, int allyOption, int maxRange) {
+@ _src/SkillTester.c:344:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+	ldr	r3, .L212	@ iftmp.20_22,
+@ _src/SkillTester.c:343: bool NewAuraSkillCheck(Unit* unit, u8 skillID, int allyOption, int maxRange) {
 	movs	r4, r1	@ skillID, tmp167
 	movs	r5, r2	@ allyOption, tmp168
 	str	r0, [sp, #8]	@ tmp166, %sfp
-@ _src/SkillTester.c:317:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
-	str	r3, [sp]	@ iftmp.15_22, %sfp
-@ _src/SkillTester.c:317:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+@ _src/SkillTester.c:344:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+	str	r3, [sp]	@ iftmp.20_22, %sfp
+@ _src/SkillTester.c:344:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
 	lsls	r3, r2, #31	@ tmp172, allyOption,
-	bpl	.L173		@,
-@ _src/SkillTester.c:317:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
-	ldr	r3, .L191+4	@ iftmp.15_22,
-	str	r3, [sp]	@ iftmp.15_22, %sfp
-.L173:
-@ _src/SkillTester.c:319:     if (skillID == 0)   {return TRUE;}
+	bpl	.L194		@,
+@ _src/SkillTester.c:344:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+	ldr	r3, .L212+4	@ iftmp.20_22,
+	str	r3, [sp]	@ iftmp.20_22, %sfp
+.L194:
+@ _src/SkillTester.c:346:     if (skillID == 0)   {return TRUE;}
 	cmp	r4, #0	@ skillID,
-	bne	.L174		@,
-.L181:
-@ _src/SkillTester.c:319:     if (skillID == 0)   {return TRUE;}
+	bne	.L195		@,
+.L202:
+@ _src/SkillTester.c:346:     if (skillID == 0)   {return TRUE;}
 	movs	r0, #1	@ <retval>,
-.L175:
-@ _src/SkillTester.c:339: }
+.L196:
+@ _src/SkillTester.c:366: }
 	add	sp, sp, #20	@,,
 	@ sp needed	@
 	pop	{r4, r5, r6, r7}
 	pop	{r1}
 	bx	r1
-.L174:
-@ _src/SkillTester.c:320:     if (skillID == 255) {return FALSE;}
+.L195:
+@ _src/SkillTester.c:347:     if (skillID == 255) {return FALSE;}
 	cmp	r4, #255	@ skillID,
-	bne	.L176		@,
-.L183:
-@ _src/SkillTester.c:320:     if (skillID == 255) {return FALSE;}
+	bne	.L197		@,
+.L204:
+@ _src/SkillTester.c:347:     if (skillID == 255) {return FALSE;}
 	movs	r0, #0	@ <retval>,
-	b	.L175		@
-.L176:
-@ _src/SkillTester.c:324:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
+	b	.L196		@
+.L197:
+@ _src/SkillTester.c:351:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
 	movs	r7, #0	@ i,
-@ _src/SkillTester.c:323:     int limit = gSkillTestConfig.auraSkillBufferLimit;
-	ldr	r3, .L191+8	@ tmp140,
-@ _src/SkillTester.c:323:     int limit = gSkillTestConfig.auraSkillBufferLimit;
+@ _src/SkillTester.c:350:     int limit = gSkillTestConfig.auraSkillBufferLimit;
+	ldr	r3, .L212+8	@ tmp140,
+@ _src/SkillTester.c:350:     int limit = gSkillTestConfig.auraSkillBufferLimit;
 	ldrh	r3, [r3]	@ limit, gSkillTestConfig
-	ldr	r6, .L191+12	@ ivtmp.144,
+	ldr	r6, .L212+12	@ ivtmp.173,
 	str	r3, [sp, #4]	@ limit, %sfp
-.L177:
-@ _src/SkillTester.c:324:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
+.L198:
+@ _src/SkillTester.c:351:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
 	ldr	r3, [sp, #4]	@ limit, %sfp
 	cmp	r7, r3	@ i, limit
-	bge	.L183		@,
-@ _src/SkillTester.c:324:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
+	bge	.L204		@,
+@ _src/SkillTester.c:351:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
 	ldrb	r2, [r6]	@ _19, MEM[(unsigned char *)_18]
-@ _src/SkillTester.c:324:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
+@ _src/SkillTester.c:351:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
 	cmp	r2, #0	@ _19,
-	beq	.L183		@,
-@ _src/SkillTester.c:325:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
+	beq	.L204		@,
+@ _src/SkillTester.c:352:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
 	ldrb	r1, [r6, #1]	@ *_18, *_18
-@ _src/SkillTester.c:325:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
+@ _src/SkillTester.c:352:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
 	ldr	r0, [sp, #12]	@ maxRange, %sfp
-@ _src/SkillTester.c:325:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
+@ _src/SkillTester.c:352:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
 	lsls	r3, r1, #26	@ tmp145, *_18,
 	lsrs	r3, r3, #26	@ tmp146, tmp145,
-@ _src/SkillTester.c:325:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
+@ _src/SkillTester.c:352:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
 	cmp	r3, r0	@ tmp146, maxRange
-	ble	.L178		@,
-.L179:
-@ _src/SkillTester.c:324:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
+	ble	.L199		@,
+.L200:
+@ _src/SkillTester.c:351:     for (int i = 0; i < limit && auraBuffer[i].skillID; ++i) {
 	adds	r7, r7, #1	@ i,
-	adds	r6, r6, #2	@ ivtmp.144,
-	b	.L177		@
-.L178:
-@ _src/SkillTester.c:325:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
+	adds	r6, r6, #2	@ ivtmp.173,
+	b	.L198		@
+.L199:
+@ _src/SkillTester.c:352:         if (auraBuffer[i].distance <= maxRange && auraBuffer[i].skillID == skillID) {
 	cmp	r2, r4	@ _19, skillID
-	bne	.L179		@,
-@ _src/SkillTester.c:328:             int check = pAllegianceChecker(unit->index, auraBuffer[i].faction << 6);
+	bne	.L200		@,
+@ _src/SkillTester.c:355:             int check = pAllegianceChecker(unit->index, auraBuffer[i].faction << 6);
 	movs	r0, #11	@ tmp156,
 	ldr	r3, [sp, #8]	@ unit, %sfp
-@ _src/SkillTester.c:328:             int check = pAllegianceChecker(unit->index, auraBuffer[i].faction << 6);
+@ _src/SkillTester.c:355:             int check = pAllegianceChecker(unit->index, auraBuffer[i].faction << 6);
 	lsrs	r1, r1, #6	@ tmp153, *_18,
-@ _src/SkillTester.c:328:             int check = pAllegianceChecker(unit->index, auraBuffer[i].faction << 6);
+@ _src/SkillTester.c:355:             int check = pAllegianceChecker(unit->index, auraBuffer[i].faction << 6);
 	ldrsb	r0, [r3, r0]	@ tmp156,
 	lsls	r1, r1, #6	@ tmp155, tmp153,
-	ldr	r3, [sp]	@ iftmp.15_22, %sfp
+	ldr	r3, [sp]	@ iftmp.20_22, %sfp
 	bl	.L114		@
-@ _src/SkillTester.c:330:             if (allyOption & 2)
+@ _src/SkillTester.c:357:             if (allyOption & 2)
 	movs	r3, #2	@ tmp180,
 	tst	r5, r3	@ allyOption, tmp180
-	beq	.L180		@,
-@ _src/SkillTester.c:333:             if (check || (allyOption & 4))
+	beq	.L201		@,
+@ _src/SkillTester.c:360:             if (check || (allyOption & 4))
 	cmp	r0, #0	@ tmp157,
-	beq	.L181		@,
-.L182:
-@ _src/SkillTester.c:333:             if (check || (allyOption & 4))
+	beq	.L202		@,
+.L203:
+@ _src/SkillTester.c:360:             if (check || (allyOption & 4))
 	movs	r3, #4	@ tmp181,
 	tst	r5, r3	@ allyOption, tmp181
-	beq	.L179		@,
-	b	.L181		@
-.L180:
-@ _src/SkillTester.c:333:             if (check || (allyOption & 4))
+	beq	.L200		@,
+	b	.L202		@
+.L201:
+@ _src/SkillTester.c:360:             if (check || (allyOption & 4))
 	cmp	r0, #0	@ tmp157,
-	beq	.L182		@,
-	b	.L181		@
-.L192:
+	beq	.L203		@,
+	b	.L202		@
+.L213:
 	.align	2
-.L191:
+.L212:
 	.word	AreAllegiancesEqual
 	.word	AreAllegiancesAllied
 	.word	gSkillTestConfig
@@ -1173,36 +1268,36 @@ InitializePreBattleLoop:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, lr}	@
-@ _src/SkillTester.c:342: void InitializePreBattleLoop(Unit* attacker, Unit* defender) {
+@ _src/SkillTester.c:369: void InitializePreBattleLoop(Unit* attacker, Unit* defender) {
 	movs	r4, r0	@ attacker, tmp132
-@ _src/SkillTester.c:343:     MakeAuraSkillBuffer(attacker);
+@ _src/SkillTester.c:370:     MakeAuraSkillBuffer(attacker);
 	bl	MakeAuraSkillBuffer		@
-@ _src/SkillTester.c:344:     MakeSkillBuffer(attacker, &gAttackerSkillBuffer);
-	ldr	r1, .L199	@ tmp118,
+@ _src/SkillTester.c:371:     MakeSkillBuffer(attacker, &gAttackerSkillBuffer);
+	ldr	r1, .L220	@ tmp118,
 	movs	r0, r4	@, attacker
 	bl	MakeSkillBuffer		@
-@ _src/SkillTester.c:345:     gDefenderSkillBuffer.lastUnitChecked = 0;
+@ _src/SkillTester.c:372:     gDefenderSkillBuffer.lastUnitChecked = 0;
 	movs	r3, #0	@ tmp120,
-	ldr	r1, .L199+4	@ tmp119,
+	ldr	r1, .L220+4	@ tmp119,
 	strb	r3, [r1]	@ tmp120, gDefenderSkillBuffer.lastUnitChecked
 @ _src/SkillTester.c:7:     return gBattleStats.config & (BATTLE_CONFIG_REAL | BATTLE_CONFIG_SIMULATE);
-	ldr	r3, .L199+8	@ tmp122,
-@ _src/SkillTester.c:347:     if (IsBattleReal()) {
+	ldr	r3, .L220+8	@ tmp122,
+@ _src/SkillTester.c:374:     if (IsBattleReal()) {
 	ldrh	r3, [r3]	@ gBattleStats, gBattleStats
 	lsls	r3, r3, #30	@ tmp133, gBattleStats,
-	beq	.L193		@,
-@ _src/SkillTester.c:348:         MakeSkillBuffer(&gBattleTarget.unit, &gDefenderSkillBuffer);
-	ldr	r0, .L199+12	@ tmp131,
+	beq	.L214		@,
+@ _src/SkillTester.c:375:         MakeSkillBuffer(&gBattleTarget.unit, &gDefenderSkillBuffer);
+	ldr	r0, .L220+12	@ tmp131,
 	bl	MakeSkillBuffer		@
-.L193:
-@ _src/SkillTester.c:350: }
+.L214:
+@ _src/SkillTester.c:377: }
 	@ sp needed	@
 	pop	{r4}
 	pop	{r0}
 	bx	r0
-.L200:
+.L221:
 	.align	2
-.L199:
+.L220:
 	.word	gAttackerSkillBuffer
 	.word	gDefenderSkillBuffer
 	.word	gBattleStats
@@ -1219,21 +1314,21 @@ InitSkillBuffers:
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 0, uses_anonymous_args = 0
 	@ link register save eliminated.
-@ _src/SkillTester.c:354:     gAttackerSkillBuffer.lastUnitChecked = 0;
+@ _src/SkillTester.c:381:     gAttackerSkillBuffer.lastUnitChecked = 0;
 	movs	r2, #0	@ tmp115,
-@ _src/SkillTester.c:356: }
+@ _src/SkillTester.c:383: }
 	@ sp needed	@
-@ _src/SkillTester.c:354:     gAttackerSkillBuffer.lastUnitChecked = 0;
-	ldr	r3, .L202	@ tmp114,
+@ _src/SkillTester.c:381:     gAttackerSkillBuffer.lastUnitChecked = 0;
+	ldr	r3, .L223	@ tmp114,
 	strb	r2, [r3]	@ tmp115, gAttackerSkillBuffer.lastUnitChecked
-@ _src/SkillTester.c:355:     gDefenderSkillBuffer.lastUnitChecked = 0;
-	ldr	r3, .L202+4	@ tmp117,
+@ _src/SkillTester.c:382:     gDefenderSkillBuffer.lastUnitChecked = 0;
+	ldr	r3, .L223+4	@ tmp117,
 	strb	r2, [r3]	@ tmp115, gDefenderSkillBuffer.lastUnitChecked
-@ _src/SkillTester.c:356: }
+@ _src/SkillTester.c:383: }
 	bx	lr
-.L203:
+.L224:
 	.align	2
-.L202:
+.L223:
 	.word	gAttackerSkillBuffer
 	.word	gDefenderSkillBuffer
 	.size	InitSkillBuffers, .-InitSkillBuffers
@@ -1248,154 +1343,154 @@ GetUnitsInRange:
 	@ args = 0, pretend = 0, frame = 16
 	@ frame_needed = 0, uses_anonymous_args = 0
 	push	{r4, r5, r6, r7, lr}	@
-@ _src/SkillTester.c:360:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
-	ldr	r3, .L225	@ iftmp.20_32,
-@ _src/SkillTester.c:359: u8* GetUnitsInRange(Unit* unit, int allyOption, int range) {
+@ _src/SkillTester.c:387:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+	ldr	r3, .L246	@ iftmp.25_32,
+@ _src/SkillTester.c:386: u8* GetUnitsInRange(Unit* unit, int allyOption, int range) {
 	sub	sp, sp, #20	@,,
-@ _src/SkillTester.c:359: u8* GetUnitsInRange(Unit* unit, int allyOption, int range) {
+@ _src/SkillTester.c:386: u8* GetUnitsInRange(Unit* unit, int allyOption, int range) {
 	movs	r5, r1	@ allyOption, tmp191
 	str	r0, [sp, #8]	@ tmp190, %sfp
 	str	r2, [sp, #12]	@ tmp192, %sfp
-@ _src/SkillTester.c:360:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
-	str	r3, [sp, #4]	@ iftmp.20_32, %sfp
-@ _src/SkillTester.c:360:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+@ _src/SkillTester.c:387:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+	str	r3, [sp, #4]	@ iftmp.25_32, %sfp
+@ _src/SkillTester.c:387:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
 	lsls	r3, r1, #31	@ tmp198, allyOption,
-	bpl	.L205		@,
-@ _src/SkillTester.c:360:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
-	ldr	r3, .L225+4	@ iftmp.20_32,
-	str	r3, [sp, #4]	@ iftmp.20_32, %sfp
-.L205:
-@ _src/SkillTester.c:365:     for (int i = 0; i < 0x100; ++i) {
+	bpl	.L226		@,
+@ _src/SkillTester.c:387:     const s8(*pAllegianceChecker)(int, int) = ((allyOption & 1) ? AreAllegiancesAllied : AreAllegiancesEqual);
+	ldr	r3, .L246+4	@ iftmp.25_32,
+	str	r3, [sp, #4]	@ iftmp.25_32, %sfp
+.L226:
+@ _src/SkillTester.c:392:     for (int i = 0; i < 0x100; ++i) {
 	movs	r4, #0	@ i,
-@ _src/SkillTester.c:362:     int count = 0;
+@ _src/SkillTester.c:389:     int count = 0;
 	movs	r6, r4	@ count, i
-.L212:
-@ _src/SkillTester.c:366:         Unit* other = gUnitLookup[i];
-	ldr	r2, .L225+8	@ tmp154,
+.L233:
+@ _src/SkillTester.c:393:         Unit* other = gUnitLookup[i];
+	ldr	r2, .L246+8	@ tmp154,
 	lsls	r3, r4, #2	@ tmp152, i,
 	ldr	r7, [r2, r3]	@ other, MEM[(struct Unit * *)&gUnitLookup + _34 * 1]
-@ _src/SkillTester.c:368:         if (!IsUnitOnField(other) || unit->index == i) {
+@ _src/SkillTester.c:395:         if (!IsUnitOnField(other) || unit->index == i) {
 	movs	r0, r7	@, other
 	bl	IsUnitOnField		@
-@ _src/SkillTester.c:368:         if (!IsUnitOnField(other) || unit->index == i) {
+@ _src/SkillTester.c:395:         if (!IsUnitOnField(other) || unit->index == i) {
 	cmp	r0, #0	@ tmp193,
-	beq	.L209		@,
-@ _src/SkillTester.c:368:         if (!IsUnitOnField(other) || unit->index == i) {
+	beq	.L230		@,
+@ _src/SkillTester.c:395:         if (!IsUnitOnField(other) || unit->index == i) {
 	movs	r0, #11	@ _4,
 	ldr	r3, [sp, #8]	@ unit, %sfp
 	ldrsb	r0, [r3, r0]	@ _4,* _4
-@ _src/SkillTester.c:368:         if (!IsUnitOnField(other) || unit->index == i) {
+@ _src/SkillTester.c:395:         if (!IsUnitOnField(other) || unit->index == i) {
 	cmp	r0, r4	@ _4, i
-	beq	.L209		@,
-@ _src/SkillTester.c:374:             check = !pAllegianceChecker(unit->index, other->index);
+	beq	.L230		@,
+@ _src/SkillTester.c:401:             check = !pAllegianceChecker(unit->index, other->index);
 	movs	r1, #11	@ _31,
-@ _src/SkillTester.c:373:         if (allyOption & 2) {
+@ _src/SkillTester.c:400:         if (allyOption & 2) {
 	movs	r3, #2	@ tmp207,
-@ _src/SkillTester.c:374:             check = !pAllegianceChecker(unit->index, other->index);
+@ _src/SkillTester.c:401:             check = !pAllegianceChecker(unit->index, other->index);
 	ldrsb	r1, [r7, r1]	@ _31,* _31
-@ _src/SkillTester.c:373:         if (allyOption & 2) {
+@ _src/SkillTester.c:400:         if (allyOption & 2) {
 	tst	r5, r3	@ allyOption, tmp207
-	beq	.L207		@,
-@ _src/SkillTester.c:374:             check = !pAllegianceChecker(unit->index, other->index);
-	ldr	r3, [sp, #4]	@ iftmp.20_32, %sfp
+	beq	.L228		@,
+@ _src/SkillTester.c:401:             check = !pAllegianceChecker(unit->index, other->index);
+	ldr	r3, [sp, #4]	@ iftmp.25_32, %sfp
 	bl	.L114		@
-@ _src/SkillTester.c:380:         if (check || (allyOption & 4)) {
+@ _src/SkillTester.c:407:         if (check || (allyOption & 4)) {
 	cmp	r0, #0	@ tmp194,
-	beq	.L208		@,
-.L211:
-@ _src/SkillTester.c:380:         if (check || (allyOption & 4)) {
+	beq	.L229		@,
+.L232:
+@ _src/SkillTester.c:407:         if (check || (allyOption & 4)) {
 	movs	r3, #4	@ tmp209,
 	tst	r5, r3	@ allyOption, tmp209
-	beq	.L209		@,
-.L208:
-@ _src/SkillTester.c:381:             if ((absolute(other->xPos - unit->xPos)
+	beq	.L230		@,
+.L229:
+@ _src/SkillTester.c:408:             if ((absolute(other->xPos - unit->xPos)
 	movs	r3, #16	@ tmp163,
-@ _src/SkillTester.c:381:             if ((absolute(other->xPos - unit->xPos)
+@ _src/SkillTester.c:408:             if ((absolute(other->xPos - unit->xPos)
 	ldr	r2, [sp, #8]	@ unit, %sfp
 	ldrb	r2, [r2, #16]	@ tmp164,
-@ _src/SkillTester.c:381:             if ((absolute(other->xPos - unit->xPos)
+@ _src/SkillTester.c:408:             if ((absolute(other->xPos - unit->xPos)
 	ldrsb	r3, [r7, r3]	@ tmp163,
-@ _src/SkillTester.c:381:             if ((absolute(other->xPos - unit->xPos)
+@ _src/SkillTester.c:408:             if ((absolute(other->xPos - unit->xPos)
 	lsls	r2, r2, #24	@ tmp164, tmp164,
 	asrs	r2, r2, #24	@ tmp164, tmp164,
-@ _src/SkillTester.c:381:             if ((absolute(other->xPos - unit->xPos)
+@ _src/SkillTester.c:408:             if ((absolute(other->xPos - unit->xPos)
 	subs	r2, r3, r2	@ tmp165, tmp163, tmp164
-@ _src/SkillTester.c:382:                + absolute(other->yPos - unit->yPos)) <= range) {
+@ _src/SkillTester.c:409:                + absolute(other->yPos - unit->yPos)) <= range) {
 	movs	r3, #17	@ tmp167,
 @ _src/SkillTester.c:4: static int  absolute(int value)        {return value < 0 ? -value : value;}
 	asrs	r1, r2, #31	@ tmp199, tmp165,
 	adds	r2, r2, r1	@ tmp166, tmp165, tmp199
 	eors	r2, r1	@ tmp166, tmp199
-@ _src/SkillTester.c:382:                + absolute(other->yPos - unit->yPos)) <= range) {
+@ _src/SkillTester.c:409:                + absolute(other->yPos - unit->yPos)) <= range) {
 	ldr	r1, [sp, #8]	@ unit, %sfp
 	ldrb	r1, [r1, #17]	@ tmp168,
-@ _src/SkillTester.c:382:                + absolute(other->yPos - unit->yPos)) <= range) {
+@ _src/SkillTester.c:409:                + absolute(other->yPos - unit->yPos)) <= range) {
 	ldrsb	r3, [r7, r3]	@ tmp167,
-@ _src/SkillTester.c:382:                + absolute(other->yPos - unit->yPos)) <= range) {
+@ _src/SkillTester.c:409:                + absolute(other->yPos - unit->yPos)) <= range) {
 	lsls	r1, r1, #24	@ tmp168, tmp168,
 	asrs	r1, r1, #24	@ tmp168, tmp168,
-@ _src/SkillTester.c:382:                + absolute(other->yPos - unit->yPos)) <= range) {
+@ _src/SkillTester.c:409:                + absolute(other->yPos - unit->yPos)) <= range) {
 	subs	r3, r3, r1	@ tmp169, tmp167, tmp168
 @ _src/SkillTester.c:4: static int  absolute(int value)        {return value < 0 ? -value : value;}
 	asrs	r1, r3, #31	@ tmp200, tmp169,
 	adds	r3, r3, r1	@ tmp170, tmp169, tmp200
 	eors	r3, r1	@ tmp170, tmp200
-@ _src/SkillTester.c:382:                + absolute(other->yPos - unit->yPos)) <= range) {
+@ _src/SkillTester.c:409:                + absolute(other->yPos - unit->yPos)) <= range) {
 	adds	r3, r2, r3	@ tmp171, tmp166, tmp170
-@ _src/SkillTester.c:381:             if ((absolute(other->xPos - unit->xPos)
+@ _src/SkillTester.c:408:             if ((absolute(other->xPos - unit->xPos)
 	ldr	r2, [sp, #12]	@ range, %sfp
 	cmp	r3, r2	@ tmp171, range
-	ble	.L210		@,
-.L209:
-@ _src/SkillTester.c:365:     for (int i = 0; i < 0x100; ++i) {
+	ble	.L231		@,
+.L230:
+@ _src/SkillTester.c:392:     for (int i = 0; i < 0x100; ++i) {
 	movs	r3, #128	@ tmp176,
-@ _src/SkillTester.c:365:     for (int i = 0; i < 0x100; ++i) {
+@ _src/SkillTester.c:392:     for (int i = 0; i < 0x100; ++i) {
 	adds	r4, r4, #1	@ i,
-@ _src/SkillTester.c:365:     for (int i = 0; i < 0x100; ++i) {
+@ _src/SkillTester.c:392:     for (int i = 0; i < 0x100; ++i) {
 	lsls	r3, r3, #1	@ tmp176, tmp176,
 	cmp	r4, r3	@ i, tmp176
-	bne	.L212		@,
-@ _src/SkillTester.c:389:     gUnitRangeBuffer[count++] = 0;
+	bne	.L233		@,
+@ _src/SkillTester.c:416:     gUnitRangeBuffer[count++] = 0;
 	movs	r2, #0	@ tmp178,
-	ldr	r3, .L225+12	@ tmp177,
+	ldr	r3, .L246+12	@ tmp177,
 	strb	r2, [r3, r6]	@ tmp178, gUnitRangeBuffer[count_28]
-@ _src/SkillTester.c:390:     if (!gUnitRangeBuffer[0])
+@ _src/SkillTester.c:417:     if (!gUnitRangeBuffer[0])
 	ldrb	r0, [r3]	@ gUnitRangeBuffer, gUnitRangeBuffer
-@ _src/SkillTester.c:393:     return gUnitRangeBuffer;
+@ _src/SkillTester.c:420:     return gUnitRangeBuffer;
 	subs	r2, r0, #1	@ tmp186, gUnitRangeBuffer
 	sbcs	r0, r0, r2	@ tmp185, gUnitRangeBuffer, tmp186
 	rsbs	r0, r0, #0	@ tmp187, tmp185
 	ands	r0, r3	@ <retval>, tmp177
-@ _src/SkillTester.c:394: }
+@ _src/SkillTester.c:421: }
 	add	sp, sp, #20	@,,
 	@ sp needed	@
 	pop	{r4, r5, r6, r7}
 	pop	{r1}
 	bx	r1
-.L207:
-@ _src/SkillTester.c:377:             check =  pAllegianceChecker(unit->index, other->index);
-	ldr	r3, [sp, #4]	@ iftmp.20_32, %sfp
+.L228:
+@ _src/SkillTester.c:404:             check =  pAllegianceChecker(unit->index, other->index);
+	ldr	r3, [sp, #4]	@ iftmp.25_32, %sfp
 	bl	.L114		@
-@ _src/SkillTester.c:380:         if (check || (allyOption & 4)) {
+@ _src/SkillTester.c:407:         if (check || (allyOption & 4)) {
 	cmp	r0, #0	@ tmp195,
-	bne	.L208		@,
-	b	.L211		@
-.L210:
-@ _src/SkillTester.c:383:                 gUnitRangeBuffer[count++] = i;
-	ldr	r3, .L225+12	@ tmp174,
+	bne	.L229		@,
+	b	.L232		@
+.L231:
+@ _src/SkillTester.c:410:                 gUnitRangeBuffer[count++] = i;
+	ldr	r3, .L246+12	@ tmp174,
 	strb	r4, [r3, r6]	@ i, gUnitRangeBuffer[count_54]
-@ _src/SkillTester.c:383:                 gUnitRangeBuffer[count++] = i;
+@ _src/SkillTester.c:410:                 gUnitRangeBuffer[count++] = i;
 	adds	r6, r6, #1	@ count,
-	b	.L209		@
-.L226:
+	b	.L230		@
+.L247:
 	.align	2
-.L225:
+.L246:
 	.word	AreAllegiancesEqual
 	.word	AreAllegiancesAllied
 	.word	gUnitLookup
 	.word	gUnitRangeBuffer
 	.size	GetUnitsInRange, .-GetUnitsInRange
-	.ident	"GCC: (devkitARM release 63) 13.2.0"
+	.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
 	.code 16
 	.align	1
 .L114:
