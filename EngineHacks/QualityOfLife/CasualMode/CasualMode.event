@@ -1,0 +1,15 @@
+// Casual mode: fallen player units return next chapter. See CASUAL_MODE in Config.event.
+#ifndef CASUAL_MODE
+  #define CASUAL_MODE 0
+#endif
+PUSH
+ORG $17E90
+  jumpToHack(CasualKillUnit)
+ORG $7A8B8
+  jumpToHack(CasualChapterCleanup)
+POP
+ALIGN 4
+#include "CasualMode.lyn.event"
+ALIGN 4
+CasualModeSetting:
+WORD CASUAL_MODE

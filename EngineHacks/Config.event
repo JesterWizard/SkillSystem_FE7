@@ -121,6 +121,10 @@
 // If true, enemy/NPC Canto+ retreats to the safest remaining tile.
 #define CANTO_AI True
 
+// Casual mode: fallen player units return next chapter.
+// 0 = off, 1 = always on, or an event flag ID (0x65-0xA4) that turns it on.
+#define CASUAL_MODE 0
+
 // ================================
 // = GROWTH DISPLAY CONFIGURATION =
 // ================================
