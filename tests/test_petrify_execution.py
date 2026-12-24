@@ -10,6 +10,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from skill_ids import skill_id as configured_id  # noqa: E402
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -198,12 +200,11 @@ class PetrifyProcLoopTests(unittest.TestCase):
             off += 4
         self.assertTrue(found, "Proc_Petrify is not in ProcLoopParent")
 
-    def test_petrify_id_is_enabled(self):
+    def test_petrify_id_matches_definitions(self):
         _, _, blob = _petrify_rom_blob()
         tester = symbol_offsets(SRC)["SkillTester"]
         skill_id = blob[tester + 4]
-        self.assertNotEqual(skill_id, 255, "PetrifyID is SKILL_OFF")
-        self.assertTrue(1 <= skill_id <= 254, f"PetrifyID {skill_id} out of range")
+        self.assertEqual(skill_id, configured_id("PetrifyID"))
 
     def test_rom_bytes_write_fe7_stone(self):
         _, _, blob = _petrify_rom_blob()

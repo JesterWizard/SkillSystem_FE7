@@ -482,7 +482,7 @@ class RallyNamedMenuAndBwlTests(unittest.TestCase):
         self.assertIn("#ifndef MSG_HAS_RALLY_FX", stubs)
 
     def test_bwl_data_doc_maps_rally_byte(self):
-        doc = (ROOT / "Documentation" / "BWLData.md").read_text(encoding="utf-8")
+        doc = (ROOT / "documentation" / "BWLData.md").read_text(encoding="utf-8")
         self.assertIn("0x0F", doc)
         self.assertIn("Rally", doc)
         self.assertIn("0x08", doc)

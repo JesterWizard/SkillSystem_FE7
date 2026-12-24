@@ -3,6 +3,7 @@ Skill IDs are toggled with a catalog number or SKILL_OFF.
 
 Disabled skills must still assemble as 255; enabled skills keep their assigned IDs.
 """
+import os
 import json
 import re
 import subprocess
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFS = ROOT / "EngineHacks" / "SkillSystem" / "skill_definitions.event"
 SNAPSHOT = Path(__file__).with_name("skill_id_snapshot.json")
 CLEAN_ROM = ROOT / "FE7_clean.gba"
-COLORZCORE = ROOT / "EventAssembler" / "ColorzCore.exe"
+COLORZCORE = ROOT / "EventAssembler" / ("ColorzCore.exe" if os.name == "nt" else "ColorzCore")
 
 DEFINE_RE = re.compile(r"^#define\s+(\w+ID)\s+(\S+)")
 ALIAS_RE = re.compile(r"^\w+ID$")

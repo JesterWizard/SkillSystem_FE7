@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import built_rom  # noqa: E402
+from skill_ids import skill_id  # noqa: E402
 
 ROM_BASE = 0x08000000
 PAGE = 0x1000
@@ -25,7 +26,7 @@ STOP = 0x08000100
 BL_SUFFIX = b"\x00\xf8"
 MOV_LR_R3 = b"\x9e\x46"
 GET_UNIT = 0x08018D0C
-ETERNAL_VANITY_ID = 1
+ETERNAL_VANITY_ID = skill_id("EternalVanityID")
 STR_BIT = 6  # DebuffStatBitOffset_Str = 1 * 6
 BITS = 6
 
@@ -192,7 +193,7 @@ class EternalVanityExecutionTests(unittest.TestCase):
                 seen.append(sid)
                 unit = u.reg_read(UC_ARM_REG_R0)
                 owns = sid in list(u.mem_read(UNIT1 + SUPPORTS, 6)) if unit == UNIT1 else False
-                result = 1 if sid and sid != 255 and owns else 0
+                result = 1 if sid and owns else 0
                 u.reg_write(UC_ARM_REG_R0, result)
                 u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR) | 1)
                 return

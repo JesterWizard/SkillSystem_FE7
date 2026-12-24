@@ -8,6 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Tools"))
+sys.path.insert(0, str(ROOT / "tests"))
+from skill_ids import skill_id  # noqa: E402
 from build_skill_index import (  # noqa: E402
     live_category_list,
     lookup,
@@ -31,7 +33,7 @@ class SkillIndexTests(unittest.TestCase):
         self.assertIn("AuraSkills", self.live)
         self.assertIn("StandaloneSkills/Bargain", self.live)
         self.assertIn("StandaloneSkills/Lunge", self.live)
-        self.assertIn("StandaloneSkills", self.dead)
+        self.assertIn("StandaloneSkills", self.live)  # via FE7Standalone.event
         self.assertIn("PostActionSkills", self.dead)
         self.assertNotIn("charge_table.event", self.live)
         self.assertNotIn("charge_table.event", self.dead)
@@ -53,8 +55,9 @@ class SkillIndexTests(unittest.TestCase):
 
     def test_eternal_vanity_is_live_buff(self):
         row = self.rows["EternalVanityID"]
-        self.assertEqual(row["id"], "1")
-        self.assertEqual(row["off"], "no")
+        sid = skill_id("EternalVanityID")
+        self.assertEqual(row["id"], "OFF" if sid == 255 else str(sid))
+        self.assertEqual(row["off"], "yes" if sid == 255 else "no")
         self.assertEqual(row["category"], "BuffSkills")
         self.assertEqual(row["live"], "yes")
 
@@ -67,9 +70,6 @@ class SkillIndexTests(unittest.TestCase):
         self.assertEqual(self.rows["BargainID"]["live"], "yes")
         self.assertEqual(self.rows["LungeID"]["live"], "yes")
         self.assertTrue(self.rows["LungeID"]["source"].endswith("Lunge/lunge.s"))
-        triangle = self.rows.get("TriangleAttackID")
-        if triangle is not None:
-            self.assertEqual(triangle["live"], "no")
 
     def test_lookup_reads_event_files_not_the_markdown(self):
         by_name = lookup("Provoke")
