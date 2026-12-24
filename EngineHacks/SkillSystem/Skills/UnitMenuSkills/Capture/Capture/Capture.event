@@ -59,6 +59,14 @@
 	ORG $21C0C
 	jumpToHack(New_Attack_Map)
 
+	// No death quote for an enemy that is being captured.
+	ORG $79624
+	jumpToHack(StopDeathQuote)
+
+	// The drop action's proc (0x08B96310) is only named here.
+	ORG $2F414
+	POIN drop_action_proc
+
 	POP
 
 	#ifdef CAPTURE_SKILL_REQUIRED
@@ -161,22 +169,51 @@
 //	#include "Should_Dead_Unit_Be_Cleared.lyn.event"
 	
 	ALIGN 4
-	StopDeathQuote:
 	#include "StopDeathQuote.lyn.event"
-	POIN Is_Capture_Set
-	
+
 	ALIGN 4
-	GiveDropExp:
 	#include "GiveDropExp.lyn.event"
 	WORD GIVE_DROP_EXP			//add exp
 	POIN give_drop_exp_proc
 
 	ALIGN 4
+	drop_action_proc:					// vanilla, plus a sleep
+	WORD 0x0000000E 0
+	WORD 0x00000014 0x0806C065
+	WORD 0x00000016 0x0802F37D
+	WORD 0x00000002
+	POIN GiveDropExp|1
+	WORD 0x0001000E 0			// ending now would end the EXP proc too
+	WORD 0x00000000 0
+
+	ALIGN 4
 	give_drop_exp_proc:
-	PROC_CALL_ROUTINE(0x8015308|1) // LockGameLogic	//{U}
-	PROC_SLEEP(5)
-	PROC_JUMP(0x89A35B0) // gProc_MapAnimEnd	//{U}
-	PROC_END
+	WORD 0x0000000E 0			// sleep until the next frame
+	WORD 0x00000002
+	POIN GiveDropExpStart|1
+	// A copy of the vanilla EXP bar and level up script (0x08C9D6DC). That one
+	// ends by releasing a game lock the steal animation takes, which would
+	// freeze the map here.
+	WORD 0x00000002 0x0806E6B1
+	WORD 0x00000014 0x0800ED21
+	WORD 0x00000002 0x0806E751
+	WORD 0x00000008 0x08C9D044
+	WORD 0x00000002 0x0806F76D
+	WORD 0x0001000E 0
+	WORD 0x00000002 0x0806E2FD
+	WORD 0x0000000E 0
+	WORD 0x00000002 0x0806E7C5
+	WORD 0x0000000E 0
+	WORD 0x00000002 0x0806E33D
+	WORD 0x0008000E 0
+	WORD 0x00000002 0x0806E3CD
+	WORD 0x0000000E 0
+	WORD 0x00000002 0x0806E645
+	WORD 0x0002000E 0
+	WORD 0x00000002 0x0806E475
+	WORD 0x00000002
+	POIN GiveDropExpEnd|1
+	WORD 0x00000000 0
 
 	ALIGN 4
 	Blank_Portrait:
